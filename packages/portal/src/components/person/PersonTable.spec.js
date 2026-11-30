@@ -62,6 +62,7 @@ describe('components/content/PersonTable', () => {
       const wrapper = factory({});
 
       expect(wrapper.find('table').exists()).toBe(false);
+      expect(wrapper.text()).toEqual('noResults');
     });
   });
 

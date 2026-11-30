@@ -53,6 +53,11 @@
               :options-fetched="{ country: countryOptionsFetched, communities: communitiesOptionsFetched }"
               @showDropdown="fetchOptions"
             />
+            <AlertMessage
+              v-else
+              :error="$t('errorMessage.genericUnknownError.description')"
+              data-qa="error message container"
+            />
           </article>
         </b-col>
       </b-row>
@@ -78,6 +83,7 @@
     name: 'NetworkMembersPage',
 
     components: {
+      AlertMessage: () => import('@/components/generic/AlertMessage'),
       ContentHeader,
       ErrorMessage: () => import('@/components/error/ErrorMessage'),
       LoadingSpinner,
@@ -182,8 +188,10 @@
 
         const peopleResponse = await this.$contentful.query(contactsGraphql, variables);
 
-        this.people = peopleResponse?.data?.zohoContactCollection?.items;
-        this.total = peopleResponse?.data?.zohoContactCollection?.total;
+        if (peopleResponse?.data?.zohoContactCollection) {
+          this.people = peopleResponse.data.zohoContactCollection.items;
+          this.total = peopleResponse.data.zohoContactCollection.total;
+        }
       },
       resetFilterOptions() {
         this.countries = [];
