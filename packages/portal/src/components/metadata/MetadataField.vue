@@ -60,9 +60,9 @@
           :key="index"
           :lang="langAttribute(langMappedValues.code, $i18n.locale)"
           data-qa="literal value"
-          :class="{ 'colour-swatch-list-item': isColourValue }"
+          :class="{ 'colour-swatch-list-item': isColourField }"
         >
-          <template v-if="isColourValue">
+          <template v-if="isColourField">
             <ColourSwatch
               :hex-code="value"
             />
@@ -77,9 +77,14 @@
             <span>{{ value }}</span>
           </SmartLink>
           <template
-            v-else-if="isDurationValue"
+            v-else-if="isDurationField"
           >
             {{ formatDuration(value) }}
+          </template>
+          <template
+            v-else-if="isCountryField"
+          >
+            {{ translateCountry(value) }}
           </template>
           <template
             v-else-if="isNumberValue(value)"
@@ -246,10 +251,15 @@
         return !this.timestampIsUnixEpochValue && (this.name !== 'edmUgc');
       },
 
-      isColourValue() {
+      isColourField() {
         return this.name === 'edmComponentColor';
       },
-      isDurationValue() {
+
+      isCountryField() {
+        return this.name === 'edmCountry';
+      },
+
+      isDurationField() {
         return this.name === 'ebucoreDuration';
       }
     },
@@ -258,6 +268,9 @@
       langAttribute,
       isNumberValue(value) {
         return typeof value === 'number';
+      },
+      translateCountry(value) {
+        return this.$te(`countries.${value}`) ? this.$t(`countries.${value}`) : value;
       },
       formatDuration(value) {
         // format to (h)h:(m)m:ss first

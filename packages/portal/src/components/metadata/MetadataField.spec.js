@@ -355,6 +355,42 @@ describe('components/metadata/MetadataField', () => {
     });
   });
 
+  describe('when it is a country field (edmCountry)', () => {
+    const name = 'edmCountry';
+
+    describe('and there is a translation', () => {
+      const translationExists = true;
+      const props = {
+        name,
+        fieldData: ['Netherlands']
+      };
+
+      it('displays the translation', () => {
+        const wrapper = factory({ props, translationExists });
+
+        const fieldValue = wrapper.find('[data-qa="metadata field"] ul [data-qa="literal value"]');
+
+        expect(fieldValue.text()).toBe('countries.Netherlands');
+      });
+    });
+
+    describe('but there is no translation', () => {
+      const translationExists = false;
+      const props = {
+        name,
+        fieldData: ['Macedonia']
+      };
+
+      it('displays the value as-is', () => {
+        const wrapper = factory({ props, translationExists });
+
+        const fieldValue = wrapper.find('[data-qa="metadata field"] ul [data-qa="literal value"]');
+
+        expect(fieldValue.text()).toBe('Macedonia');
+      });
+    });
+  });
+
   describe('when there is a duration value (ebucoreDuration)', () => {
     describe('rendering and formatting the number as hh:mm:ss', () => {
       describe('when there is a single digit second value', () => {

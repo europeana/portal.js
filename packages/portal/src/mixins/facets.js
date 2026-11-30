@@ -2,6 +2,9 @@ import themes from '@/utils/europeana/themes';
 import { unescapeLuceneSpecials } from '@/plugins/europeana/utils';
 import { mediaTypeLabel } from '@/utils/media/mediaTypeLabel.js';
 
+const COUNTRY = 'COUNTRY';
+const MIME_TYPE = 'MIME_TYPE';
+
 const translateWithFallbackOrNull = (scope, key, callback) => {
   let translation = null;
 
@@ -52,8 +55,6 @@ export default {
     },
 
     tFacetOption(facetName, fieldValue, { escaped = false, collection = null } = {}) {
-      const MIME_TYPE = 'MIME_TYPE';
-
       const selectedTheme = themes.find((theme) => theme.qf === collection);
       const themeSpecificFieldLabelPattern = (selectedTheme?.facets || []).find((facet) => facet.field === facetName)?.label;
 
@@ -70,7 +71,12 @@ export default {
 
         const key = `facets.${facetName}.options.${fieldLabel}`;
 
-        return this.tNull(key) || fieldLabel;
+        let fieldSpecificKey;
+        if (facetName === COUNTRY) {
+          fieldSpecificKey = `countries.${fieldLabel}`;
+        }
+
+        return this.tNull(fieldSpecificKey) || this.tNull(key) || fieldLabel;
       };
 
       const mimeTypeLabel = () => {
