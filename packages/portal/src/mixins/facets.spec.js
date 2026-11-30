@@ -213,13 +213,13 @@ describe('mixins/vue/facets', () => {
 
         describe('when the field is "COUNTRY"', () => {
           it('translates from countries.${fieldValue} if present', () => {
-            const i18nOptions = { messages: { en: { countries: { GBR: 'United Kingdom' } } } };
+            const i18nOptions = { locale: 'fr', messages: { fr: { countries: { 'United Kingdom': 'Royaume-Uni' } } } };
             const wrapper = factory({ i18nOptions });
 
             const facetName = 'COUNTRY';
-            const fieldValue = 'GBR';
+            const fieldValue = 'United Kingdom';
 
-            expect(wrapper.vm.tFacetOption(facetName, fieldValue)).toBe('United Kingdom');
+            expect(wrapper.vm.tFacetOption(facetName, fieldValue)).toBe('Royaume-Uni');
           });
         });
       });
