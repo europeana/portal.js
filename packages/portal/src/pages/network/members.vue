@@ -169,7 +169,7 @@
           locale: this.$i18n.localeProperties.iso,
           preview: this.$route.query.mode === 'preview'
         };
-        const pageResponse = await this.$contentful.query(staticPageGraphql, variables);
+        const pageResponse = await this.$contentful.query(staticPageGraphql, variables).catch(() => {});
         const pageEntry = pageResponse?.data?.staticPageCollection?.items?.[0];
         if (pageEntry) {
           this.name = pageEntry.name;
@@ -186,7 +186,7 @@
           skip: this.skip
         };
 
-        const peopleResponse = await this.$contentful.query(contactsGraphql, variables);
+        const peopleResponse = await this.$contentful.query(contactsGraphql, variables).catch(() => {});
 
         if (peopleResponse?.data?.zohoContactCollection) {
           this.people = peopleResponse.data.zohoContactCollection.items;
@@ -233,7 +233,7 @@
             ...variables,
             limit,
             skip
-          });
+          }).catch(() => {});
 
           const collection = response?.data?.zohoContactCollection;
           const items = collection?.items || [];
