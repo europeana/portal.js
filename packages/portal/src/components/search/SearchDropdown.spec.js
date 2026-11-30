@@ -32,7 +32,7 @@ describe('components/search/SearchDropdown', () => {
   });
 
   describe('when the dropdown toggle is clicked', () => {
-    it('emits showDropdown , opens the options and starts listening to clicks outside', async() => {
+    it('emits showDropdown, opens the options and starts listening to clicks outside', async() => {
       const wrapper = factory();
 
       wrapper.find('.dropdown-toggle').trigger('click');
@@ -79,6 +79,7 @@ describe('components/search/SearchDropdown', () => {
   });
   describe('when an option is selected', () => {
     const selectedOption = testProps.fields[0];
+
     it('renders the selected option as a removable tag and removes it from the dropdown', async() => {
       const wrapper = factory(testProps, { $route: { query: { country: selectedOption } } });
 
