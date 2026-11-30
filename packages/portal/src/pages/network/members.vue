@@ -191,6 +191,9 @@
         if (peopleResponse?.data?.zohoContactCollection) {
           this.people = peopleResponse.data.zohoContactCollection.items;
           this.total = peopleResponse.data.zohoContactCollection.total;
+        } else {
+          this.people = undefined;
+          this.total = undefined;
         }
       },
       resetFilterOptions() {
