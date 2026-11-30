@@ -224,6 +224,9 @@ export default {
   },
   "colourSwatch": "Colour swatch",
   "contentYouMightLike": "Content you might like",
+  "countries": {
+    "Europe": "Europe"
+  },
   "curatedAutomatically": "Curated automatically by Europeana",
   "dateFilter": {
     "endDate": "End date",
@@ -571,9 +574,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Providing country",
-      "options": {
-        "Europe": "Europe"
-      },
       "select": "Select providing countries"
     },
     "CREATOR": {
