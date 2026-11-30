@@ -210,6 +210,18 @@ describe('mixins/vue/facets', () => {
             expect(wrapper.vm.tFacetOption(facetName, fieldValue, { collection })).toBe('Chanel');
           });
         });
+
+        describe('when the field is "COUNTRY"', () => {
+          it('translates from countries.${fieldValue} if present', () => {
+            const i18nOptions = { messages: { en: { countries: { GBR: 'United Kingdom' } } } };
+            const wrapper = factory({ i18nOptions });
+
+            const facetName = 'COUNTRY';
+            const fieldValue = 'GBR';
+
+            expect(wrapper.vm.tFacetOption(facetName, fieldValue)).toBe('United Kingdom');
+          });
+        });
       });
     });
   });

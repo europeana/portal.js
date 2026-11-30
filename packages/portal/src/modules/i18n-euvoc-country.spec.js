@@ -2,22 +2,25 @@ import i18nEuvocCountryModule from './i18n-euvoc-country';
 
 jest.mock('@europeana/i18n-euvoc-country', () => ({
   LANGUAGE_CODES: ['en', 'fr', 'de'],
-  COUNTRY_CODES: ['BEL', 'DEU', 'FRA'],
+  COUNTRY_CODES: ['BEL', 'CZE', 'TUR', 'USA'],
   I18N_EUVOC_COUNTRY: {
     en: {
       BEL: 'Belgium',
-      DEU: 'Germany',
-      FRA: 'France'
+      CZE: 'Czechia',
+      TUR: 'Türkiye',
+      USA: 'United States'
     },
     fr: {
       BEL: 'Belgique',
-      DEU: 'Allemagne',
-      FRA: 'France'
+      CZE: 'Tchéquie',
+      TUR: 'Türkiye',
+      USA: 'États-Unis'
     },
     de: {
       BEL: 'Belgien',
-      DEU: 'Deutschland',
-      FRA: 'Frankreich'
+      CZE: 'Tschechien',
+      TUR: 'Türkiye',
+      USA: 'Vereinigte Staaten'
     }
   }
 }));
@@ -45,7 +48,7 @@ describe('i18n-euvoc-country Nuxt 2 module', () => {
     );
   });
 
-  it('pushes localized country messages keyed by English country labels for every language', async() => {
+  it('pushes localized country messages and legacy override aliases for every language', async() => {
     i18nEuvocCountryModule.call(context);
 
     const [, extendMessagesHandler] = hookMock.mock.calls[0];
@@ -58,22 +61,34 @@ describe('i18n-euvoc-country Nuxt 2 module', () => {
       en: {
         countries: {
           Belgium: 'Belgium',
-          Germany: 'Germany',
-          France: 'France'
+          Czechia: 'Czechia',
+          'Czech Republic': 'Czechia',
+          Türkiye: 'Türkiye',
+          Turkey: 'Türkiye',
+          'United States': 'United States',
+          'United States of America': 'United States'
         }
       },
       fr: {
         countries: {
           Belgium: 'Belgique',
-          Germany: 'Allemagne',
-          France: 'France'
+          Czechia: 'Tchéquie',
+          'Czech Republic': 'Tchéquie',
+          Türkiye: 'Türkiye',
+          Turkey: 'Türkiye',
+          'United States': 'États-Unis',
+          'United States of America': 'États-Unis'
         }
       },
       de: {
         countries: {
           Belgium: 'Belgien',
-          Germany: 'Deutschland',
-          France: 'Frankreich'
+          Czechia: 'Tschechien',
+          'Czech Republic': 'Tschechien',
+          Türkiye: 'Türkiye',
+          Turkey: 'Türkiye',
+          'United States': 'Vereinigte Staaten',
+          'United States of America': 'Vereinigte Staaten'
         }
       }
     });
