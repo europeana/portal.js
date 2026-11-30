@@ -1,6 +1,6 @@
 import { COUNTRY_CODES, I18N_EUVOC_COUNTRY, LANGUAGE_CODES } from '@europeana/i18n-euvoc-country';
 
-const OVERRIDES = [
+const ALIASES = [
   { from: 'Czech Republic', to: 'Czechia' },
   { from: 'United States of America', to: 'United States' },
   { from: 'Turkey', to: 'Türkiye' }
@@ -18,7 +18,7 @@ export default function() {
         const englishLabel = I18N_EUVOC_COUNTRY.en[countryCode];
         countryMessages[lang].countries[englishLabel] = I18N_EUVOC_COUNTRY[lang][countryCode];
 
-        for (const override of OVERRIDES.filter((item) => item.to === englishLabel)) {
+        for (const override of ALIASES.filter((item) => item.to === englishLabel)) {
           countryMessages[lang].countries[override.from] = I18N_EUVOC_COUNTRY[lang][countryCode];
         }
       }
