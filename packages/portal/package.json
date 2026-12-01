@@ -18,7 +18,7 @@
     "@europeana/i18n": "^2.38.0",
     "@europeana/i18n-euvoc-country": "0.0.1",
     "@europeana/map-styles": "0.1.14",
-    "@europeana/vue-contentful-graphql": "^2.25.0",
+    "@europeana/vue-contentful-graphql": "0.1.1",
     "@europeana/vue-router-query": "^2.25.0",
     "@europeana/vue-session": "^2.37.1",
     "@europeana/vue-visible-on-scroll": "^2.25.0",
