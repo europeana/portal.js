@@ -52,11 +52,13 @@ export default {
     "depublish": "Depublicați",
     "download": "Descarcă",
     "edit": "Editare",
+    "email": "E-mail",
     "filter": "Filtru",
     "goHome": "Mergeți la pagina de pornire",
     "hide": "Ascunde",
     "learnMore": "Află mai multe",
     "like": "Îmi place",
+    "linkedIn": "Profil LinkedIn",
     "login": "Autentificare",
     "move": "Muta",
     "next": "Următorul",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Țara de proveniență",
-      "options": {
-        "Albania": "Albania",
-        "Austria": "Austria",
-        "Belarus": "Belarus",
-        "Belgium": "Belgia",
-        "Bosnia and Herzegovina": "Bosnia și Herțegovina",
-        "Bulgaria": "Bulgaria",
-        "Croatia": "Croația",
-        "Cyprus": "Cipru",
-        "Czech Republic": "Republica Cehă",
-        "Denmark": "Danemarca",
-        "Estonia": "Estonia",
-        "Europe": "Europa",
-        "Finland": "Finlanda",
-        "France": "Franța",
-        "Georgia": "Georgia",
-        "Germany": "Germania",
-        "Greece": "Grecia",
-        "Holy See (Vatican City State)": "Sfântul Scaun (statul orașului Vatican)",
-        "Hungary": "Ungaria",
-        "Iceland": "Islanda",
-        "Ireland": "Irlanda",
-        "Israel": "Israel",
-        "Italy": "Italia",
-        "Latvia": "Letonia",
-        "Lithuania": "Lituania",
-        "Luxembourg": "Luxemburg",
-        "Macedonia": "Macedonia",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Muntenegru",
-        "Netherlands": "Olanda",
-        "Norway": "Norvegia",
-        "Poland": "Polonia",
-        "Portugal": "Portugalia",
-        "Romania": "România",
-        "Russia": "Rusia",
-        "Serbia": "Serbia",
-        "Slovakia": "Slovacia",
-        "Slovenia": "Slovenia",
-        "Spain": "Spania",
-        "Sweden": "Suedia",
-        "Switzerland": "Elveția",
-        "Turkey": "Turcia",
-        "Ukraine": "Ucraina",
-        "United Kingdom": "Regatul Unit",
-        "United States of America": "Statele Unite ale Americii"
-      },
       "select": "Selectați țările furnizoare"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Construit cu API-urile noastre",
+          "canDo": "Ce puteți face cu API-urile",
+          "getKey": "Obțineți cheia API gratuită"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Solicitări API lunare, în medie",
       "dataProviders": "Furnizorii de date",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Subiecte"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Comunități",
+        "contact": "Contact",
+        "country": "Țara",
+        "name": "Nume"
       }
     }
   },
