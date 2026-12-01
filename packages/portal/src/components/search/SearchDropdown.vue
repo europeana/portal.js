@@ -201,7 +201,7 @@
         const options = this.fieldsWithoutSelected;
 
         return options.filter(option => {
-          const exactMatch = option.toLowerCase().indexOf(criteria) > -1;
+          const exactMatch = this.labeller(option).toLowerCase().indexOf(criteria) > -1;
           return exactMatch;
         });
       },

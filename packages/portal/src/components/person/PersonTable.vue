@@ -54,7 +54,7 @@
                 {{ person.name }}
               </template>
               <template v-if="field.key === 'country'">
-                {{ person.country ? $t(`countries.${person.country}`) : "—" }}
+                {{ $te(`countries.${person.country}`) ? $t(`countries.${person.country}`) : "—" }}
               </template>
               <div v-if="field.key === 'communities'">
                 {{ person.communities?.join(", ") || "—" }}
@@ -262,9 +262,6 @@
     methods: {
       toggleDetails(person) {
         person.showDetails = !person.showDetails;
-      },
-      filterIsSetTo(name, value) {
-        return this.selectedFilters[name].includes(value);
       },
       addShowDetailsPropToPeopleItems() {
         return [...this.items].map((p) => ({ ...p, showDetails: false }));

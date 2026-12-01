@@ -75,6 +75,7 @@ const factory = ({ mocks = {} } = {}) => {
       $i18n: { localeProperties: { iso: 'en-GB' } },
       $route: { query: {} },
       $t: (key) => key,
+      $te: () => true,
       ...mocks
     },
     stubs: ['b-container', 'b-row', 'b-col']
