@@ -572,6 +572,7 @@ export default {
       'color-space',
       'cookie',
       'dom7',
+      /node_modules\/graphql\/language\//,
       'ol/Collection.js',
       'ol/color.js',
       'ol/control/Attribution.js',
