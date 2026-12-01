@@ -52,11 +52,13 @@ export default {
     "depublish": "Αναδημοσίευση",
     "download": "Μεταφόρτωση",
     "edit": "Επεξεργασία",
+    "email": "Ηλεκτρονικό ταχυδρομείο",
     "filter": "Φίλτρο",
     "goHome": "Μεταβείτε στην αρχική σελίδα",
     "hide": "Απόκρυψη",
     "learnMore": "Μάθε περισσότερα",
     "like": "Μου αρέσει",
+    "linkedIn": "Προφίλ LinkedIn",
     "login": "Σύνδεση",
     "move": "Μετακινήστε",
     "next": "Επόμενο",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Χώρα",
-      "options": {
-        "Albania": "Αλβανία",
-        "Austria": "Αυστρία",
-        "Belarus": "Λευκορωσία",
-        "Belgium": "Βέλγιο",
-        "Bosnia and Herzegovina": "Βοσνία-Ερζεγοβίνη",
-        "Bulgaria": "Βουλγαρία",
-        "Croatia": "Κροατία",
-        "Cyprus": "Κύπρος",
-        "Czech Republic": "Τσεχική Δημοκρατία",
-        "Denmark": "Δανία",
-        "Estonia": "Εσθονία",
-        "Europe": "Ευρώπη",
-        "Finland": "Φινλανδία",
-        "France": "Γαλλία",
-        "Georgia": "Γεωργία",
-        "Germany": "Γερμανία",
-        "Greece": "Ελλάδα",
-        "Holy See (Vatican City State)": "Αγία Έδρα (Κράτος της Πόλης του Βατικανού)",
-        "Hungary": "Ουγγαρία",
-        "Iceland": "Ισλανδία",
-        "Ireland": "Ιρλανδία",
-        "Israel": "Ισραήλ",
-        "Italy": "Ιταλία",
-        "Latvia": "Λετονία",
-        "Lithuania": "Λιθουανία",
-        "Luxembourg": "Λουξεμβούργο",
-        "Macedonia": "Μακεδόνια",
-        "Malta": "Μάλτα",
-        "Moldova": "Μολδαβία",
-        "Montenegro": "Μαυροβούνιο",
-        "Netherlands": "Ολλανδία",
-        "Norway": "Νορβηγία",
-        "Poland": "Πολωνία",
-        "Portugal": "Πορτογαλία",
-        "Romania": "Ρουμανία",
-        "Russia": "Ρωσία",
-        "Serbia": "Σερβία",
-        "Slovakia": "Σλοβακία",
-        "Slovenia": "Σλοβενία",
-        "Spain": "Ισπανία",
-        "Sweden": "Σουηδία",
-        "Switzerland": "Ελβετία",
-        "Turkey": "Τουρκία",
-        "Ukraine": "Ουκρανία",
-        "United Kingdom": "Ηνωμένο Βασίλειο",
-        "United States of America": "Ηνωμένες Πολιτείες της Αμερικής"
-      },
       "select": "Επιλέξτε χώρες παροχής"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Δημιουργήθηκε με τα API μας",
+          "canDo": "Τι μπορείτε να κάνετε με τα API",
+          "getKey": "Αποκτήστε το δωρεάν κλειδί API σας"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Μηνιαία αιτήματα API, κατά μέσο όρο",
       "dataProviders": "Πάροχοι δεδομένων",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Θέματα"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Κοινότητες",
+        "contact": "Επικοινωνία",
+        "country": "Χώρα",
+        "name": "Ονομα"
       }
     }
   },

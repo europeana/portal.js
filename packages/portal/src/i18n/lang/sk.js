@@ -52,11 +52,13 @@ export default {
     "depublish": "Zrušiť zverejnenie",
     "download": "Stiahnuť",
     "edit": "Upraviť",
+    "email": "E-mail",
     "filter": "Filter",
     "goHome": "Prejsť na domovskú stránku",
     "hide": "Skryť",
     "learnMore": "Uč sa viac",
     "like": "Páči sa mi",
+    "linkedIn": "Profil na LinkedIn",
     "login": "Prihlásiť sa",
     "move": "Hýbať",
     "next": "Ďalšie",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Poskytujúca krajina",
-      "options": {
-        "Albania": "Albánsko",
-        "Austria": "Rakúsko",
-        "Belarus": "Bielorusko",
-        "Belgium": "Belgicko",
-        "Bosnia and Herzegovina": "Bosna a Hercegovina",
-        "Bulgaria": "Bulharsko",
-        "Croatia": "Chorvátsko",
-        "Cyprus": "Cyprus",
-        "Czech Republic": "Česká republika",
-        "Denmark": "Dánsko",
-        "Estonia": "Estónsko",
-        "Europe": "Európa",
-        "Finland": "Fínsko",
-        "France": "Francúzsko",
-        "Georgia": "Gruzínsko",
-        "Germany": "Nemecko",
-        "Greece": "Grécko",
-        "Holy See (Vatican City State)": "Svätá stolica (Vatikánsky mestský štát)",
-        "Hungary": "Maďarsko",
-        "Iceland": "Island",
-        "Ireland": "Írsko",
-        "Israel": "Izrael",
-        "Italy": "Taliansko",
-        "Latvia": "Lotyšsko",
-        "Lithuania": "Litva",
-        "Luxembourg": "Luxembursko",
-        "Macedonia": "Macedónsko",
-        "Malta": "Malta",
-        "Moldova": "Moldavsko",
-        "Montenegro": "Čierna Hora",
-        "Netherlands": "Holandsko",
-        "Norway": "Nórsko",
-        "Poland": "Poľsko",
-        "Portugal": "Portugalsko",
-        "Romania": "Rumunsko",
-        "Russia": "Rusko",
-        "Serbia": "Srbsko",
-        "Slovakia": "Slovensko",
-        "Slovenia": "Slovinsko",
-        "Spain": "Španielsko",
-        "Sweden": "Švédsko",
-        "Switzerland": "Švajčiarsko",
-        "Turkey": "Turecko",
-        "Ukraine": "Ukrajina",
-        "United Kingdom": "Spojené kráľovstvo",
-        "United States of America": "Spojené Štáty Americké"
-      },
       "select": "Vyberte poskytujúce krajiny"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Vytvorené pomocou našich API",
+          "canDo": "Čo môžete robiť s rozhraniami API",
+          "getKey": "Získajte svoj bezplatný kľúč API"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Priemerný počet mesačných API požiadaviek",
       "dataProviders": "Poskytovatelia údajov",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Témy"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Komunity",
+        "contact": "Kontakt",
+        "country": "Krajina:",
+        "name": "Meno"
       }
     }
   },

@@ -52,11 +52,13 @@ export default {
     "depublish": "Išskelbti",
     "download": "Parsisiųsti",
     "edit": "Redaguoti",
+    "email": "El. paštas",
     "filter": "Filtras",
     "goHome": "Eikite į pagrindinį puslapį",
     "hide": "Slėpti",
     "learnMore": "Sužinokite daugiau",
     "like": "Patinka",
+    "linkedIn": "„LinkedIn\" profilis",
     "login": "Prisijungti",
     "move": "Perkelti",
     "next": "Kitas",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Teikianti šalis",
-      "options": {
-        "Albania": "Albanija",
-        "Austria": "Austrija",
-        "Belarus": "Baltarusija",
-        "Belgium": "Belgija",
-        "Bosnia and Herzegovina": "Bosnija ir Hercegovina",
-        "Bulgaria": "Bulgarija",
-        "Croatia": "Kroatija",
-        "Cyprus": "Kipras",
-        "Czech Republic": "Čekijos Respublika",
-        "Denmark": "Danija",
-        "Estonia": "Estija",
-        "Europe": "Europa",
-        "Finland": "Suomija",
-        "France": "Prancūzija",
-        "Georgia": "Gruzija",
-        "Germany": "Vokietija",
-        "Greece": "Graikija",
-        "Holy See (Vatican City State)": "Šventasis Sostas (Vatikano Miesto Valstybė)",
-        "Hungary": "Vengrija",
-        "Iceland": "Islandija",
-        "Ireland": "Airija",
-        "Israel": "Izraelis",
-        "Italy": "Italija",
-        "Latvia": "Latvija",
-        "Lithuania": "Lietuva",
-        "Luxembourg": "Liuksemburgas",
-        "Macedonia": "Makedonija",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Juodkalnija",
-        "Netherlands": "Nyderlandai",
-        "Norway": "Norvegija",
-        "Poland": "Lenkija",
-        "Portugal": "Portugalija",
-        "Romania": "Rumunija",
-        "Russia": "Rusija",
-        "Serbia": "Serbija",
-        "Slovakia": "Slovakija",
-        "Slovenia": "Slovėnija",
-        "Spain": "Ispanija",
-        "Sweden": "Švedija",
-        "Switzerland": "Šveicarija",
-        "Turkey": "Turkija",
-        "Ukraine": "Ukraina",
-        "United Kingdom": "Jungtinė Karalystė",
-        "United States of America": "Jungtinės Amerikos Valstijos"
-      },
       "select": "Pasirinkite teikiančias šalis"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Sukurta naudojant mūsų API",
+          "canDo": "Ką galite nuveikti naudodami API",
+          "getKey": "Gaukite nemokamą API raktą"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Mėnesio API užklausos, vidutiniškai",
       "dataProviders": "Duomenų teikėjai",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Potemė"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Bendruomenės",
+        "contact": "Kontaktai",
+        "country": "Šalis",
+        "name": "Vardas"
       }
     }
   },

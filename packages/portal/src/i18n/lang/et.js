@@ -52,11 +52,13 @@ export default {
     "depublish": "Tühista avaldamine",
     "download": "Lae alla",
     "edit": "Muuda",
+    "email": "E-post",
     "filter": "Filter",
     "goHome": "Minge avalehele",
     "hide": "Peida",
     "learnMore": "Lisateave",
     "like": "Meeldib",
+    "linkedIn": "LinkedIni profiil",
     "login": "Logi sisse",
     "move": "Liiguta",
     "next": "Järgmine",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Pakkuja riik",
-      "options": {
-        "Albania": "Albaania",
-        "Austria": "Austria",
-        "Belarus": "Valgevene",
-        "Belgium": "Belgia",
-        "Bosnia and Herzegovina": "Bosnia ja Hertsegoviina",
-        "Bulgaria": "Bulgaaria",
-        "Croatia": "Horvaatia",
-        "Cyprus": "Küpros",
-        "Czech Republic": "Tšehhi Vabariik",
-        "Denmark": "Taani",
-        "Estonia": "Eesti",
-        "Europe": "Euroopa",
-        "Finland": "Soome",
-        "France": "Prantsusmaa",
-        "Georgia": "Gruusia",
-        "Germany": "Saksamaa",
-        "Greece": "Kreeka",
-        "Holy See (Vatican City State)": "Püha Tool (Vatikani Linnriik)",
-        "Hungary": "Ungari",
-        "Iceland": "Island",
-        "Ireland": "Iirimaa",
-        "Israel": "Iisrael",
-        "Italy": "Itaalia",
-        "Latvia": "Läti",
-        "Lithuania": "Leedu",
-        "Luxembourg": "Luksemburg",
-        "Macedonia": "Makedoonia",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Holland",
-        "Norway": "Norra",
-        "Poland": "Poola",
-        "Portugal": "Portugal",
-        "Romania": "Rumeenia",
-        "Russia": "Venemaa",
-        "Serbia": "Serbia",
-        "Slovakia": "Slovakkia",
-        "Slovenia": "Sloveenia",
-        "Spain": "Hispaania",
-        "Sweden": "Rootsi",
-        "Switzerland": "Šveits",
-        "Turkey": "Türgi",
-        "Ukraine": "Ukraina",
-        "United Kingdom": "Ühendkuningriik",
-        "United States of America": "Ameerika Ühendriigid"
-      },
       "select": "Valige pakkuvad riigid"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Loodud meie API-de abil",
+          "canDo": "Mida API-dega teha saab",
+          "getKey": "Hangi tasuta API-võti"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Igakuised API taotlused keskmiselt",
       "dataProviders": "Andmepakkujad",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Teemad"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Kogukonnad",
+        "contact": "Kontakt",
+        "country": "Riik",
+        "name": "Nimi"
       }
     }
   },
