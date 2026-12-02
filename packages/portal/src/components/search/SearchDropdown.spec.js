@@ -126,4 +126,33 @@ describe('components/search/SearchDropdown', () => {
       });
     });
   });
+
+  describe('when the dropdown is open and the escape key is pressed', () => {
+    it('closes the dropdown', async() => {
+      const wrapper = factory();
+
+      wrapper.vm.showDropdown = true;
+
+      wrapper.find('.dropdown-toggle').trigger('keydown.escape');
+      expect(wrapper.vm.showDropdown).toBe(false);
+      expect(wrapper.vm.clickOutsideConfig.isActive).toBe(false);
+    });
+  });
+
+  describe('when the up or down key is pressed on an option', () => {
+    it('closes the dropdown', async() => {
+      const wrapper = factory();
+
+      wrapper.vm.handleDown = sinon.spy();
+      wrapper.vm.handleUp = sinon.spy();
+
+      wrapper.find('nuxtlink-stub').trigger('keydown.down');
+
+      expect(wrapper.vm.handleDown.called).toBe(true);
+
+      wrapper.find('nuxtlink-stub').trigger('keydown.up');
+
+      expect(wrapper.vm.handleUp.called).toBe(true);
+    });
+  });
 });
