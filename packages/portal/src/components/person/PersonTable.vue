@@ -26,7 +26,7 @@
             v-for="(field, index) in fields"
             :key="index"
             scope="col"
-            :class="field.class"
+            :class="[field.class, field.thClass]"
           >
             {{ field.label }}
           </th>
@@ -218,7 +218,9 @@
           },
           {
             key: 'showDetails',
-            class: 'table-toggle-cell d-lg-none'
+            label: this.$t('pages.enaMembers.table.toggleMoreData'),
+            class: 'table-toggle-cell d-lg-none',
+            thClass: 'visually-hidden'
           }
         ],
         people: this.addShowDetailsPropToPeopleItems()
