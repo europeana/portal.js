@@ -27,6 +27,7 @@
     />
     <b-container
       v-else
+      class="mb-3"
     >
       <b-row class="justify-content-center">
         <b-col
