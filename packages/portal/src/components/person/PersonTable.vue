@@ -9,6 +9,7 @@
         :type="filter.type"
         :fields="filter.fields"
         :fields-fetched="filter.fieldsFetched"
+        :labeller="filter.labeller"
         :placeholder="filter.placeholder"
         :search="true"
         class="search-dropdown d-inline-flex flex-column justify-content-end mb-2 mr-sm-3"
@@ -53,7 +54,7 @@
                 {{ person.name }}
               </template>
               <template v-if="field.key === 'country'">
-                {{ person.country || "—" }}
+                {{ $te(`countries.${person.country}`) ? $t(`countries.${person.country}`) : "—" }}
               </template>
               <div v-if="field.key === 'communities'">
                 {{ person.communities?.join(", ") || "—" }}
@@ -237,6 +238,7 @@
             name: 'country',
             type: 'radio',
             fields: this.countries,
+            labeller: (value) => this.$te(`countries.${value}`) ? this.$t(`countries.${value}`) : value,
             placeholder: this.$t('pages.enaMembers.table.allCountries'),
             fieldsFetched: this.optionsFetched.country
           } },
@@ -260,9 +262,6 @@
     methods: {
       toggleDetails(person) {
         person.showDetails = !person.showDetails;
-      },
-      filterIsSetTo(name, value) {
-        return this.selectedFilters[name].includes(value);
       },
       addShowDetailsPropToPeopleItems() {
         return [...this.items].map((p) => ({ ...p, showDetails: false }));

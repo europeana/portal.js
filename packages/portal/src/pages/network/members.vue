@@ -239,7 +239,7 @@
 
       async fetchOptions(name) {
         if (name === 'country' && !this.countryOptionsFetched) {
-          this.countries = await this.fetchPaginatedOptions('country');
+          this.countries = (await this.fetchPaginatedOptions('country')).filter((value) => this.$te(`countries.${value}`));
           this.countryOptionsFetched = true;
         } else if (name === 'communities' && !this.communitiesOptionsFetched) {
           this.communities = await this.fetchPaginatedOptions('communities');

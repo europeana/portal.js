@@ -11,7 +11,7 @@
       >
         <span class="badge d-inline-flex align-items-baseline mw-100 remove-button badge-primary-light badge-pill">
           <span class="flex-grow-1 text-truncate">
-            {{ tag }}
+            {{ labeller(tag) }}
           </span>
           <button
             type="button"
@@ -82,7 +82,7 @@
                 :data-qa="`dropdown item ${item}`"
                 :to="filterToLink(item)"
               >
-                {{ item }}
+                {{ labeller(item) }}
               </NuxtLink>
             </li>
           </ul>
@@ -99,6 +99,7 @@
 </template>
 
 <script>
+  import { deburr } from 'lodash';
   import vClickOutside from 'v-click-outside';
 
   export default {
@@ -133,6 +134,13 @@
       fieldsFetched: {
         type: Boolean,
         default: false
+      },
+      /**
+       * Function to call to get the label for a given field value
+       */
+      labeller: {
+        type: Function,
+        default: (value) => value
       },
       /**
        * Placeholder text for the dropdown button
@@ -194,7 +202,7 @@
         const options = this.fieldsWithoutSelected;
 
         return options.filter(option => {
-          const exactMatch = option.toLowerCase().indexOf(criteria) > -1;
+          const exactMatch = deburr(this.labeller(option)).toLowerCase().indexOf(deburr(criteria)) > -1;
           return exactMatch;
         });
       },

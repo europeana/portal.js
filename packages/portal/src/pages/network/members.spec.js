@@ -45,6 +45,9 @@ const fixtures = {
         items: [
           {
             country: 'The Netherlands'
+          },
+          {
+            country: 'Not a country'
           }
         ]
       }
@@ -75,6 +78,7 @@ const factory = ({ mocks = {} } = {}) => {
       $i18n: { localeProperties: { iso: 'en-GB' } },
       $route: { query: {} },
       $t: (key) => key,
+      $te: (key) => ['countries.The Netherlands'].includes(key),
       ...mocks
     },
     stubs: ['b-container', 'b-row', 'b-col']
@@ -199,6 +203,7 @@ describe('pages/network/members', () => {
       });
     });
   });
+
   describe('when country query update', () => {
     it('re-fetches people filtered to country and resets filter options', async() => {
       const country = 'Netherlands';
@@ -260,6 +265,21 @@ describe('pages/network/members', () => {
           limit: 1000
         })).toBe(true);
         expect(wrapper.vm.countries).toEqual([fixtures.contactsCountries.data.zohoContactCollection.items[0].country]);
+      });
+
+      it('filters out untranslated country values', async() => {
+        const wrapper = factory({ mocks: { $route: { query: { communities, country } } } });
+
+        await wrapper.vm.fetchOptions('country');
+
+        expect(contentfulQueryStub.calledWith(sinon.match((ast) => ast?.definitions?.[0]?.name?.value === 'ContactsCountries'), {
+          participation: ['Network Association'],
+          skip: 0,
+          communities: [communities],
+          locale: 'en-GB',
+          limit: 1000
+        })).toBe(true);
+        expect(wrapper.vm.countries.length).toEqual(1);
       });
     });
     describe('when name is communities', () => {
