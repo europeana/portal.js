@@ -39,7 +39,7 @@
       >
         <template v-for="(person, index) in people">
           <tr
-            :key="`row-${nameNoSpaces(person.name)}`"
+            :key="`row-${nameNoSpaces(person.name)}-${index}`"
             :class="{ 'details-open': person.showDetails }"
             :aria-owns="person.showDetails ? `table-details-${index}` : null"
             :aria-details="person.showDetails ? `table-details-${index}` : null"
@@ -88,38 +88,33 @@
             aria-hidden="true"
             class="d-none"
           />
-          <Transition
+          <tr
             v-if="person.showDetails"
+            :id="`table-details-${index}`"
             :key="`row-details-${index}`"
-            appear
-            name="fade"
+            class="table-details d-lg-none"
           >
-            <tr
-              :id="`table-details-${index}`"
-              class="table-details d-lg-none"
+            <td
+              colspan="4"
+              class="pt-0"
             >
-              <td
-                colspan="4"
-                class="pt-0"
+              <div
+                v-if="person.communities"
+                class="mb-3"
               >
-                <div
-                  v-if="person.communities"
-                  class="mb-3"
-                >
-                  {{ person.communities?.join(", ") }}
-                </div>
-                <PersonContactLinks
-                  v-if="person.email || person.linkedInUrl"
-                  class="d-flex flex-column"
-                  :email="person.email"
-                  :website="person.linkedInUrl"
-                />
-                <template v-if="!person.email && !person.website && !person.communities">
-                  —
-                </template>
-              </td>
-            </tr>
-          </Transition>
+                {{ person.communities?.join(", ") }}
+              </div>
+              <PersonContactLinks
+                v-if="person.email || person.linkedInUrl"
+                class="d-flex flex-column"
+                :email="person.email"
+                :website="person.linkedInUrl"
+              />
+              <template v-if="!person.email && !person.website && !person.communities">
+                —
+              </template>
+            </td>
+          </tr>
         </template>
       </TransitionGroup>
     </table>
