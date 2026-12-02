@@ -149,7 +149,7 @@
 </template>
 
 <script>
-  import { deburr } from 'lodash';
+  import deburr from 'lodash/deburr.js';
   import ColourSwatch from '../generic/ColourSwatch';
   import { BFormTags, BFormTag } from 'bootstrap-vue';
   import themes from '@/utils/europeana/themes';
