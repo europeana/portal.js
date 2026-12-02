@@ -124,6 +124,12 @@
         </template>
       </TransitionGroup>
     </table>
+    <div
+      v-else
+      class="my-5"
+    >
+      {{ $t('noResults') }}
+    </div>
     <PaginationNavInput
       v-if="perPage"
       :total-results="totalResults"

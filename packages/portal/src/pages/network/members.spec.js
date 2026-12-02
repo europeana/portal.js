@@ -193,13 +193,30 @@ describe('pages/network/members', () => {
       expect(wrapper.vm.name).toEqual(null);
     });
 
-    describe('when fetch errors', () => {
+    describe('when the static page fetch errors', () => {
       it('renders an error page', () => {
         const wrapper = factory({ mocks: { $fetchState: { error: { message: 'Error message' } } } });
 
         const errorContainer = wrapper.find('[data-qa="error message container"]');
 
         expect(errorContainer.exists()).toBe(true);
+      });
+    });
+    describe('when the contacts fetch errors', () => {
+      it('renders the static page with an alert message instead of the table', async() => {
+        contentfulQueryStub.withArgs(
+          sinon.match((ast) => ast?.definitions?.[0]?.name?.value === 'Contacts'),
+          sinon.match.object
+        ).resolves({ errors: [{ message: 'Unable to retrieve contacs' }] });
+        const wrapper = factory();
+
+        await wrapper.vm.fetch();
+
+        const article = wrapper.find('article');
+        const alertMessage = wrapper.find('[data-qa="alert message"]');
+
+        expect(article.isVisible()).toBe(true);
+        expect(alertMessage.exists()).toBe(true);
       });
     });
   });
