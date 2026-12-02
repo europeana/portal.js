@@ -466,7 +466,7 @@ describe('components/search/SearchFacetDropdown', () => {
             expect(wrapper.vm.availableSortedOptions.some(option => option.label === 'Türkiye')).toBe(true);
             expect(wrapper.vm.availableSortedOptions.some(option => option.label === 'Germany')).toBe(false);
           });
-        })
+        });
         describe('and the options are of the radio type', () => {
           it('returns the options that match the search term', () => {
             const wrapper = factory({
