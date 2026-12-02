@@ -19,7 +19,8 @@ const countryFields = [
   { label: 'United Kingdom', count: 99 },
   { label: 'Germany', count: 100 },
   { label: 'Netherlands', count: 101 },
-  { label: 'Spain', count: 44 }
+  { label: 'Spain', count: 44 },
+  { label: 'Türkiye', count: 12 }
 ];
 
 const providerFields = [
@@ -448,6 +449,24 @@ describe('components/search/SearchFacetDropdown', () => {
           expect(wrapper.vm.availableSortedOptions.some(option => option.label === 'Netherlands')).toBe(true);
           expect(wrapper.vm.availableSortedOptions.some(option => option.label === 'Germany')).toBe(false);
         });
+        describe('and the search term needs to be normalised', () => {
+          it('returns the options that match the normalised term, removing diacritics and ignoring case', () => {
+            const wrapper = factory({
+              propsData: {
+                selected: ['Spain']
+              }
+            });
+
+            wrapper.setData({
+              fetched: true,
+              fields: countryFields,
+              searchFacet: 'turkiye'
+            });
+
+            expect(wrapper.vm.availableSortedOptions.some(option => option.label === 'Türkiye')).toBe(true);
+            expect(wrapper.vm.availableSortedOptions.some(option => option.label === 'Germany')).toBe(false);
+          });
+        });
         describe('and the options are of the radio type', () => {
           it('returns the options that match the search term', () => {
             const wrapper = factory({
@@ -591,10 +610,10 @@ describe('components/search/SearchFacetDropdown', () => {
     });
 
     describe('criteria', () => {
-      it('turns the facet search term in a trimmed and lower cased string', () => {
+      it('turns the facet search term into a trimmed and lower cased string with diacritics removed', () => {
         const wrapper = factory();
         wrapper.setData({
-          searchFacet: '  Im looking For a Facet '
+          searchFacet: '  Im löÕking For a FÅcet '
         });
 
         expect(wrapper.vm.criteria).toBe('im looking for a facet');

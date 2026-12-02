@@ -99,7 +99,7 @@
 </template>
 
 <script>
-  import { deburr } from 'lodash';
+  import deburr from 'lodash/deburr.js';
   import vClickOutside from 'v-click-outside';
 
   export default {
