@@ -52,11 +52,13 @@ export default {
     "depublish": "Tneħħi l-pubblikazzjoni",
     "download": "Niżżel",
     "edit": "Editja",
+    "email": "Email",
     "filter": "Filtru",
     "goHome": "Mur fil-homepage",
     "hide": "Aħbi",
     "learnMore": "Itagħllem iżjed",
     "like": "Like",
+    "linkedIn": "Profil ta’ LinkedIn",
     "login": "Illoggja",
     "move": "Nimxu",
     "next": "Li jmiss",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Pajjiż fornitur",
-      "options": {
-        "Albania": "L-Albanija",
-        "Austria": "L-Awstrija",
-        "Belarus": "Belarus",
-        "Belgium": "Il-Belġju",
-        "Bosnia and Herzegovina": "Bosnja u Ħerzegovina",
-        "Bulgaria": "Bulgarija",
-        "Croatia": "Il-Kroazja",
-        "Cyprus": "Ċipru",
-        "Czech Republic": "Repubblika Ċeka",
-        "Denmark": "Id-Danimarka",
-        "Estonia": "Estonja",
-        "Europe": "Ewropa",
-        "Finland": "Finlandja",
-        "France": "Franza",
-        "Georgia": "Ġeorġja",
-        "Germany": "Il-Ġermanja",
-        "Greece": "Il-Greċja",
-        "Holy See (Vatican City State)": "Santa Sede (Stat tal-Belt tal-Vatikan)",
-        "Hungary": "Ungerija",
-        "Iceland": "L-Islanda",
-        "Ireland": "L-Irlanda",
-        "Israel": "Iżrael",
-        "Italy": "L-Italja",
-        "Latvia": "Il-Latvja",
-        "Lithuania": "Il-Litwanja",
-        "Luxembourg": "Lussemburgu",
-        "Macedonia": "Maċedonja",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Montenegro",
-        "Netherlands": "L-Olanda",
-        "Norway": "Norveġja",
-        "Poland": "Polonja",
-        "Portugal": "Portugall",
-        "Romania": "Ir-Rumanija",
-        "Russia": "Ir-Russja",
-        "Serbia": "Serbja",
-        "Slovakia": "Is-Slovakkja",
-        "Slovenia": "Is-Slovenja",
-        "Spain": "Spanja",
-        "Sweden": "l-Isvezja",
-        "Switzerland": "L-Isvizzera",
-        "Turkey": "Turkija",
-        "Ukraine": "l-Ukrajna",
-        "United Kingdom": "Ir-Renju Unit",
-        "United States of America": "Stati Uniti ta 'l-Amerika"
-      },
       "select": "Agħżel pajjiżi li jipprovdu"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Mibni bl-APIs tagħna",
+          "canDo": "X'tista' tagħmel bl-APIs",
+          "getKey": "Ikseb iċ-ċavetta API b'xejn tiegħek"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Talbiet API ta' kull xahar, bħala medja",
       "dataProviders": "Fornituri tad-Data",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Suġġetti"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Komunitajiet",
+        "contact": "Kuntatt",
+        "country": "Pajjiż",
+        "name": "Isem"
       }
     }
   },

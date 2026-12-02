@@ -52,11 +52,13 @@ export default {
     "depublish": "Depubliceren",
     "download": "Download",
     "edit": "Bewerken",
+    "email": "E-mail",
     "filter": "Filter",
     "goHome": "Ga naar de homepage",
     "hide": "Verbergen",
     "learnMore": "Leer meer",
     "like": "Like",
+    "linkedIn": "LinkedIn-profiel",
     "login": "Inloggen",
     "move": "Verplaats",
     "next": "Volgende",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Land van levering",
-      "options": {
-        "Albania": "Albanië",
-        "Austria": "Oostenrijk",
-        "Belarus": "Belarus",
-        "Belgium": "België",
-        "Bosnia and Herzegovina": "Bosnië-Herzegovina",
-        "Bulgaria": "Bulgarije",
-        "Croatia": "Kroatië",
-        "Cyprus": "Cyprus",
-        "Czech Republic": "Tsjechische Republiek",
-        "Denmark": "Denemarken",
-        "Estonia": "Estland",
-        "Europe": "Europa",
-        "Finland": "Finland",
-        "France": "Frankrijk",
-        "Georgia": "Georgië",
-        "Germany": "Duitsland",
-        "Greece": "Griekenland",
-        "Holy See (Vatican City State)": "Heilige Stoel (Vaticaanstad)",
-        "Hungary": "Hongarije",
-        "Iceland": "IJsland",
-        "Ireland": "Ierland",
-        "Israel": "Israël",
-        "Italy": "Italië",
-        "Latvia": "Letland",
-        "Lithuania": "Litouwen",
-        "Luxembourg": "Luxemburg",
-        "Macedonia": "Macedonië",
-        "Malta": "Malta",
-        "Moldova": "Moldavië",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Nederland",
-        "Norway": "Noorwegen",
-        "Poland": "Polen",
-        "Portugal": "Portugal",
-        "Romania": "Roemenië",
-        "Russia": "Rusland",
-        "Serbia": "Servië",
-        "Slovakia": "Slowakije",
-        "Slovenia": "Slovenië",
-        "Spain": "Spanje",
-        "Sweden": "Zweden",
-        "Switzerland": "Zwitserland",
-        "Turkey": "Turkije",
-        "Ukraine": "Oekraïne",
-        "United Kingdom": "Verenigd Koninkrijk",
-        "United States of America": "Verenigde Staten van Amerika"
-      },
       "select": "Selecteer leverende landen"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Gebouwd met onze API's",
+          "canDo": "Wat u kunt doen met de API's",
+          "getKey": "Ontvang uw gratis API-sleutel"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Gemiddeld maandelijkse API-verzoeken",
       "dataProviders": "Dataleveranciers",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Onderwerpen"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Gemeenschappen",
+        "contact": "Contact",
+        "country": "Land",
+        "name": "Naam"
       }
     }
   },

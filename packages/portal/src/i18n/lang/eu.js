@@ -52,11 +52,13 @@ export default {
     "depublish": "Argitalpena bertan behera utzi",
     "download": "Deskargatu",
     "edit": "Editatu",
+    "email": "Posta elektronikoa",
     "filter": "Iragazkia",
     "goHome": "Joan hasierako orrialdera",
     "hide": "Ezkutatu",
     "learnMore": "Gehiago ikasi",
     "like": "Atsegin dut",
+    "linkedIn": "LinkedIn profila",
     "login": "Hasi saioa",
     "move": "Mugitu",
     "next": "Hurrengoa",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Herrialde hornitzailea",
-      "options": {
-        "Albania": "Albania",
-        "Austria": "Austria",
-        "Belarus": "Bielorrusia",
-        "Belgium": "Belgika",
-        "Bosnia and Herzegovina": "Bosnia eta Herzegovina",
-        "Bulgaria": "Bulgaria",
-        "Croatia": "Kroazia",
-        "Cyprus": "Zipre",
-        "Czech Republic": "Txekiar Errepublika",
-        "Denmark": "Danimarka",
-        "Estonia": "Estonia",
-        "Europe": "Europa",
-        "Finland": "Finlandia",
-        "France": "Frantzia",
-        "Georgia": "Georgia",
-        "Germany": "Alemania",
-        "Greece": "Grezia",
-        "Holy See (Vatican City State)": "Egoitza Santua (Vatikano Hiria)",
-        "Hungary": "Hungaria",
-        "Iceland": "Islandia",
-        "Ireland": "Irlanda",
-        "Israel": "Israel",
-        "Italy": "Italia",
-        "Latvia": "Letonia",
-        "Lithuania": "Lituania",
-        "Luxembourg": "Luxenburgo",
-        "Macedonia": "Mazedonia",
-        "Malta": "Malta",
-        "Moldova": "Moldavia",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Herbehereak",
-        "Norway": "Norvegia",
-        "Poland": "Polonia",
-        "Portugal": "Portugal",
-        "Romania": "Errumania",
-        "Russia": "Errusia",
-        "Serbia": "Serbia",
-        "Slovakia": "Eslovakia",
-        "Slovenia": "Eslovenia",
-        "Spain": "Espainia",
-        "Sweden": "Suedia",
-        "Switzerland": "Suitza",
-        "Turkey": "Turkia",
-        "Ukraine": "Ukraina",
-        "United Kingdom": "Erresuma Batua",
-        "United States of America": "Ameriketako Estatu Batuak"
-      },
       "select": "Hautatu herrialde hornitzaileak"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Gure APIekin eraikia",
+          "canDo": "APIekin egin dezakezuna",
+          "getKey": "Lortu zure doako API gakoa"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Hileroko API eskaerak, batez beste",
       "dataProviders": "Datu-hornitzaileak",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Gaiak"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Komunitateak",
+        "contact": "Kontaktua",
+        "country": "Herrialdea",
+        "name": "Izena"
       }
     }
   },

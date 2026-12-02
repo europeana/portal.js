@@ -52,11 +52,13 @@ export default {
     "depublish": "Depublicēt",
     "download": "Lejupielādēt",
     "edit": "Rediģēt",
+    "email": "E-pasts",
     "filter": "Filtrs",
     "goHome": "Dodieties uz sākumlapu",
     "hide": "Slēpt",
     "learnMore": "Apgūt vairāk",
     "like": "Patīk",
+    "linkedIn": "LinkedIn profils",
     "login": "Pieteikties",
     "move": "Pārvietot",
     "next": "Nākamais",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Nodrošinošā valsts",
-      "options": {
-        "Albania": "Albānija",
-        "Austria": "Austrija",
-        "Belarus": "Baltkrievija",
-        "Belgium": "Beļģija",
-        "Bosnia and Herzegovina": "Bosnija un Hercegovina",
-        "Bulgaria": "Bulgārija",
-        "Croatia": "Horvātija",
-        "Cyprus": "Kipra",
-        "Czech Republic": "Čehija",
-        "Denmark": "Dānija",
-        "Estonia": "Igaunija",
-        "Europe": "Eiropa",
-        "Finland": "Somija",
-        "France": "Francija",
-        "Georgia": "Gruzija",
-        "Germany": "Vācija",
-        "Greece": "Grieķija",
-        "Holy See (Vatican City State)": "Svētais Krēsls (Vatikāna Pilsētvalsts)",
-        "Hungary": "Ungārija",
-        "Iceland": "Islande",
-        "Ireland": "Īrija",
-        "Israel": "Izraēla",
-        "Italy": "Itālija",
-        "Latvia": "Latvija",
-        "Lithuania": "Lietuva",
-        "Luxembourg": "Luksemburga",
-        "Macedonia": "Maķedonija",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Melnkalne",
-        "Netherlands": "Nīderlande",
-        "Norway": "Norvēģija",
-        "Poland": "Polija",
-        "Portugal": "Portugāle",
-        "Romania": "Rumānija",
-        "Russia": "Krievija",
-        "Serbia": "Serbija",
-        "Slovakia": "Slovākija",
-        "Slovenia": "Slovēnija",
-        "Spain": "Spānija",
-        "Sweden": "Zviedrija",
-        "Switzerland": "Šveice",
-        "Turkey": "Turcija",
-        "Ukraine": "Ukraina",
-        "United Kingdom": "Apvienotā Karaliste",
-        "United States of America": "Amerikas Savienotās Valstis"
-      },
       "select": "Atlasiet nodrošinātājas valstis"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Izveidots ar mūsu API",
+          "canDo": "Ko var darīt ar API",
+          "getKey": "Iegūstiet savu bezmaksas API atslēgu"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Vidēji ikmēneša API pieprasījumi",
       "dataProviders": "Datu sniedzēji",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Tematikas"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Kopienas",
+        "contact": "Kontakti",
+        "country": "Valsts",
+        "name": "Vārds"
       }
     }
   },

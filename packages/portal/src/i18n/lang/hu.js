@@ -52,11 +52,13 @@ export default {
     "depublish": "Közzététel visszavonása",
     "download": "Letöltés",
     "edit": "Szerkesztés",
+    "email": "E-mail",
     "filter": "Szűrő",
     "goHome": "Ugrás a kezdőlapra",
     "hide": "elrejtése",
     "learnMore": "Tudj meg többet",
     "like": "Kedvelés",
+    "linkedIn": "LinkedIn-profil",
     "login": "Bejelentkezés",
     "move": "Mozgatás",
     "next": "Következő",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Szolgáltató ország",
-      "options": {
-        "Albania": "Albánia",
-        "Austria": "Ausztria",
-        "Belarus": "Fehéroroszország",
-        "Belgium": "Belgium",
-        "Bosnia and Herzegovina": "Bosznia-Hercegovina",
-        "Bulgaria": "Bulgária",
-        "Croatia": "Horvátország",
-        "Cyprus": "Ciprus",
-        "Czech Republic": "Cseh Köztársaság",
-        "Denmark": "Dánia",
-        "Estonia": "Észtország",
-        "Europe": "Európa",
-        "Finland": "Finnország",
-        "France": "Franciaország",
-        "Georgia": "Grúzia",
-        "Germany": "Németország",
-        "Greece": "Görögország",
-        "Holy See (Vatican City State)": "Vatikán",
-        "Hungary": "Magyarország",
-        "Iceland": "Izland",
-        "Ireland": "Írország",
-        "Israel": "Izrael",
-        "Italy": "Olaszország",
-        "Latvia": "Lettország",
-        "Lithuania": "Litvánia",
-        "Luxembourg": "Luxemburg",
-        "Macedonia": "Macedónia",
-        "Malta": "Málta",
-        "Moldova": "Moldova",
-        "Montenegro": "Montenegró",
-        "Netherlands": "Hollandia",
-        "Norway": "Norvégia",
-        "Poland": "Lengyelország",
-        "Portugal": "Portugália",
-        "Romania": "Románia",
-        "Russia": "Oroszország",
-        "Serbia": "Szerbia",
-        "Slovakia": "Szlovákia",
-        "Slovenia": "Szlovénia",
-        "Spain": "Spanyolország",
-        "Sweden": "Svédország",
-        "Switzerland": "Svájc",
-        "Turkey": "Törökország",
-        "Ukraine": "Ukrajna",
-        "United Kingdom": "Egyesült Királyság",
-        "United States of America": "Amerikai Egyesült Államok"
-      },
       "select": "Szolgáltató ország kiválasztása"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "API-jainkkal építve",
+          "canDo": "Mire használhatók az API-k?",
+          "getKey": "Szerezze meg az ingyenes API-kulcsát"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Átlagos havi API-kérés",
       "dataProviders": "Adatszolgáltató",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Témák"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Közösségek",
+        "contact": "Kapcsolat",
+        "country": "Ország",
+        "name": "Név"
       }
     }
   },

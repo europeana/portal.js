@@ -52,11 +52,13 @@ export default {
     "depublish": "Depubliš",
     "download": "Prenos",
     "edit": "Uredi",
+    "email": "E-pošta",
     "filter": "Filter",
     "goHome": "Pojdite na domačo stran",
     "hide": "Skrij",
     "learnMore": "Nauči se več",
     "like": "Všeč mi je",
+    "linkedIn": "Profil LinkedIn",
     "login": "Vpis",
     "move": "Premakni se",
     "next": "Naslednji",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Država izvora",
-      "options": {
-        "Albania": "Albanija",
-        "Austria": "Avstrija",
-        "Belarus": "Belorusija",
-        "Belgium": "Belgija",
-        "Bosnia and Herzegovina": "Bosna in Hercegovina",
-        "Bulgaria": "Bolgarija",
-        "Croatia": "Hrvaška",
-        "Cyprus": "Ciper",
-        "Czech Republic": "Češka republika",
-        "Denmark": "Danska",
-        "Estonia": "Estonija",
-        "Europe": "Evropa",
-        "Finland": "Finska",
-        "France": "Francija",
-        "Georgia": "Georgia",
-        "Germany": "Nemčija",
-        "Greece": "Grčija",
-        "Holy See (Vatican City State)": "Sveti sedež (Vatikanska mestna država)",
-        "Hungary": "Madžarska",
-        "Iceland": "Islandija",
-        "Ireland": "Irska",
-        "Israel": "Izrael",
-        "Italy": "Italija",
-        "Latvia": "Latvija",
-        "Lithuania": "Litva",
-        "Luxembourg": "Luksemburg",
-        "Macedonia": "Makedonija",
-        "Malta": "Malta",
-        "Moldova": "Moldavija",
-        "Montenegro": "Črna gora",
-        "Netherlands": "Nizozemska",
-        "Norway": "Norveška",
-        "Poland": "Poljska",
-        "Portugal": "Portugalska",
-        "Romania": "Romunija",
-        "Russia": "Rusija",
-        "Serbia": "Srbija",
-        "Slovakia": "Slovaška",
-        "Slovenia": "Slovenija",
-        "Spain": "Španija",
-        "Sweden": "Švedska",
-        "Switzerland": "Švica",
-        "Turkey": "Turčija",
-        "Ukraine": "Ukrajina",
-        "United Kingdom": "Združeno kraljestvo",
-        "United States of America": "Združene države Amerike"
-      },
       "select": "Izberite države ponudnika"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Zgrajeno z našimi API-ji",
+          "canDo": "Kaj lahko naredite z vmesniki API",
+          "getKey": "Pridobite svoj brezplačni ključ API"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Povprečno število mesečnih zahtev API",
       "dataProviders": "Ponudniki podatkov",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Teme"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Skupnosti",
+        "contact": "Kontakt",
+        "country": "Država",
+        "name": "Ime"
       }
     }
   },

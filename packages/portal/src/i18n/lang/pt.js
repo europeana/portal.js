@@ -52,11 +52,13 @@ export default {
     "depublish": "Despublicar",
     "download": "Descarregar",
     "edit": "Editar",
+    "email": "E-mail",
     "filter": "Filtro",
     "goHome": "Vá para a página inicial",
     "hide": "Esconder",
     "learnMore": "Saiba mais",
     "like": "Gosto",
+    "linkedIn": "Perfil do LinkedIn",
     "login": "Inicie sessão",
     "move": "Jogada",
     "next": "Próximo",
@@ -565,54 +567,6 @@ export default {
     },
     "COUNTRY": {
       "name": "País fornecedor",
-      "options": {
-        "Albania": "Albânia",
-        "Austria": "Áustria",
-        "Belarus": "Bielorrússia",
-        "Belgium": "Bélgica",
-        "Bosnia and Herzegovina": "Bósnia e Herzegovina",
-        "Bulgaria": "Bulgária",
-        "Croatia": "Croácia",
-        "Cyprus": "Chipre",
-        "Czech Republic": "República Checa",
-        "Denmark": "Dinamarca",
-        "Estonia": "Estónia",
-        "Europe": "Europa",
-        "Finland": "Finlândia",
-        "France": "França",
-        "Georgia": "Geórgia",
-        "Germany": "Alemanha",
-        "Greece": "Grécia",
-        "Holy See (Vatican City State)": "Santa Sé (Estado da Cidade do Vaticano)",
-        "Hungary": "Hungria",
-        "Iceland": "Islândia",
-        "Ireland": "Irlanda",
-        "Israel": "Israel",
-        "Italy": "Itália",
-        "Latvia": "Letónia",
-        "Lithuania": "Lituânia",
-        "Luxembourg": "Luxemburgo",
-        "Macedonia": "Macedónia",
-        "Malta": "Malta",
-        "Moldova": "Moldávia",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Países Baixos",
-        "Norway": "Noruega",
-        "Poland": "Polônia",
-        "Portugal": "Portugal",
-        "Romania": "Roménia",
-        "Russia": "Rússia",
-        "Serbia": "Sérvia",
-        "Slovakia": "Eslováquia",
-        "Slovenia": "Eslovênia",
-        "Spain": "Espanha",
-        "Sweden": "Suécia",
-        "Switzerland": "Suíça",
-        "Turkey": "Turquia",
-        "Ukraine": "Ucrânia",
-        "United Kingdom": "Reino Unido",
-        "United States of America": "Estados Unidos da América"
-      },
       "select": "Selecione os países fornecedores"
     },
     "CREATOR": {
@@ -1052,6 +1006,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Desenvolvido com as nossas APIs",
+          "canDo": "O que pode fazer com as APIs",
+          "getKey": "Obtenha a sua chave de API gratuita"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Pedidos de API mensais, em média",
       "dataProviders": "Fornecedores de Dados",
@@ -1211,6 +1174,14 @@ export default {
       },
       "topics": {
         "title": "Tópicos"
+      }
+    },
+    "enaMembers": {
+      "table": {
+        "communities": "Comunidades",
+        "contact": "Contacto",
+        "country": "País",
+        "name": "Nome"
       }
     }
   },

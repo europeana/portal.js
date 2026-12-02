@@ -9,8 +9,8 @@
 // TODO: it should also be auto-updated when running npm install/update/etc
 
 export default {
-  '@europeana/portal': '2.39.6',
+  '@europeana/portal': '2.40.0',
   '@nuxt/core': '2.18.1',
   'bootstrap': '4.6.2',
-  'bootstrap-vue': '2.22.0'
+  'bootstrap-vue': '2.23.1'
 };
