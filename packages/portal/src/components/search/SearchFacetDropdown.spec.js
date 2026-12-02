@@ -610,7 +610,7 @@ describe('components/search/SearchFacetDropdown', () => {
     });
 
     describe('criteria', () => {
-      it('turns the facet search term in a trimmed and lower cased string with diacritics removed', () => {
+      it('turns the facet search term into a trimmed and lower cased string with diacritics removed', () => {
         const wrapper = factory();
         wrapper.setData({
           searchFacet: '  Im löÕking For a FÅcet '
