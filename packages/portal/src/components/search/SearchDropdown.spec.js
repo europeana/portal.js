@@ -140,7 +140,7 @@ describe('components/search/SearchDropdown', () => {
   });
 
   describe('when the up or down key is pressed on an option', () => {
-    it('calls the respective handler', async() => {
+    it('sets focus on the previous or next option', async() => {
       const wrapper = factory();
 
       const allOptions = wrapper.findAll('.dropdown-item');
