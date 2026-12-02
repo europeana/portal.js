@@ -116,10 +116,10 @@ describe('components/search/SearchDropdown', () => {
     });
 
     describe('and there is a search query', () => {
-      it('filters the dropdown list to the search query', async() => {
+      it('filters the dropdown list to the normalised search query', async() => {
         const wrapper = factory({ ...testProps, search: true });
 
-        wrapper.vm.dropdownSearchQuery = 'united';
+        wrapper.vm.dropdownSearchQuery = 'üniteD';
         await wrapper.vm.$nextTick();
 
         expect(wrapper.findAll('.dropdown-item').length).toBe(1);

@@ -99,6 +99,7 @@
 </template>
 
 <script>
+  import { deburr } from 'lodash';
   import vClickOutside from 'v-click-outside';
 
   export default {
@@ -201,7 +202,7 @@
         const options = this.fieldsWithoutSelected;
 
         return options.filter(option => {
-          const exactMatch = this.labeller(option).toLowerCase().indexOf(criteria) > -1;
+          const exactMatch = deburr(this.labeller(option)).toLowerCase().indexOf(deburr(criteria)) > -1;
           return exactMatch;
         });
       },
