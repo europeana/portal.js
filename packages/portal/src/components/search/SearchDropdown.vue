@@ -277,15 +277,15 @@
         this.showDropdown = false;
         this.dropdownSearchQuery = '';
       },
-      getSiblingAnchor(event, sublingProp) {
-        return event.target.closest('li')?.[sublingProp]?.querySelector('a');
+      getSiblingDropdownItem(event, sublingProp) {
+        return event.target.closest('li')?.[sublingProp]?.querySelector('.dropdown-item');
       },
       handleUp(event) {
-        const previousLink = this.getSiblingAnchor(event, 'previousElementSibling');
+        const previousLink = this.getSiblingDropdownItem(event, 'previousElementSibling');
         previousLink?.focus();
       },
       handleDown(event) {
-        const nextLink = this.getSiblingAnchor(event, 'nextElementSibling');
+        const nextLink = this.getSiblingDropdownItem(event, 'nextElementSibling');
         nextLink?.focus();
       }
     }

@@ -140,19 +140,20 @@ describe('components/search/SearchDropdown', () => {
   });
 
   describe('when the up or down key is pressed on an option', () => {
-    it('closes the dropdown', async() => {
+    it('calls the respective handler', async() => {
       const wrapper = factory();
 
-      wrapper.vm.handleDown = sinon.spy();
-      wrapper.vm.handleUp = sinon.spy();
+      const allOptions = wrapper.findAll('.dropdown-item');
+      allOptions.at(0).element.focus = sinon.spy();
+      allOptions.at(1).element.focus = sinon.spy();
 
-      wrapper.find('nuxtlink-stub').trigger('keydown.down');
+      allOptions.at(0).trigger('keydown.down');
 
-      expect(wrapper.vm.handleDown.called).toBe(true);
+      expect(allOptions.at(1).element.focus.called).toBe(true);
 
-      wrapper.find('nuxtlink-stub').trigger('keydown.up');
+      allOptions.at(1).trigger('keydown.up');
 
-      expect(wrapper.vm.handleUp.called).toBe(true);
+      expect(allOptions.at(0).element.focus.called).toBe(true);
     });
   });
 });
