@@ -34,7 +34,8 @@ const factory = (propsData = testProps) =>
     localVue,
     propsData,
     mocks: {
-      $t: (key) => key
+      $t: (key) => key,
+      $te: () => true
     }
   });
 
