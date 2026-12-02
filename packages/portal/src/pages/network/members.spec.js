@@ -199,19 +199,20 @@ describe('pages/network/members', () => {
       });
     });
     describe('when the contacts fetch errors', () => {
-      contentfulQueryStub.withArgs(
-        sinon.match((ast) => ast?.definitions?.[0]?.name?.value === 'Contacts'),
-        sinon.match.object
-      ).resolves({ errors: [{ message: 'Unable to retrieve contacs' }] });
-
-      it('renders the static page with a message', () => {
+      it('renders the static page with an alert message instead of the table', async() => {
+        contentfulQueryStub.withArgs(
+          sinon.match((ast) => ast?.definitions?.[0]?.name?.value === 'Contacts'),
+          sinon.match.object
+        ).resolves({ errors: [{ message: 'Unable to retrieve contacs' }] });
         const wrapper = factory();
 
+        await wrapper.vm.fetch();
+
         const article = wrapper.find('article');
-        const errorContainer = wrapper.find('[data-qa="error message container"]');
+        const alertMessage = wrapper.find('[data-qa="alert message"]');
 
         expect(article.isVisible()).toBe(true);
-        expect(errorContainer.exists()).toBe(true);
+        expect(alertMessage.exists()).toBe(true);
       });
     });
   });

@@ -56,7 +56,7 @@
             <AlertMessage
               v-else
               :error="$t('errorMessage.genericUnknownError.description')"
-              data-qa="error message container"
+              data-qa="alert message"
             />
           </article>
         </b-col>
