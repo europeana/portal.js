@@ -170,6 +170,7 @@ export default {
     "time": "Évszázadok",
     "topic": "Témák"
   },
+  "breadcrumb": "Navigációs morzsa",
   "cardLabels": {
     "aggregator": "Aggregátor",
     "organisation": "Intézmény",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Színminta",
   "contentYouMightLike": "Tartalom, amely tetszhet",
+  "countries": {
+    "Europe": "Európa"
+  },
   "curatedAutomatically": "Az Europeana által automatikusan válogatott",
   "dateFilter": {
     "endDate": "Záró dátum",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Találatok szűrése",
   "footer": {
     "customiseWebsiteLanguage": "A webhely nyelvének testreszabása",
+    "disclaimerLine1": "A közös európai kulturális örökségadat-tér az Európai Unió kezdeményezése, amelyet az EU Digitális Európa programja finanszíroz. Az adattér szolgáltatásait, beleértve ezt a weboldalt is, az Europeana Alapítvány által vezetett konzorcium működteti az Európai Bizottsággal kötött szolgáltatási szerződés alapján, szerződésszám: N° 300166489.",
     "findUsElsewhere": "Megtalálsz minket itt is:",
     "footer": "Lábléc",
     "imageDescription": "Az Európai Unió támogatásával",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA-tagok jegyzéke",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Összes közösség",
+        "allCountries": "Minden ország",
         "communities": "Közösségek",
         "contact": "Kapcsolat",
         "country": "Ország",
-        "name": "Név"
+        "name": "Név",
+        "showMoreData": "További adatok megjelenítése a következőhöz: {person}",
+        "toggleMoreData": "További adatok megjelenítése vagy elrejtése"
       }
     }
   },

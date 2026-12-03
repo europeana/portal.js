@@ -170,6 +170,7 @@ export default {
     "time": "Vuosisadat",
     "topic": "Aiheet"
   },
+  "breadcrumb": "Murupolku",
   "cardLabels": {
     "aggregator": "Aggregaattori",
     "organisation": "Instituutio",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Värimalli",
   "contentYouMightLike": "Saattaisit tykätä näistä sisällöistä",
+  "countries": {
+    "Europe": "Eurooppa"
+  },
   "curatedAutomatically": "Europeanan automaattisesti kuratoima",
   "dateFilter": {
     "endDate": "Päättymispäivämäärä",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Suodata tulokset",
   "footer": {
     "customiseWebsiteLanguage": "Muokkaa verkkosivuston kieltä",
+    "disclaimerLine1": "Kulttuuriperinnön yhteinen eurooppalainen data-avaruus on Euroopan unionin aloite, jota rahoitetaan Euroopan unionin Digitaalinen Eurooppa -ohjelmasta. Data-avaruuspalveluja, mukaan lukien tämä verkkosivusto, ylläpitää Europeana-säätiön johtama konsortio Euroopan komission kanssa tehdyn palvelusopimuksen nojalla, sopimusnumero N° 300166489.",
     "findUsElsewhere": "Löydä meidät muualta",
     "footer": "Alatunniste",
     "imageDescription": "Euroopan unionin rahoittama",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA-jäsenhakemisto",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Kaikki yhteisöt",
+        "allCountries": "Kaikki maat",
         "communities": "Yhteisöt",
         "contact": "Yhteystiedot",
         "country": "Maa",
-        "name": "Nimi"
+        "name": "Nimi",
+        "showMoreData": "Näytä lisää tietoja kohteelle {person}",
+        "toggleMoreData": "Näytä tai piilota lisää tietoja"
       }
     }
   },

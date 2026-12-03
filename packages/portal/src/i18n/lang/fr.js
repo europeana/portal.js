@@ -170,6 +170,7 @@ export default {
     "time": "Des siècles",
     "topic": "Sujets"
   },
+  "breadcrumb": "Fil d’Ariane",
   "cardLabels": {
     "aggregator": "Agrégateur",
     "organisation": "Institution",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Échantillon de couleur",
   "contentYouMightLike": "Contenu susceptible de vous plaire",
+  "countries": {
+    "Europe": "Europe"
+  },
   "curatedAutomatically": "Organisé automatiquement par Europeana",
   "dateFilter": {
     "endDate": "Date de fin",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtrer les résultats",
   "footer": {
     "customiseWebsiteLanguage": "Personnaliser la langue du site web",
+    "disclaimerLine1": "L'espace européen commun de données pour le patrimoine culturel est une initiative de l'Union européenne, financée par le programme \"Europe numérique\" de l'Union européenne. Les services de l'espace de données, y compris ce site web, sont gérés par un consortium dirigé par la Fondation Europeana dans le cadre d'un contrat de service avec la Commission européenne, numéro de contrat N° 300166489.",
     "findUsElsewhere": "Retrouvez-nous ailleurs",
     "footer": "Pied de page",
     "imageDescription": "Financé par l'Union européenne",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Annuaire des membres de l'ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Toutes les communautés",
+        "allCountries": "Tous les pays",
         "communities": "Communautés",
         "contact": "Contact",
         "country": "Pays",
-        "name": "Nom"
+        "name": "Nom",
+        "showMoreData": "Afficher plus de données pour {person}",
+        "toggleMoreData": "Afficher ou masquer davantage de données"
       }
     }
   },

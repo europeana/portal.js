@@ -170,6 +170,7 @@ export default {
     "time": "Jahrhunderte",
     "topic": "Themen"
   },
+  "breadcrumb": "Brotkrumen-Navigation",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Institution",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Farbmuster",
   "contentYouMightLike": "Inhalte, die Ihnen gefallen könnten",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatisch von Europeana kuratiert",
   "dateFilter": {
     "endDate": "Enddatum",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filter Ergebnisse",
   "footer": {
     "customiseWebsiteLanguage": "Sprache der Website anpassen",
+    "disclaimerLine1": "Der gemeinsame europäische Datenraum für das kulturelle Erbe ist eine Initiative der Europäischen Union, die durch das Programm \"Digitales Europa\" der Europäischen Union finanziert wird. Die Dienste des Datenraums, einschließlich dieser Website, werden von einem Konsortium unter der Leitung der Europeana Foundation im Rahmen eines Dienstleistungsvertrags mit der Europäischen Kommission betrieben, Vertragsnummer N° 300166489.",
     "findUsElsewhere": "Finden Sie uns anderswo",
     "footer": "Fußzeile",
     "imageDescription": "Finanziert von der Europäischen Union",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA-Mitgliederverzeichnis",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Alle Gemeinschaften",
+        "allCountries": "Alle Länder",
         "communities": "Gemeinschaften",
         "contact": "Kontakt",
         "country": "Land",
-        "name": "Name"
+        "name": "Name",
+        "showMoreData": "Weitere Daten anzeigen für {person}",
+        "toggleMoreData": "Mehr Daten anzeigen oder ausblenden"
       }
     }
   },

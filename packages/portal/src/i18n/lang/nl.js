@@ -170,6 +170,7 @@ export default {
     "time": "Eeuwen",
     "topic": "Onderwerpen"
   },
+  "breadcrumb": "Broodkruimel",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Instelling",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Kleurstaal",
   "contentYouMightLike": "Content die u misschien interessant vindt",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatisch beheerd door Europeana",
   "dateFilter": {
     "endDate": "Einddatum",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Resultaten filteren",
   "footer": {
     "customiseWebsiteLanguage": "Pas de taal van de website aan",
+    "disclaimerLine1": "De gemeenschappelijke Europese dataspace voor cultureel erfgoed is een initiatief van de Europese Unie, gefinancierd door het programma Digitaal Europa van de EU. De dataspace-diensten, waaronder deze website, worden beheerd door een consortium onder leiding van de Europeana Foundation op basis van een dienstverleningsovereenkomst met de Europese Commissie, contractnummer N° 300166489.",
     "findUsElsewhere": "Vind ons ergens anders",
     "footer": "Voettekst",
     "imageDescription": "Gefinancierd door de Europese Unie",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Ledenlijst van de ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Alle gemeenschappen",
+        "allCountries": "Alle landen",
         "communities": "Gemeenschappen",
         "contact": "Contact",
         "country": "Land",
-        "name": "Naam"
+        "name": "Naam",
+        "showMoreData": "Meer gegevens weergeven voor {person}",
+        "toggleMoreData": "Meer gegevens weergeven of verbergen"
       }
     }
   },

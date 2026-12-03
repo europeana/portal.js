@@ -170,6 +170,7 @@ export default {
     "time": "Αιώνες",
     "topic": "Θέματα"
   },
+  "breadcrumb": "Διαδρομή πλοήγησης",
   "cardLabels": {
     "aggregator": "Συσσωρευτής",
     "organisation": "Ίδρυμα",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Δείγμα χρώματος",
   "contentYouMightLike": "Περιεχόμενο που μπορεί να σας αρέσει",
+  "countries": {
+    "Europe": "Ευρώπη"
+  },
   "curatedAutomatically": "Αυτόματη επιμέλεια από την Europeana",
   "dateFilter": {
     "endDate": "Ημερομηνία λήξης",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Αποτελέσματα φίλτρου",
   "footer": {
     "customiseWebsiteLanguage": "Προσαρμόστε τη γλώσσα του ιστότοπου",
+    "disclaimerLine1": "Ο κοινός ευρωπαϊκός χώρος δεδομένων για την πολιτιστική κληρονομιά είναι μια πρωτοβουλία της Ευρωπαϊκής Ένωσης, η οποία χρηματοδοτείται από το πρόγραμμα «Ψηφιακή Ευρώπη» της Ευρωπαϊκής Ένωσης. Οι υπηρεσίες του χώρου δεδομένων, συμπεριλαμβανομένου αυτού του ιστότοπου, λειτουργούν από μια κοινοπραξία με επικεφαλής το Ίδρυμα Europeana, βάσει σύμβασης παροχής υπηρεσιών με την Ευρωπαϊκή Επιτροπή, αριθμός σύμβασης N° 300166489.",
     "findUsElsewhere": "Βρείτε μας αλλού",
     "footer": "Υποσέλιδο",
     "imageDescription": "Χρηματοδοτείται από την Ευρωπαϊκή Ένωση",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Κατάλογος μελών ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Όλες οι κοινότητες",
+        "allCountries": "Όλες οι χώρες",
         "communities": "Κοινότητες",
         "contact": "Επικοινωνία",
         "country": "Χώρα",
-        "name": "Ονομα"
+        "name": "Ονομα",
+        "showMoreData": "Εμφάνιση περισσότερων δεδομένων για {person}",
+        "toggleMoreData": "Εμφάνιση ή απόκρυψη περισσότερων δεδομένων"
       }
     }
   },

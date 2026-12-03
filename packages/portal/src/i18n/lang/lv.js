@@ -170,6 +170,7 @@ export default {
     "time": "Gadsimtiem",
     "topic": "Tematikas"
   },
+  "breadcrumb": "Navigācijas ceļš",
   "cardLabels": {
     "aggregator": "Agregators",
     "organisation": "Iestāde",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Krāsu paraugs",
   "contentYouMightLike": "Iespējams, Tev patiks šis saturs",
+  "countries": {
+    "Europe": "Eiropa"
+  },
   "curatedAutomatically": "Automātiski glabāts Europeana",
   "dateFilter": {
     "endDate": "Beigu datums",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtrēt rezultātus",
   "footer": {
     "customiseWebsiteLanguage": "Pielāgojiet vietnes valodu",
+    "disclaimerLine1": "Kopējā Eiropas kultūras mantojuma datu telpa ir Eiropas Savienības iniciatīva, ko finansē Eiropas Savienības programma \"Digitālā Eiropa\". Datu telpas pakalpojumus, tostarp šo tīmekļa vietni, pārvalda konsorcijs, ko vada Europeana fonds saskaņā ar pakalpojumu līgumu ar Eiropas Komisiju, līguma numurs N° 300166489.",
     "findUsElsewhere": "Atrodiet mūs citur",
     "footer": "Kājene",
     "imageDescription": "Finansē Eiropas Savienība",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA dalībnieku direktorijs",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Visas kopienas",
+        "allCountries": "Visas valstis",
         "communities": "Kopienas",
         "contact": "Kontakti",
         "country": "Valsts",
-        "name": "Vārds"
+        "name": "Vārds",
+        "showMoreData": "Rādīt vairāk datu par {person}",
+        "toggleMoreData": "Rādīt vai slēpt vairāk datu"
       }
     }
   },

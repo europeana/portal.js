@@ -170,6 +170,7 @@ export default {
     "time": "Stoletja",
     "topic": "Teme"
   },
+  "breadcrumb": "Drobtinice",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Institucija",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Barvni vzorec",
   "contentYouMightLike": "Vsebina, ki vam bo mogoče všeč",
+  "countries": {
+    "Europe": "Evropa"
+  },
   "curatedAutomatically": "Samodejno je kurirala Europeana",
   "dateFilter": {
     "endDate": "Datum konca",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtrirajte rezultate",
   "footer": {
     "customiseWebsiteLanguage": "Prilagoditev jezika spletnega mesta",
+    "disclaimerLine1": "Skupni evropski podatkovni prostor za kulturno dediščino je pobuda Evropske unije, ki jo financira program Evropske unije za digitalno Evropo. Storitve podatkovnega prostora, vključno s tem spletnim mestom, upravlja konzorcij, ki ga vodi fundacija Europeana v okviru pogodbe o storitvah z Evropsko komisijo, številka pogodbe N° 300166489",
     "findUsElsewhere": "Najdite nas drugje",
     "footer": "Noga",
     "imageDescription": "Financira Evropska unija",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Imenik članov ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Vse skupnosti",
+        "allCountries": "Vse države",
         "communities": "Skupnosti",
         "contact": "Kontakt",
         "country": "Država",
-        "name": "Ime"
+        "name": "Ime",
+        "showMoreData": "Pokaži več podatkov za {person}",
+        "toggleMoreData": "Pokaži ali skrij več podatkov"
       }
     }
   },

@@ -170,6 +170,7 @@ export default {
     "time": "Wieki",
     "topic": "Tematy"
   },
+  "breadcrumb": "Okruszki nawigacyjne",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Instytucja",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Próbka koloru",
   "contentYouMightLike": "Treści, które mogą Ci się spodobać",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Wyselekcjonowane automatycznie przez Europeana",
   "dateFilter": {
     "endDate": "Data końcowa",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Wyniki filtrowania",
   "footer": {
     "customiseWebsiteLanguage": "Dostosuj język witryny",
+    "disclaimerLine1": "Wspólna europejska przestrzeń danych dla dziedzictwa kulturowego jest inicjatywą Unii Europejskiej, finansowaną z programu Cyfrowa Europa Unii Europejskiej. Usługi przestrzeni danych, w tym ta strona internetowa, są obsługiwane przez konsorcjum pod przewodnictwem Fundacji Europeana na podstawie umowy o świadczenie usług z Komisją Europejską, numer umowy N° 300166489.",
     "findUsElsewhere": "Znajdź nas w innych miejscach",
     "footer": "Stopka",
     "imageDescription": "Finansowane przez Unię Europejską",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Katalog członków ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Wszystkie społeczności",
+        "allCountries": "Wszystkie kraje",
         "communities": "Społeczności",
         "contact": "Kontakt",
         "country": "Kraj",
-        "name": "Nazwa"
+        "name": "Nazwa",
+        "showMoreData": "Pokaż więcej danych dla {person}",
+        "toggleMoreData": "Pokaż lub ukryj więcej danych"
       }
     }
   },

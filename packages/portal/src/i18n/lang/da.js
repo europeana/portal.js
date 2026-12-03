@@ -170,6 +170,7 @@ export default {
     "time": "Århundreder",
     "topic": "Emner"
   },
+  "breadcrumb": "Brødkrumme",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Institution",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Farveprøve",
   "contentYouMightLike": "Indhold, du måske vil synes om",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Kurateret automatisk af Europeana",
   "dateFilter": {
     "endDate": "Slutdato",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtrer resultater",
   "footer": {
     "customiseWebsiteLanguage": "Tilpas hjemmesidens sprog",
+    "disclaimerLine1": "Det fælles europæiske datarum for kulturarv er et EU-initiativ, der finansieres af EU's program for et digitalt Europa. Tjenesterne i datarummet, herunder dette websted, drives af et konsortium ledet af Europeana Foundation i henhold til en servicekontrakt med Europa-Kommissionen, kontraktnummer N° 300166489.",
     "findUsElsewhere": "Find os et andet sted",
     "footer": "Sidefod",
     "imageDescription": "Finansieret af Den Europæiske Union",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA medlemsregister",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Alle fællesskaber",
+        "allCountries": "Alle lande",
         "communities": "Fællesskaber",
         "contact": "Kontakt",
         "country": "Land",
-        "name": "Navn"
+        "name": "Navn",
+        "showMoreData": "Vis flere data for {person}",
+        "toggleMoreData": "Vis eller skjul flere data"
       }
     }
   },

@@ -170,6 +170,7 @@ export default {
     "time": "Storočia",
     "topic": "Témy"
   },
+  "breadcrumb": "Navigačná stopa",
   "cardLabels": {
     "aggregator": "Agregátor",
     "organisation": "Inštitúcia",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Farebná vzorkovník",
   "contentYouMightLike": "Obsah, ktorý by sa vám mohol páčiť",
+  "countries": {
+    "Europe": "Európa"
+  },
   "curatedAutomatically": "Spravované automaticky spol. Europeana",
   "dateFilter": {
     "endDate": "Dátum ukončenia",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtrovať výsledky",
   "footer": {
     "customiseWebsiteLanguage": "Prispôsobenie jazyka webovej lokality",
+    "disclaimerLine1": "Spoločný európsky dátový priestor pre kultúrne dedičstvo je iniciatívou Európskej únie financovanou z programu Európskej únie Digitálna Európa. Služby dátového priestoru vrátane tejto webovej stránky prevádzkuje konzorcium vedené nadáciou Europeana na základe zmluvy o poskytovaní služieb s Európskou komisiou, číslo zmluvy N° 300166489.",
     "findUsElsewhere": "Nájdite nás aj inde",
     "footer": "Päta",
     "imageDescription": "Financované Európskou úniou",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Adresár členov ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Všetky komunity",
+        "allCountries": "Všetky krajiny",
         "communities": "Komunity",
         "contact": "Kontakt",
         "country": "Krajina:",
-        "name": "Meno"
+        "name": "Meno",
+        "showMoreData": "Zobraziť viac údajov pre {person}",
+        "toggleMoreData": "Zobraziť alebo skryť ďalšie údaje"
       }
     }
   },

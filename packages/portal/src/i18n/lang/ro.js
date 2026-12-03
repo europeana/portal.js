@@ -170,6 +170,7 @@ export default {
     "time": "Secole",
     "topic": "Subiecte"
   },
+  "breadcrumb": "Fir de navigare",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Instituție",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Specimen de culoare",
   "contentYouMightLike": "Conținut care ți-ar putea plăcea",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Curat automat de Europeana",
   "dateFilter": {
     "endDate": "Data de încheiere",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtrați rezultatele",
   "footer": {
     "customiseWebsiteLanguage": "Personalizați limba de pe pagina de internet",
+    "disclaimerLine1": "Spațiul european comun de date pentru patrimoniul cultural este o inițiativă a Uniunii Europene, finanțată de Programul Europa digitală al Uniunii Europene. Serviciile de spațiu de date, inclusiv acest site web, sunt operate de un consorțiu condus de Fundația Europeana în cadrul unui contract de servicii cu Comisia Europeană, numărul contractului N° 300166489",
     "findUsElsewhere": "Ne puteți găsi și în altă parte",
     "footer": "Subsol",
     "imageDescription": "Finanțat de Uniunea Europeană",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Directorul membrilor ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Toate comunitățile",
+        "allCountries": "Toate țările",
         "communities": "Comunități",
         "contact": "Contact",
         "country": "Țara",
-        "name": "Nume"
+        "name": "Nume",
+        "showMoreData": "Afișează mai multe date pentru {person}",
+        "toggleMoreData": "Afișează sau ascunde mai multe date"
       }
     }
   },

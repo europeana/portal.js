@@ -170,6 +170,7 @@ export default {
     "time": "Šimtmečiai",
     "topic": "Potemė"
   },
+  "breadcrumb": "Naršymo takas",
   "cardLabels": {
     "aggregator": "Agregatorius",
     "organisation": "Institucija",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Spalvų pavyzdys",
   "contentYouMightLike": "Turinys, kuris jums gali patikti",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatiškai kuruoja „Europeana“.",
   "dateFilter": {
     "endDate": "Pabaigos data",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtruoti rezultatus",
   "footer": {
     "customiseWebsiteLanguage": "Pasirinkti tinklalapio kalbą",
+    "disclaimerLine1": "Europos bendra kultūros paveldo duomenų erdvė yra Europos Sąjungos iniciatyva, finansuojama pagal Europos Sąjungos Skaitmeninės Europos programą. Duomenų erdvės paslaugas, įskaitant šią interneto svetainę, teikia Europeana fondo vadovaujamas konsorciumas pagal paslaugų sutartį su Europos Komisija, sutarties numeris N° 300166489.",
     "findUsElsewhere": "Raskite mus kitur",
     "footer": "Poraštė",
     "imageDescription": "Finansuoja Europos Sąjunga",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA narių katalogas",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Visos bendruomenės",
+        "allCountries": "Visos šalys",
         "communities": "Bendruomenės",
         "contact": "Kontaktai",
         "country": "Šalis",
-        "name": "Vardas"
+        "name": "Vardas",
+        "showMoreData": "Rodyti daugiau duomenų apie {person}",
+        "toggleMoreData": "Rodyti arba slėpti daugiau duomenų"
       }
     }
   },

@@ -170,6 +170,7 @@ export default {
     "time": "Sekli",
     "topic": "Suġġetti"
   },
+  "breadcrumb": "Frak tal-ħobż",
   "cardLabels": {
     "aggregator": "Aggregatur",
     "organisation": "Istituzzjoni",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Swatch tal-kuluri",
   "contentYouMightLike": "Kontenut li jista' jinteressak",
+  "countries": {
+    "Europe": "Ewropa"
+  },
   "curatedAutomatically": "Amministrat awtomatikament minn Europeana",
   "dateFilter": {
     "endDate": "Data tat-tmiem",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Riżultati tal-filtru",
   "footer": {
     "customiseWebsiteLanguage": "Ippersonalizza l-lingwa tas-sit web",
+    "disclaimerLine1": "L-ispazju komuni Ewropew tad-dejta għall-wirt kulturali huwa inizjattiva tal-Unjoni Ewropea, iffinanzjata mill-Programm Diġitali tal-Ewropa tal-Unjoni Ewropea. Is-servizzi tal-ispazju tad-dejta, inkluż dan is-sit elettroniku, huma mħaddma minn konsorzju mmexxi mill-Fondazzjoni Europeana taħt kuntratt ta’ servizz mal-Kummissjoni Ewropea, numru tal-kuntratt N° 300166489.",
     "findUsElsewhere": "Sibna x'imkien ieħor",
     "footer": "Footer",
     "imageDescription": "Ffinanzjat mill-Unjoni Ewropea",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Direttorju tal-membri tal-ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Il-komunitajiet kollha",
+        "allCountries": "Il-pajjiżi kollha",
         "communities": "Komunitajiet",
         "contact": "Kuntatt",
         "country": "Pajjiż",
-        "name": "Isem"
+        "name": "Isem",
+        "showMoreData": "Uri aktar data għal {person}",
+        "toggleMoreData": "Uri jew aħbi aktar data"
       }
     }
   },

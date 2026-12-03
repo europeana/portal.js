@@ -170,6 +170,7 @@ export default {
     "time": "Céadta",
     "topic": "Ábhair"
   },
+  "breadcrumb": "Conair nascleanúna",
   "cardLabels": {
     "aggregator": "Comhbhailitheoir",
     "organisation": "Institiúid",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Swatch dath",
   "contentYouMightLike": "Ábhar b’fhéidir gur mhaith leat",
+  "countries": {
+    "Europe": "An Eoraip"
+  },
   "curatedAutomatically": "Coimeádaithe go huathoibríoch ag Europeana",
   "dateFilter": {
     "endDate": "Dáta deiridh",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Scag torthaí",
   "footer": {
     "customiseWebsiteLanguage": "Saincheap teanga an láithreáin ghréasáin",
+    "disclaimerLine1": "Is tionscnamh de chuid an Aontais Eorpaigh é an spás sonraí Eorpach coiteann do oidhreacht chultúrtha, atá maoinithe ag Clár Dhigiteach na hEorpa de chuid an Aontais Eorpaigh. Tá na seirbhísí spáis sonraí, lena n-áirítear an suíomh gréasáin seo, á n-oibriú ag comhaontas faoi cheannaireacht Fhondúireacht Europeana faoi chonradh seirbhíse leis an gCoimisiún Eorpach, uimhir chonartha N° 300166489.",
     "findUsElsewhere": "Aimsigh muid áit eile",
     "footer": "Buntásc",
     "imageDescription": "Maoinithe ag an Aontas Eorpach",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Eolaire comhaltaí ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Gach pobal",
+        "allCountries": "Gach tír",
         "communities": "Pobail",
         "contact": "Teagmháil",
         "country": "Tír",
-        "name": "Ainm"
+        "name": "Ainm",
+        "showMoreData": "Taispeáin tuilleadh sonraí le haghaidh {person}",
+        "toggleMoreData": "Taispeáin nó folaigh tuilleadh sonraí"
       }
     }
   },
