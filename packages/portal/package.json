@@ -1,6 +1,6 @@
 {
   "name": "@europeana/portal",
-  "version": "2.40.1",
+  "version": "2.40.2",
   "description": "Europeana Portal",
   "scripts": {
     "analyze": "nuxt build --analyze",
