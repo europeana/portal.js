@@ -170,6 +170,7 @@ export default {
     "time": "Αιώνες",
     "topic": "Θέματα"
   },
+  "breadcrumb": "Διαδρομή πλοήγησης",
   "cardLabels": {
     "aggregator": "Συσσωρευτής",
     "organisation": "Ίδρυμα",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Δείγμα χρώματος",
   "contentYouMightLike": "Περιεχόμενο που μπορεί να σας αρέσει",
+  "countries": {
+    "Europe": "Ευρώπη"
+  },
   "curatedAutomatically": "Αυτόματη επιμέλεια από την Europeana",
   "dateFilter": {
     "endDate": "Ημερομηνία λήξης",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Κατάλογος μελών ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Όλες οι κοινότητες",
+        "allCountries": "Όλες οι χώρες",
         "communities": "Κοινότητες",
         "contact": "Επικοινωνία",
         "country": "Χώρα",
-        "name": "Ονομα"
+        "name": "Ονομα",
+        "showMoreData": "Εμφάνιση περισσότερων δεδομένων για {person}",
+        "toggleMoreData": "Εμφάνιση ή απόκρυψη περισσότερων δεδομένων"
       }
     }
   },

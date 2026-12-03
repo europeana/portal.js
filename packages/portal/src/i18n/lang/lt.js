@@ -170,6 +170,7 @@ export default {
     "time": "Šimtmečiai",
     "topic": "Potemė"
   },
+  "breadcrumb": "Naršymo takas",
   "cardLabels": {
     "aggregator": "Agregatorius",
     "organisation": "Institucija",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Spalvų pavyzdys",
   "contentYouMightLike": "Turinys, kuris jums gali patikti",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatiškai kuruoja „Europeana“.",
   "dateFilter": {
     "endDate": "Pabaigos data",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA narių katalogas",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Visos bendruomenės",
+        "allCountries": "Visos šalys",
         "communities": "Bendruomenės",
         "contact": "Kontaktai",
         "country": "Šalis",
-        "name": "Vardas"
+        "name": "Vardas",
+        "showMoreData": "Rodyti daugiau duomenų apie {person}",
+        "toggleMoreData": "Rodyti arba slėpti daugiau duomenų"
       }
     }
   },

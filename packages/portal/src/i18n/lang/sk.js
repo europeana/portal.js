@@ -170,6 +170,7 @@ export default {
     "time": "Storočia",
     "topic": "Témy"
   },
+  "breadcrumb": "Navigačná stopa",
   "cardLabels": {
     "aggregator": "Agregátor",
     "organisation": "Inštitúcia",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Farebná vzorkovník",
   "contentYouMightLike": "Obsah, ktorý by sa vám mohol páčiť",
+  "countries": {
+    "Europe": "Európa"
+  },
   "curatedAutomatically": "Spravované automaticky spol. Europeana",
   "dateFilter": {
     "endDate": "Dátum ukončenia",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Adresár členov ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Všetky komunity",
+        "allCountries": "Všetky krajiny",
         "communities": "Komunity",
         "contact": "Kontakt",
         "country": "Krajina:",
-        "name": "Meno"
+        "name": "Meno",
+        "showMoreData": "Zobraziť viac údajov pre {person}",
+        "toggleMoreData": "Zobraziť alebo skryť ďalšie údaje"
       }
     }
   },

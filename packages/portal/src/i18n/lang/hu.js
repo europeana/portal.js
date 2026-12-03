@@ -170,6 +170,7 @@ export default {
     "time": "Évszázadok",
     "topic": "Témák"
   },
+  "breadcrumb": "Navigációs morzsa",
   "cardLabels": {
     "aggregator": "Aggregátor",
     "organisation": "Intézmény",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Színminta",
   "contentYouMightLike": "Tartalom, amely tetszhet",
+  "countries": {
+    "Europe": "Európa"
+  },
   "curatedAutomatically": "Az Europeana által automatikusan válogatott",
   "dateFilter": {
     "endDate": "Záró dátum",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA-tagok jegyzéke",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Összes közösség",
+        "allCountries": "Minden ország",
         "communities": "Közösségek",
         "contact": "Kapcsolat",
         "country": "Ország",
-        "name": "Név"
+        "name": "Név",
+        "showMoreData": "További adatok megjelenítése a következőhöz: {person}",
+        "toggleMoreData": "További adatok megjelenítése vagy elrejtése"
       }
     }
   },

@@ -170,6 +170,7 @@ export default {
     "time": "Secole",
     "topic": "Subiecte"
   },
+  "breadcrumb": "Fir de navigare",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Instituție",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Specimen de culoare",
   "contentYouMightLike": "Conținut care ți-ar putea plăcea",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Curat automat de Europeana",
   "dateFilter": {
     "endDate": "Data de încheiere",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Directorul membrilor ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Toate comunitățile",
+        "allCountries": "Toate țările",
         "communities": "Comunități",
         "contact": "Contact",
         "country": "Țara",
-        "name": "Nume"
+        "name": "Nume",
+        "showMoreData": "Afișează mai multe date pentru {person}",
+        "toggleMoreData": "Afișează sau ascunde mai multe date"
       }
     }
   },

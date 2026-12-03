@@ -170,6 +170,7 @@ export default {
     "time": "Céadta",
     "topic": "Ábhair"
   },
+  "breadcrumb": "Conair nascleanúna",
   "cardLabels": {
     "aggregator": "Comhbhailitheoir",
     "organisation": "Institiúid",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Swatch dath",
   "contentYouMightLike": "Ábhar b’fhéidir gur mhaith leat",
+  "countries": {
+    "Europe": "An Eoraip"
+  },
   "curatedAutomatically": "Coimeádaithe go huathoibríoch ag Europeana",
   "dateFilter": {
     "endDate": "Dáta deiridh",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Eolaire comhaltaí ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Gach pobal",
+        "allCountries": "Gach tír",
         "communities": "Pobail",
         "contact": "Teagmháil",
         "country": "Tír",
-        "name": "Ainm"
+        "name": "Ainm",
+        "showMoreData": "Taispeáin tuilleadh sonraí le haghaidh {person}",
+        "toggleMoreData": "Taispeáin nó folaigh tuilleadh sonraí"
       }
     }
   },

@@ -170,6 +170,7 @@ export default {
     "time": "Stoletja",
     "topic": "Teme"
   },
+  "breadcrumb": "Drobtinice",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Institucija",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Barvni vzorec",
   "contentYouMightLike": "Vsebina, ki vam bo mogoče všeč",
+  "countries": {
+    "Europe": "Evropa"
+  },
   "curatedAutomatically": "Samodejno je kurirala Europeana",
   "dateFilter": {
     "endDate": "Datum konca",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Imenik članov ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Vse skupnosti",
+        "allCountries": "Vse države",
         "communities": "Skupnosti",
         "contact": "Kontakt",
         "country": "Država",
-        "name": "Ime"
+        "name": "Ime",
+        "showMoreData": "Pokaži več podatkov za {person}",
+        "toggleMoreData": "Pokaži ali skrij več podatkov"
       }
     }
   },

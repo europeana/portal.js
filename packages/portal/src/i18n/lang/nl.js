@@ -170,6 +170,7 @@ export default {
     "time": "Eeuwen",
     "topic": "Onderwerpen"
   },
+  "breadcrumb": "Broodkruimel",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Instelling",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Kleurstaal",
   "contentYouMightLike": "Content die u misschien interessant vindt",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatisch beheerd door Europeana",
   "dateFilter": {
     "endDate": "Einddatum",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Ledenlijst van de ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Alle gemeenschappen",
+        "allCountries": "Alle landen",
         "communities": "Gemeenschappen",
         "contact": "Contact",
         "country": "Land",
-        "name": "Naam"
+        "name": "Naam",
+        "showMoreData": "Meer gegevens weergeven voor {person}",
+        "toggleMoreData": "Meer gegevens weergeven of verbergen"
       }
     }
   },

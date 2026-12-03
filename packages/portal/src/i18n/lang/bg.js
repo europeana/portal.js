@@ -170,6 +170,7 @@ export default {
     "time": "Векове",
     "topic": "Рубрика"
   },
+  "breadcrumb": "Навигационна пътека",
   "cardLabels": {
     "aggregator": "Агрегатор",
     "organisation": "Институция",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Цветен образец",
   "contentYouMightLike": "Съдържание, което може да ви хареса",
+  "countries": {
+    "Europe": "Европа"
+  },
   "curatedAutomatically": "Автоматично организирано от Europeana",
   "dateFilter": {
     "endDate": "Крайна дата",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Директория на членовете на ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Всички общности",
+        "allCountries": "Всички държави",
         "communities": "Общности",
         "contact": "Контакт",
         "country": "Държава:",
-        "name": "Име"
+        "name": "Име",
+        "showMoreData": "Покажи повече данни за {person}",
+        "toggleMoreData": "Показване или скриване на повече данни"
       }
     }
   },

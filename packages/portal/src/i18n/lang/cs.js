@@ -170,6 +170,7 @@ export default {
     "time": "Století",
     "topic": "Tématy"
   },
+  "breadcrumb": "Drobečková navigace",
   "cardLabels": {
     "aggregator": "Agregátor",
     "organisation": "Instituce",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Vzorník barev",
   "contentYouMightLike": "Obsah, který by se vám mohl líbit",
+  "countries": {
+    "Europe": "Evropa"
+  },
   "curatedAutomatically": "Kurátorem je automaticky Europeana",
   "dateFilter": {
     "endDate": "Datum do",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Adresář členů ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Všechny komunity",
+        "allCountries": "Všechny země",
         "communities": "Komunity",
         "contact": "Kontakt",
         "country": "Země",
-        "name": "Název"
+        "name": "Název",
+        "showMoreData": "Zobrazit více dat pro {person}",
+        "toggleMoreData": "Zobrazit nebo skrýt další data"
       }
     }
   },

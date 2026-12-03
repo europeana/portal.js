@@ -170,6 +170,7 @@ export default {
     "time": "Mendeak",
     "topic": "Gaiak"
   },
+  "breadcrumb": "Ogi-apurra",
   "cardLabels": {
     "aggregator": "Agregatzailea",
     "organisation": "Erakundea:",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Kolore swatch",
   "contentYouMightLike": "Gustatu ahal zaizun edukia",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Europeanak automatikoki komisario lanak egin ditu",
   "dateFilter": {
     "endDate": "Amaiera data",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENAko kideen direktorioa",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Komunitate guztiak",
+        "allCountries": "Herrialde guztiak",
         "communities": "Komunitateak",
         "contact": "Kontaktua",
         "country": "Herrialdea",
-        "name": "Izena"
+        "name": "Izena",
+        "showMoreData": "Erakutsi datu gehiago {person}-rako",
+        "toggleMoreData": "Erakutsi edo ezkutatu datu gehiago"
       }
     }
   },

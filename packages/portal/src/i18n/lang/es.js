@@ -170,6 +170,7 @@ export default {
     "time": "Siglos",
     "topic": "Temática"
   },
+  "breadcrumb": "Miga de pan",
   "cardLabels": {
     "aggregator": "Agregador",
     "organisation": "Institución",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Muestra de color",
   "contentYouMightLike": "Contenido que quizá te guste",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Comisariados automáticamente por Europeana",
   "dateFilter": {
     "endDate": "Fecha de finalización",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Directorio de miembros de la ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Todas las comunidades",
+        "allCountries": "Todos los países",
         "communities": "Comunidades",
         "contact": "Contacto",
         "country": "País",
-        "name": "Nombre"
+        "name": "Nombre",
+        "showMoreData": "Mostrar más datos de {person}",
+        "toggleMoreData": "Mostrar u ocultar más datos"
       }
     }
   },

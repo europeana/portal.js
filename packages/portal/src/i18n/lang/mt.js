@@ -170,6 +170,7 @@ export default {
     "time": "Sekli",
     "topic": "Suġġetti"
   },
+  "breadcrumb": "Frak tal-ħobż",
   "cardLabels": {
     "aggregator": "Aggregatur",
     "organisation": "Istituzzjoni",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Swatch tal-kuluri",
   "contentYouMightLike": "Kontenut li jista' jinteressak",
+  "countries": {
+    "Europe": "Ewropa"
+  },
   "curatedAutomatically": "Amministrat awtomatikament minn Europeana",
   "dateFilter": {
     "endDate": "Data tat-tmiem",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Direttorju tal-membri tal-ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Il-komunitajiet kollha",
+        "allCountries": "Il-pajjiżi kollha",
         "communities": "Komunitajiet",
         "contact": "Kuntatt",
         "country": "Pajjiż",
-        "name": "Isem"
+        "name": "Isem",
+        "showMoreData": "Uri aktar data għal {person}",
+        "toggleMoreData": "Uri jew aħbi aktar data"
       }
     }
   },

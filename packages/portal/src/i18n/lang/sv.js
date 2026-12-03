@@ -170,6 +170,7 @@ export default {
     "time": "Århundraden",
     "topic": "Ämnen"
   },
+  "breadcrumb": "Brödsmula",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Institution",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Färgprov",
   "contentYouMightLike": "Innehåll du kanske skulle gilla",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Sammanställt automatiskt av Europeana",
   "dateFilter": {
     "endDate": "Slutdatum",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Medlemsförteckning för ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Alla samhällen",
+        "allCountries": "Alla länder",
         "communities": "Samhällen",
         "contact": "Kontakt",
         "country": "Land",
-        "name": "Namn"
+        "name": "Namn",
+        "showMoreData": "Visa mer data för {person}",
+        "toggleMoreData": "Visa eller dölj mer information"
       }
     }
   },

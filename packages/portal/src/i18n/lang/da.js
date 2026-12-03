@@ -170,6 +170,7 @@ export default {
     "time": "Århundreder",
     "topic": "Emner"
   },
+  "breadcrumb": "Brødkrumme",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Institution",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Farveprøve",
   "contentYouMightLike": "Indhold, du måske vil synes om",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Kurateret automatisk af Europeana",
   "dateFilter": {
     "endDate": "Slutdato",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA medlemsregister",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Alle fællesskaber",
+        "allCountries": "Alle lande",
         "communities": "Fællesskaber",
         "contact": "Kontakt",
         "country": "Land",
-        "name": "Navn"
+        "name": "Navn",
+        "showMoreData": "Vis flere data for {person}",
+        "toggleMoreData": "Vis eller skjul flere data"
       }
     }
   },

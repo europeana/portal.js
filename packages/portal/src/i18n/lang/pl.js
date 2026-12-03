@@ -170,6 +170,7 @@ export default {
     "time": "Wieki",
     "topic": "Tematy"
   },
+  "breadcrumb": "Okruszki nawigacyjne",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Instytucja",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Próbka koloru",
   "contentYouMightLike": "Treści, które mogą Ci się spodobać",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Wyselekcjonowane automatycznie przez Europeana",
   "dateFilter": {
     "endDate": "Data końcowa",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Katalog członków ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Wszystkie społeczności",
+        "allCountries": "Wszystkie kraje",
         "communities": "Społeczności",
         "contact": "Kontakt",
         "country": "Kraj",
-        "name": "Nazwa"
+        "name": "Nazwa",
+        "showMoreData": "Pokaż więcej danych dla {person}",
+        "toggleMoreData": "Pokaż lub ukryj więcej danych"
       }
     }
   },

@@ -170,6 +170,7 @@ export default {
     "time": "Des siècles",
     "topic": "Sujets"
   },
+  "breadcrumb": "Fil d’Ariane",
   "cardLabels": {
     "aggregator": "Agrégateur",
     "organisation": "Institution",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Échantillon de couleur",
   "contentYouMightLike": "Contenu susceptible de vous plaire",
+  "countries": {
+    "Europe": "Europe"
+  },
   "curatedAutomatically": "Organisé automatiquement par Europeana",
   "dateFilter": {
     "endDate": "Date de fin",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Annuaire des membres de l'ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Toutes les communautés",
+        "allCountries": "Tous les pays",
         "communities": "Communautés",
         "contact": "Contact",
         "country": "Pays",
-        "name": "Nom"
+        "name": "Nom",
+        "showMoreData": "Afficher plus de données pour {person}",
+        "toggleMoreData": "Afficher ou masquer davantage de données"
       }
     }
   },

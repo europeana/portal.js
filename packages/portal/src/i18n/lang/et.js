@@ -170,6 +170,7 @@ export default {
     "time": "Sajandeid",
     "topic": "Teemad"
   },
+  "breadcrumb": "Leivapuru",
   "cardLabels": {
     "aggregator": "Agregaator",
     "organisation": "Institutsioon",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Värvivalik",
   "contentYouMightLike": "Sisu, mis võib teile meeldida",
+  "countries": {
+    "Europe": "Euroopa"
+  },
   "curatedAutomatically": "Kuraator on automaatselt Europeana",
   "dateFilter": {
     "endDate": "Lõppkuupäev",
@@ -1177,11 +1181,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA liikmete kataloog",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Kõik kogukonnad",
+        "allCountries": "Kõik riigid",
         "communities": "Kogukonnad",
         "contact": "Kontakt",
         "country": "Riik",
-        "name": "Nimi"
+        "name": "Nimi",
+        "showMoreData": "Kuva rohkem andmeid: {person}",
+        "toggleMoreData": "Kuva või peida rohkem andmeid"
       }
     }
   },
