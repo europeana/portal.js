@@ -1226,7 +1226,8 @@ export default {
         "contact": "Contact",
         "country": "Country",
         "name": "Name",
-        "showMoreData": "Show more data for {person}"
+        "showMoreData": "Show more data for {person}",
+        "toggleMoreData": "Show or hide more data"
       }
     }
   },

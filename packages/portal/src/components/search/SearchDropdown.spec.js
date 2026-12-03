@@ -127,4 +127,34 @@ describe('components/search/SearchDropdown', () => {
       });
     });
   });
+
+  describe('when the dropdown is open and the escape key is pressed', () => {
+    it('closes the dropdown', async() => {
+      const wrapper = factory();
+
+      wrapper.vm.showDropdown = true;
+
+      wrapper.find('.dropdown-toggle').trigger('keydown.escape');
+      expect(wrapper.vm.showDropdown).toBe(false);
+      expect(wrapper.vm.clickOutsideConfig.isActive).toBe(false);
+    });
+  });
+
+  describe('when the up or down key is pressed on an option', () => {
+    it('sets focus on the previous or next option', async() => {
+      const wrapper = factory();
+
+      const allOptions = wrapper.findAll('.dropdown-item');
+      allOptions.at(0).element.focus = sinon.spy();
+      allOptions.at(1).element.focus = sinon.spy();
+
+      allOptions.at(0).trigger('keydown.down');
+
+      expect(allOptions.at(1).element.focus.called).toBe(true);
+
+      allOptions.at(1).trigger('keydown.up');
+
+      expect(allOptions.at(0).element.focus.called).toBe(true);
+    });
+  });
 });

@@ -31,6 +31,7 @@
         :aria-owns="showDropdown ? dropdownMenuId : null"
         :aria-controls="showDropdown ? dropdownMenuId : null"
         @click="handleDropdownToggleClick"
+        @keydown.escape="closeDropdown"
       >
         {{ placeholder || name }}
       </button>
@@ -38,6 +39,7 @@
         :id="dropdownMenuId"
         class="dropdown-menu"
         :class="{ show: showDropdown }"
+        @keydown.escape="closeDropdown"
       >
         <LoadingSpinner
           v-if="!fieldsFetched"
@@ -81,6 +83,8 @@
                 class="dropdown-item"
                 :data-qa="`dropdown item ${item}`"
                 :to="filterToLink(item)"
+                @keydown.up.native.prevent="handleUp"
+                @keydown.down.native.prevent="handleDown"
               >
                 {{ labeller(item) }}
               </NuxtLink>
@@ -280,6 +284,17 @@
         this.setClickOutsideConfigIsActive(false);
         this.showDropdown = false;
         this.dropdownSearchQuery = '';
+      },
+      getSiblingDropdownItem(event, sublingProp) {
+        return event.target.closest('li')?.[sublingProp]?.querySelector('.dropdown-item');
+      },
+      handleUp(event) {
+        const previousLink = this.getSiblingDropdownItem(event, 'previousElementSibling');
+        previousLink?.focus();
+      },
+      handleDown(event) {
+        const nextLink = this.getSiblingDropdownItem(event, 'nextElementSibling');
+        nextLink?.focus();
       }
     }
   };
