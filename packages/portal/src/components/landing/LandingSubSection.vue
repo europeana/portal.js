@@ -54,6 +54,11 @@
           :section="section"
           title-tag="h3"
         />
+        <LandingAutomatedPersonGroup
+          v-else-if="contentfulEntryHasContentType(section, 'AutomatedPersonGroup')"
+          :section="section"
+          title-tag="h3"
+        />
       </div>
     </b-container>
   </div>
@@ -68,6 +73,7 @@
     name: 'LandingSubSection',
 
     components: {
+      LandingAutomatedPersonGroup: () => import('@/components/landing/LandingAutomatedPersonGroup'),
       LandingContentCardGroup: () => import('@/components/landing/LandingContentCardGroup'),
       LandingAutomatedCardGroup: () => import('@/components/landing/LandingAutomatedCardGroup'),
       LandingIllustrationGroup: () => import('@/components/landing/LandingIllustrationGroup'),
