@@ -7,6 +7,7 @@
 
 <script>
   import LandingPersonSection from '@/components/landing/LandingPersonSection';
+  import contactsByGroupIdentifierGraphql from '@/graphql/queries/contactsByGroupIdentifier.graphql';
 
   export default {
     name: 'LandingAutomatedPersonGroup',
@@ -36,6 +37,18 @@
       return {
         people: []
       };
+    },
+
+    async fetch() {
+      const variables = {
+        groupIdentifier: this.section.identifier,
+        locale: this.$i18n.localeProperties.iso,
+        preview: this.$route.query?.mode === 'preview'
+      };
+
+      const response = await this.$contentful.query(contactsByGroupIdentifierGraphql, variables);
+
+      this.people = response?.data?.zohoContactCollection?.items;
     },
 
     computed: {
