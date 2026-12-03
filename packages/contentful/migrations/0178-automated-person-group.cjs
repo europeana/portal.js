@@ -7,7 +7,7 @@ module.exports = function(migration) {
 
   automatedPersonGroup
     .createField('identifier')
-    .name('Group ID')
+    .name('Group name')
     .type('Symbol')
     .localized(false)
     .required(true)
@@ -18,6 +18,37 @@ module.exports = function(migration) {
     ])
     .disabled(false)
     .omitted(false);
+
+  automatedPersonGroup
+    .createField('headline')
+    .name('Title')
+    .type('Symbol')
+    .localized(true)
+    .required(false)
+    .validations([])
+    .disabled(false)
+    .omitted(false);
+
+  automatedPersonGroup
+    .createField('text')
+    .name('Description')
+    .type('Text')
+    .localized(true)
+    .required(false)
+    .validations([])
+    .disabled(false)
+    .omitted(false);
+
+  automatedPersonGroup.changeFieldControl(
+    'identifier',
+    'builtin',
+    'singleLine',
+    {
+      helpText: 'Should be identical to the person role value'
+    }
+  );
+
+  automatedPersonGroup.changeFieldControl('text', 'builtin', 'markdown', {});
 
   const blogPosting = migration.editContentType('blogPosting');
 
