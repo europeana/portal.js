@@ -170,6 +170,7 @@ export default {
     "time": "Sajandeid",
     "topic": "Teemad"
   },
+  "breadcrumb": "Leivapuru",
   "cardLabels": {
     "aggregator": "Agregaator",
     "organisation": "Institutsioon",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Värvivalik",
   "contentYouMightLike": "Sisu, mis võib teile meeldida",
+  "countries": {
+    "Europe": "Euroopa"
+  },
   "curatedAutomatically": "Kuraator on automaatselt Europeana",
   "dateFilter": {
     "endDate": "Lõppkuupäev",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtreeri tulemusi",
   "footer": {
     "customiseWebsiteLanguage": "Kohandage veebisaidi keelt",
+    "disclaimerLine1": "Ühine Euroopa kultuuripärandi andmeruum on Euroopa Liidu algatus, mida rahastatakse Euroopa Liidu programmi Digitaalne Euroopa kaudu. Andmeruumi teenuseid, sealhulgas seda veebisaiti, haldab konsortsium, mida juhib Europeana Fond Euroopa Komisjoni teenuslepingu alusel, lepingu number N° 300166489.",
     "findUsElsewhere": "Leidke meid mujalt",
     "footer": "Jalus",
     "imageDescription": "Rahastab Euroopa Liit",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA liikmete kataloog",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Kõik kogukonnad",
+        "allCountries": "Kõik riigid",
         "communities": "Kogukonnad",
         "contact": "Kontakt",
         "country": "Riik",
-        "name": "Nimi"
+        "name": "Nimi",
+        "showMoreData": "Kuva rohkem andmeid: {person}",
+        "toggleMoreData": "Kuva või peida rohkem andmeid"
       }
     }
   },

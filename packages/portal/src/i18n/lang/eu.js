@@ -170,6 +170,7 @@ export default {
     "time": "Mendeak",
     "topic": "Gaiak"
   },
+  "breadcrumb": "Ogi-apurra",
   "cardLabels": {
     "aggregator": "Agregatzailea",
     "organisation": "Erakundea:",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Kolore swatch",
   "contentYouMightLike": "Gustatu ahal zaizun edukia",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Europeanak automatikoki komisario lanak egin ditu",
   "dateFilter": {
     "endDate": "Amaiera data",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Iragazi emaitzak",
   "footer": {
     "customiseWebsiteLanguage": "Pertsonalizatu webgunearen hizkuntza",
+    "disclaimerLine1": "Europako kultura-ondarearen datu-espazio komun europarra Europar Batasunaren ekimena da, Europar Batasunaren Europa Digitala Programak finantzatua. Datu-espazioko zerbitzuak, webgune hau barne, Europeana Fundazioak gidatutako partzuergo batek kudeatzen ditu, Europako Batzordearekin egindako zerbitzu-kontratu baten bidez, kontratu zenbakia N° 300166489.",
     "findUsElsewhere": "Beste nonbait aurkitu gaitzazu",
     "footer": "Orri-oin",
     "imageDescription": "Europar Batasunak finantzatua",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENAko kideen direktorioa",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Komunitate guztiak",
+        "allCountries": "Herrialde guztiak",
         "communities": "Komunitateak",
         "contact": "Kontaktua",
         "country": "Herrialdea",
-        "name": "Izena"
+        "name": "Izena",
+        "showMoreData": "Erakutsi datu gehiago {person}-rako",
+        "toggleMoreData": "Erakutsi edo ezkutatu datu gehiago"
       }
     }
   },

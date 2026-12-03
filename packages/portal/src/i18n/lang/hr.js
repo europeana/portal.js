@@ -170,6 +170,7 @@ export default {
     "time": "Stoljeća",
     "topic": "Sadržaj"
   },
+  "breadcrumb": "Navigacijske mrvice",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Institucija",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Uzorak u boji",
   "contentYouMightLike": "Sadržaj koji bi vam se mogao svidjeti",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatski kustos Europeana",
   "dateFilter": {
     "endDate": "Datum završetka",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtrirajte rezultate",
   "footer": {
     "customiseWebsiteLanguage": "Prilagodite jezik internetske stranice",
+    "disclaimerLine1": "Zajednički europski podatkovni prostor za kulturnu baštinu inicijativa je Europske unije koja se financira iz programa Europske unije Digitalna Europa. Uslugama podatkovnog prostora, uključujući ovu internetsku stranicu, upravlja konzorcij pod vodstvom Zaklade Europeana na temelju ugovora o uslugama s Europskom komisijom, broj ugovora N° 300166489.",
     "findUsElsewhere": "Pronađite nas negdje drugdje",
     "footer": "Podnožje",
     "imageDescription": "Financira Europska unija",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Imenik članova ENA-e",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Sve zajednice",
+        "allCountries": "Sve zemlje",
         "communities": "Zajednice",
         "contact": "Kontakt",
         "country": "Država",
-        "name": "Ime"
+        "name": "Ime",
+        "showMoreData": "Prikaži više podataka za {person}",
+        "toggleMoreData": "Prikaži ili sakrij više podataka"
       }
     }
   },

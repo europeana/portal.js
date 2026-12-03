@@ -170,6 +170,7 @@ export default {
     "time": "Векове",
     "topic": "Рубрика"
   },
+  "breadcrumb": "Навигационна пътека",
   "cardLabels": {
     "aggregator": "Агрегатор",
     "organisation": "Институция",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Цветен образец",
   "contentYouMightLike": "Съдържание, което може да ви хареса",
+  "countries": {
+    "Europe": "Европа"
+  },
   "curatedAutomatically": "Автоматично организирано от Europeana",
   "dateFilter": {
     "endDate": "Крайна дата",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Филтриране на резултати",
   "footer": {
     "customiseWebsiteLanguage": "Персонализиране на езика на уебсайта",
+    "disclaimerLine1": "Общото европейско пространство за данни за културното наследство е инициатива на Европейския съюз, финансирана от програмата \"Цифрова Европа\" на Европейския съюз. Услугите на пространството за данни, включително този уебсайт, се управляват от консорциум, ръководен от фондация \"Europeana\", съгласно договор за услуги с Европейската комисия, номер на договор N° 300166489.",
     "findUsElsewhere": "Намерете ни другаде",
     "footer": "Футер",
     "imageDescription": "Финансиран от Европейския съюз",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Директория на членовете на ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Всички общности",
+        "allCountries": "Всички държави",
         "communities": "Общности",
         "contact": "Контакт",
         "country": "Държава:",
-        "name": "Име"
+        "name": "Име",
+        "showMoreData": "Покажи повече данни за {person}",
+        "toggleMoreData": "Показване или скриване на повече данни"
       }
     }
   },

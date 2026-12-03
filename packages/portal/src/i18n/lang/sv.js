@@ -170,6 +170,7 @@ export default {
     "time": "Århundraden",
     "topic": "Ämnen"
   },
+  "breadcrumb": "Brödsmula",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Institution",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Färgprov",
   "contentYouMightLike": "Innehåll du kanske skulle gilla",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Sammanställt automatiskt av Europeana",
   "dateFilter": {
     "endDate": "Slutdatum",
@@ -819,6 +823,7 @@ export default {
   "filterResults": "Filtrera resultat",
   "footer": {
     "customiseWebsiteLanguage": "Anpassa webbplatsens språk",
+    "disclaimerLine1": "Det gemensamma europeiska datarummet för kulturarv är ett initiativ från Europeiska unionen, finansierat av Europeiska unionens program för ett digitalt Europa. Datarummets tjänster, inklusive denna webbplats, drivs av ett konsortium lett av Europeana Foundation enligt ett tjänsteavtal med Europeiska kommissionen, kontraktsnummer N° 300166489.",
     "findUsElsewhere": "Vi finns också på",
     "footer": "Sidfot",
     "imageDescription": "Finansieras av Europeiska unionen",
@@ -1177,11 +1182,17 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "Medlemsförteckning för ENA",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "Alla samhällen",
+        "allCountries": "Alla länder",
         "communities": "Samhällen",
         "contact": "Kontakt",
         "country": "Land",
-        "name": "Namn"
+        "name": "Namn",
+        "showMoreData": "Visa mer data för {person}",
+        "toggleMoreData": "Visa eller dölj mer information"
       }
     }
   },
