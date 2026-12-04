@@ -76,6 +76,10 @@
         v-else-if="contentfulEntryHasContentType(section, 'PersonGroup')"
         :section="section"
       />
+      <LandingAutomatedPersonGroup
+        v-else-if="contentfulEntryHasContentType(section, 'AutomatedPersonGroup')"
+        :section="section"
+      />
     </div>
     <span id="landing-tooltip-container" />
   </div>
@@ -90,6 +94,7 @@
     name: 'LandingPage',
 
     components: {
+      LandingAutomatedPersonGroup: () => import('@/components/landing/LandingAutomatedPersonGroup'),
       LandingContentCardGroup: () => import('./LandingContentCardGroup'),
       LandingCallToAction: () => import('./LandingCallToAction'),
       LandingHero,

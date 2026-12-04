@@ -1234,6 +1234,12 @@ export default {
   "pagination": {
     "label": "Pagination"
   },
+  "person": {
+    "roleChair": "Chair",
+    "roleMember": "Member",
+    "roleTreasurer": "Treasurer",
+    "roleViceChair": "Vice chair"
+  },
   "provider": {
     "linkText": "View on the providing institution's website",
     "providedBy": "This item is provided and maintained by {provider}",

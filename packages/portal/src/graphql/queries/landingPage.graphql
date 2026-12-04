@@ -97,6 +97,11 @@ query LandingPage(
                 ... on PersonGroup {
                   ...personGroupFields
                 }
+                ... on AutomatedPersonGroup {
+                  identifier
+                  headline
+                  text
+                }
               }
             }
           }
@@ -120,6 +125,11 @@ query LandingPage(
           }
           ... on PersonGroup {
             ...personGroupFields
+          }
+          ... on AutomatedPersonGroup {
+            identifier
+            headline
+            text
           }
         }
       }
