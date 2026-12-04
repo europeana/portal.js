@@ -50,7 +50,7 @@
 
       const people = response?.data?.zohoContactCollection?.items;
 
-      this.people = this.getPeopleWithRoles(people);
+      this.people = this.peopleWithRoles(people);
     },
 
     computed: {
@@ -64,17 +64,39 @@
 
     methods: {
       getRoleByGroupIdentifier(person) {
-        let personRoleForDisplay;
+        let personRole;
         for (const role of ['roleChair', 'roleViceChair', 'roleTreasurer', 'roleMember']) {
           if (person[role]?.includes(this.groupIdentifier)) {
-            personRoleForDisplay = this.$t(`person.${role}`);
+            personRole = role;
             break;
           }
         }
-        return personRoleForDisplay;
+        return personRole;
       },
-      getPeopleWithRoles(people) {
-        return people.map((person) => ({ ...person, role: this.getRoleByGroupIdentifier(person) }));
+      peopleWithRoles(people) {
+        return this.sortByRole(people.map((person) => ({ ...person, role: this.getRoleByGroupIdentifier(person) })));
+      },
+      sortByRole(people) {
+        return people.sort((x, y) => {
+          if (x.role === y.role) {
+            return NaN;
+          }
+          switch (x.role) {
+          case 'roleChair':
+            return -1;
+          case 'roleViceChair':
+            if (['roleTreasurer', 'roleMember'].includes(y.role)) {
+              return -1;
+            }
+            break;
+          case 'roleTreasurer':
+            if (y.role === 'roleMember') {
+              return -1;
+            }
+            break;
+          }
+          return 1;
+        });
       }
     }
   };

@@ -7,4 +7,5 @@ fragment zohoContactFields on ZohoContact {
     ...imageFields
   }
   email
+  title
 }

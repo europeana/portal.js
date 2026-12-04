@@ -10,6 +10,10 @@ const contentfulResponse = {
     zohoContactCollection: {
       items: [
         {
+          name: 'Jim Doe',
+          roleMember: 'group id'
+        },
+        {
           name: 'John Doe',
           roleChair: 'group id',
           roleMember: 'group id'
@@ -17,6 +21,10 @@ const contentfulResponse = {
         {
           name: 'Jan de Vries',
           roleViceChair: 'group id'
+        },
+        {
+          name: 'Jane Doe',
+          roleTreasurer: 'group id'
         }
       ]
     }
@@ -64,13 +72,15 @@ describe('components/landing/LandingAutomatedPersonGroup', () => {
     expect(contentfulQueryStub.calledWith(sinon.match.object, { groupIdentifier: identifier, locale: 'en-GB', preview: false })).toBe(true);
   });
 
-  it('sets a role prop for each group member', async() => {
+  it('sets one prioritised role prop for each group member and sorts them by role', async() => {
     const identifier = 'group id';
     const wrapper = factory({ section: { identifier } });
 
     await wrapper.vm.fetch();
 
-    expect(wrapper.vm.people[0].role).toEqual('person.roleChair');
-    expect(wrapper.vm.people[1].role).toEqual('person.roleViceChair');
+    expect(wrapper.vm.people[0].role).toEqual('roleChair');
+    expect(wrapper.vm.people[1].role).toEqual('roleViceChair');
+    expect(wrapper.vm.people[2].role).toEqual('roleTreasurer');
+    expect(wrapper.vm.people[3].role).toEqual('roleMember');
   });
 });
