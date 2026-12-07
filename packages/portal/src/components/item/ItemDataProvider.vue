@@ -50,7 +50,7 @@
   import { langMapValueForLocale } from '@europeana/i18n';
   import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
   import { collectionTitle } from '@/utils/europeana/entities/entityLinks';
-  import itemPrefLanguage from '@/mixins/europeana/item/itemPrefLanguage';
+  import { getPrefLanguage } from '@/utils/europeana/prefLang.js';
   import { langAttribute } from '@/utils/langAttribute.js';
 
   import LinkBadge from '../generic/LinkBadge';
@@ -62,9 +62,9 @@
       SmartLink: () => import('@/components/generic/SmartLink'),
       LinkBadge
     },
-    mixins: [
-      itemPrefLanguage
-    ],
+
+    inject: ['metadataLanguage'],
+
     props: {
       dataProvider: {
         type: Object,
@@ -72,10 +72,6 @@
       },
       dataProviderEntity: {
         type: Object,
-        default: null
-      },
-      metadataLanguage: {
-        type: String,
         default: null
       },
       isShownAt: {
@@ -93,7 +89,8 @@
         return this.userGeneratedContent ? 'provider.providedByUgc' : 'provider.providedBy';
       },
       namePrefLanguage() {
-        return this.getPrefLanguage('edmDataProvider', { def: [{ prefLabel: this.dataProvider }] });
+        return getPrefLanguage('edmDataProvider', { def: [{ prefLabel: this.dataProvider }] })
+          || this.metadataLanguage || this.$i18n.locale;
       },
       displayName() {
         return langMapValueForLocale(this.dataProviderEntity?.prefLabel || this.dataProvider, this.namePrefLanguage).values[0];
