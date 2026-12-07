@@ -1,27 +1,31 @@
 import { createLocalVue, shallowMount } from '@vue/test-utils';
 import BootstrapVue from 'bootstrap-vue';
+import VueI18n from 'vue-i18n';
 import sinon from 'sinon';
 
 import SearchFilters from '@/components/search/SearchFilters.vue';
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
+localVue.use(VueI18n);
 
 const factory = (options = {}) => shallowMount(SearchFilters, {
   localVue,
+  i18n: new VueI18n({
+    locale: 'en',
+    messages: { en: {} },
+    silentTranslationWarn: true
+  }),
   attachTo: document.body,
   mocks: {
-    $t: (key, arg) => arg?.count ? key + '-' + arg.count : key,
-    $tc: (key) => key,
-    $te: () => true,
     $features: {},
     localePath: () => '/',
-    ...options.mocks,
     $matomo: {
       trackEvent: sinon.spy()
     },
     $route: { query: {} },
     $router: { push: sinon.spy() },
+    ...options.mocks,
     $store: {
       commit: sinon.spy(),
       getters: {
@@ -64,7 +68,7 @@ describe('components/search/SearchFilters', () => {
 
             const h2 = wrapper.find('h2');
 
-            expect(h2.text()).toBe('searchFilters-(2)');
+            expect(h2.text()).toBe('searchFilters');
           });
         });
       });

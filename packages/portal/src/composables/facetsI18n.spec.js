@@ -1,87 +1,41 @@
 import { createLocalVue, shallowMount } from '@vue/test-utils';
 import VueI18n from 'vue-i18n';
 
-import mixin from '@/mixins/facets';
+import { useFacetsI18n } from './facetsI18n.js';
 
 const component = {
   template: '<div></div>',
-  mixins: [mixin]
+  setup() {
+    const { tFacetKey, tFacetName, tFacetOption } = useFacetsI18n();
+
+    return { tFacetKey, tFacetName, tFacetOption };
+  }
 };
 
 const localVue = createLocalVue();
 localVue.use(VueI18n);
 
-const factory = ({ mocks = {}, i18nOptions = {} } = {}) => shallowMount(component, {
+const factory = ({ i18nOptions = {} } = {}) => shallowMount(component, {
   localVue,
   i18n: new VueI18n({
     locale: 'en',
     messages: { en: {} },
+    silentTranslationWarn: true,
     ...i18nOptions
-  }),
-  mocks: {
-    ...mocks
-  }
+  })
 });
 
-describe('mixins/vue/facets', () => {
-  describe('methods', () => {
-    describe('tNull', () => {
-      describe('when key exists in current locale', () => {
-        const keyArg = 'hello';
-        const translation = 'Bonjour';
-        const currentLocale = 'fr';
-        const fallbackLocale = 'en';
-
-        const i18nOptions = { locale: currentLocale, fallbackLocale, messages: { [currentLocale]: { [keyArg]: translation } } };
-
-        it('translates with that key', () => {
-          const wrapper = factory({ i18nOptions });
-
-          expect(wrapper.vm.tNull(keyArg)).toBe(translation);
-        });
-      });
-
-      describe('when key exists in fallback locale, but not current locale', () => {
-        const currentLocale = 'fr';
-        const fallbackLocale = 'en';
-        const keyArg = 'hello';
-        const translation = 'Hello';
-
-        const i18nOptions = { locale: currentLocale, fallbackLocale, messages: { [fallbackLocale]: { [keyArg]: translation } } };
-
-        it('translates with that key', () => {
-          const wrapper = factory({ i18nOptions });
-
-          expect(wrapper.vm.tNull(keyArg)).toBe(translation);
-        });
-      });
-
-      describe('when key exists in neither current nor fallback locale', () => {
-        const keyArg = 'hello';
-        const mocks = {
-          $te: () => false
-        };
-
-        it('is null', () => {
-          const wrapper = factory({ mocks });
-
-          expect(wrapper.vm.tNull(keyArg)).toBe(null);
-        });
-      });
-    });
-
+describe('@composables/facetsI18n', () => {
+  describe('useFacetsI18n', () => {
     describe('tFacetName', () => {
       const facetName = 'CREATOR';
 
       describe('when collection is specified, and collection-specific l10n key exists for the facet', () => {
-        const mocks = {
-          $tcNull: (key) => key === 'collections.fashion.facets.CREATOR.name' ? 'Designer' : null
-        };
         const collection = 'fashion';
 
         it('uses that key', () => {
           const i18nOptions = { messages: { en: { collections: { fashion: { facets: { 'CREATOR': { name: 'Designer' } } } } }  } };
-          const wrapper = factory({ mocks, i18nOptions });
+          const wrapper = factory({ i18nOptions });
 
           expect(wrapper.vm.tFacetName(facetName, { collection })).toBe('Designer');
         });

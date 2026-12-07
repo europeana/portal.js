@@ -155,7 +155,7 @@
   import themes from '@/utils/europeana/themes';
   import { unquotableFacets } from '@/plugins/europeana/search';
   import { escapeLuceneSpecials, unescapeLuceneSpecials } from '@/plugins/europeana/utils';
-  import facetsMixin from '@/mixins/facets';
+  import { useFacetsI18n } from '@/composables/facetsI18n.js';
 
   /**
    * Dropdown for search facet, with removable tags and optional search.
@@ -170,8 +170,6 @@
       AlertMessage: () => import('../generic/AlertMessage'),
       LoadingSpinner: () => import('../generic/LoadingSpinner')
     },
-
-    mixins: [facetsMixin],
 
     props: {
       /**
@@ -247,6 +245,12 @@
         type: Object,
         default: () => ({})
       }
+    },
+
+    setup() {
+      const { tFacetKey, tFacetName, tFacetOption } = useFacetsI18n();
+
+      return { tFacetKey, tFacetName, tFacetOption };
     },
 
     data() {

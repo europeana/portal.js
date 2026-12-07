@@ -1,17 +1,24 @@
 import { createLocalVue, shallowMount } from '@vue/test-utils';
 import sinon from 'sinon';
-
 import BootstrapVue from 'bootstrap-vue';
+import VueI18n from 'vue-i18n';
+
 import SearchSwitchFilter from '@/components/search/SearchSwitchFilter';
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
+localVue.use(VueI18n);
 
 const storeDispatchSpy = sinon.spy();
 
-const factory = (propsData = {}, keyMock) => {
+const factory = (propsData = {}) => {
   return shallowMount(SearchSwitchFilter, {
     localVue,
+    i18n: new VueI18n({
+      locale: 'en',
+      messages: { en: {} },
+      silentTranslationWarn: true
+    }),
     attachTo: document.body,
     propsData,
     mocks: {
@@ -20,10 +27,7 @@ const factory = (propsData = {}, keyMock) => {
         getters: {
           'search/collection': false
         }
-      },
-      $t: (key) => keyMock || key,
-      $tc: (key) => key,
-      $te: () => true
+      }
     }
   });
 };
@@ -48,14 +52,13 @@ describe('components/search/SearchSwitchFilter', () => {
   describe('more info button', () => {
     describe('when a string is provided', () => {
       it('is rendered', () => {
-        const tooltipText = 'Some more info on what this filter does';
         const wrapper = factory({
           value: 'fulltext',
           name: 'api',
           checkedValue: 'fulltext',
           uncheckedValue: 'metadata',
           tooltip: 'More info'
-        }, tooltipText);
+        });
 
         const switchChecked = wrapper.find('[data-qa="switch filter more info button"]');
         expect(switchChecked.exists()).toBe(true);

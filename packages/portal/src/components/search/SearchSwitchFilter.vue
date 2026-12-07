@@ -32,12 +32,10 @@
 </template>
 
 <script>
-  import facetsMixin from '@/mixins/facets';
+  import { useFacetsI18n } from '@/composables/facetsI18n.js';
 
   export default {
     name: 'SearchSwitchFilter',
-
-    mixins: [facetsMixin],
 
     props: {
       /**
@@ -102,6 +100,12 @@
         type: String,
         default: null
       }
+    },
+
+    setup() {
+      const { tFacetName } = useFacetsI18n();
+
+      return { tFacetName };
     },
 
     data() {
