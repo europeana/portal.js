@@ -1,0 +1,30 @@
+#import "../fragments/zohoContactFields.graphql"
+
+query ContactsByGroupIdentifier(
+  $locale: String!
+  $preview: Boolean = false
+  $limit: Int = 100,
+  $order: [ZohoContactOrder] = [name_ASC]
+  $groupIdentifier: String!
+) {
+  zohoContactCollection(
+    locale: $locale
+    preview: $preview
+    order: $order
+    limit: $limit
+    where: { OR: [
+      { roleChair_contains_some: [$groupIdentifier] }
+      { roleViceChair_contains_some: [$groupIdentifier] }
+      { roleTreasurer_contains_some: [$groupIdentifier] }
+      { roleMember_contains_some: [$groupIdentifier] }
+    ]}
+  ) {
+    items {
+      ...zohoContactFields
+      roleChair
+      roleMember
+      roleViceChair
+      roleTreasurer
+    }
+  }
+}
