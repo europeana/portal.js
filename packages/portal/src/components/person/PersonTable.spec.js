@@ -9,22 +9,21 @@ const testProps = {
       name: 'Jane Doe',
       country: 'The Netherlands',
       communities: ['Research', 'Education', 'Communicators', 'Impact'],
-      contact: {
-        email: 'example@org.eu',
-        url: 'https://www.linkedin.com/profile'
-      }
+      email: 'example@org.eu',
+      linkedInUrl: 'https://www.linkedin.com/profile'
     },
     {
       name: 'John Doe',
       country: 'Belgium',
       communities: ['Research'],
-      contact: { url: 'https://www.linkedin.com/profile' }
+      linkedInUrl: 'https://www.linkedin.com/profile'
     },
     {
       name: 'Jane Doe',
       country: 'The Netherlands',
       communities: null,
-      contact: { email: null, url: null }
+      email: null,
+      linkedInUrl: null
     }
   ]
 };
@@ -44,10 +43,28 @@ describe('components/content/PersonTable', () => {
     const wrapper = factory();
 
     expect(wrapper.find('table').isVisible()).toBe(true);
-    expect(wrapper.find('.table-name-cell').isVisible()).toBe(true);
-    expect(wrapper.find('.table-country-cell').isVisible()).toBe(true);
-    expect(wrapper.find('.table-communities-cell').isVisible()).toBe(true);
-    expect(wrapper.find('.table-contact-cell').isVisible()).toBe(true);
+    expect(wrapper.find('th.table-name-cell').isVisible()).toBe(true);
+    expect(wrapper.find('th.table-country-cell').isVisible()).toBe(true);
+    expect(wrapper.find('th.table-communities-cell').isVisible()).toBe(true);
+    expect(wrapper.find('th.table-contact-cell').isVisible()).toBe(true);
+  });
+
+  it('table cells display the expected person data', () => {
+    const personCompleteData = testProps.items[0];
+    const personNoEmail = testProps.items[1];
+
+    const wrapper = factory();
+
+    expect(wrapper.findAll('td.table-name-cell').at(0).text()).toBe(personCompleteData.name);
+    expect(wrapper.findAll('td.table-country-cell').at(0).text()).toBe(`countries.${personCompleteData.country}`);
+    expect(wrapper.findAll('td.table-communities-cell').at(0).text()).toBe(personCompleteData.communities.join(', '));
+    expect(wrapper.findAll('td.table-contact-cell').at(0).find('personcontactlinks-stub').attributes('email')).toBe(personCompleteData.email);
+    expect(wrapper.findAll('td.table-contact-cell').at(0).find('personcontactlinks-stub').attributes('website')).toBe(personCompleteData.linkedInUrl);
+    expect(wrapper.findAll('td.table-contact-cell').at(1).find('personcontactlinks-stub').attributes('email')).toBe(undefined);
+    expect(wrapper.findAll('td.table-contact-cell').at(1).find('personcontactlinks-stub').attributes('website')).toBe(personNoEmail.linkedInUrl);
+    expect(wrapper.findAll('td.table-communities-cell').at(2).text()).toEqual('—');
+    expect(wrapper.findAll('td.table-contact-cell').at(2).find('personcontactlinks-stub').exists()).toBe(false);
+    expect(wrapper.findAll('td.table-contact-cell').at(2).find('personcontactlinks-stub').exists()).toBe(false);
   });
 
   describe('when perPage prop is set', () => {

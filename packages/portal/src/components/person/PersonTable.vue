@@ -61,10 +61,10 @@
               </div>
               <template v-if="field.key === 'contact'">
                 <PersonContactLinks
-                  v-if="person.email || person.website"
+                  v-if="person.email || person.linkedInUrl"
                   class="d-flex flex-column"
                   :email="person.email"
-                  :website="person.website"
+                  :website="person.linkedInUrl"
                 />
                 <span v-else>—</span>
               </template>
@@ -111,7 +111,7 @@
                 :email="person.email"
                 :website="person.linkedInUrl"
               />
-              <template v-if="!person.email && !person.website && !person.communities">
+              <template v-if="!person.email && !person.linkedInUrl && !person.communities">
                 —
               </template>
             </td>
