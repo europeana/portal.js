@@ -15,7 +15,7 @@ query PeopleByGroup(
     items {
       hasPartCollection(limit: 100, skip: $skip) {
         items {
-          ... on zohoContactCollection {
+          ... on ZohoContact {
             ...zohoContactFields
           }
         }
