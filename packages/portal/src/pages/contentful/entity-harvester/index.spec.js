@@ -159,7 +159,7 @@ describe('pages/contentful/entity-harvester/index', () => {
       it('uses the contentfulExtension to get a URL', async() => {
         const wrapper = factory();
         await wrapper.vm.getUrlFromUser();
-        expect(wrapper.vm.contentfulExtensionSdk.dialogs.openPrompt.called).toBe(true);
+        expect(wrapper.vm.sdk.dialogs.openPrompt.called).toBe(true);
       });
     });
 

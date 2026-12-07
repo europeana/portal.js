@@ -8,24 +8,35 @@
         Harvest
       </b-button>
     </b-form-group>
-    <p>{{ message }}</p>
+    <p v-show="message">
+      <strong>{{ message }}</strong>
+    </p>
   </div>
 </template>
 
 <script>
-  import contentfulSidebarMixin from '@/mixins/contentful/sidebar';
   import { langMapValueForLocale } from '@europeana/i18n';
+
+  import { useContentfulSidebar } from '@/composables/contentful/sidebar.js';
   import { recordIdFromUrl } from '@/plugins/europeana/record';
   import { BASE_URL } from '@/plugins/europeana/data';
 
   export default {
     name: 'ContentfulImageHarvesterPage',
 
-    mixins: [
-      contentfulSidebarMixin
-    ],
-
     layout: 'contentful',
+
+    setup() {
+      const { sdk, entry, showError } = useContentfulSidebar();
+
+      return { sdk, entry, showError };
+    },
+
+    data() {
+      return {
+        message: null
+      };
+    },
 
     head() {
       return {
@@ -47,6 +58,7 @@
         let id = recordIdFromUrl(itemUrl);
         if (!id) {
           this.showError(`Unable to parse URL: ${itemUrl} Please make sure the URL conforms to the accepted formats.`);
+          this.message = 'Failed';
           return;
         }
 
@@ -55,6 +67,7 @@
           itemResponse = await this.$apis.record.axios.get(`${id}.json`);
         } catch (error) {
           this.showError(`Unable to harvest "${itemUrl}". Please make sure the item can be accessed on the Record API.`, error);
+          this.message = 'Failed';
           return;
         }
 
@@ -63,11 +76,12 @@
           this.message = 'Success';
         } catch (error) {
           this.showError('There was a problem updating the entry.', error);
+          this.message = 'Failed';
         }
       },
 
       async getUrlFromUser() {
-        return this.contentfulExtensionSdk.dialogs.openPrompt({
+        return this.sdk.dialogs.openPrompt({
           title: 'Harvest',
           message: 'Enter an item page URL, or an item URI or ID.',
           intent: 'positive'
@@ -125,15 +139,15 @@
           upload: this.$apis.record.mediaProxyUrl(edmIsShownBy, item.about)
         };
 
-        const rawAsset = await this.contentfulExtensionSdk.space.createAsset(asset);
-        await this.contentfulExtensionSdk.space.processAsset(rawAsset, locale);
+        const rawAsset = await this.sdk.space.createAsset(asset);
+        await this.sdk.space.processAsset(rawAsset, locale);
 
-        const processedAsset = await this.contentfulExtensionSdk.space.waitUntilAssetProcessed(
+        const processedAsset = await this.sdk.space.waitUntilAssetProcessed(
           rawAsset.sys.id,
           locale
         );
 
-        const publishedAsset = await this.contentfulExtensionSdk.space.publishAsset(processedAsset);
+        const publishedAsset = await this.sdk.space.publishAsset(processedAsset);
         await this.entry.fields.image.setValue({
           sys: {
             type: 'Link',
