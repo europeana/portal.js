@@ -48,7 +48,7 @@
 <script>
   import { isEntityUri } from '@/plugins/europeana/entity';
   import { langMapValueForLocale } from '@europeana/i18n';
-  import collectionLinkGenMixin from '@/mixins/collectionLinkGen';
+  import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
   import { collectionTitle } from '@/utils/europeana/entities/entityLinks';
   import itemPrefLanguage from '@/mixins/europeana/item/itemPrefLanguage';
   import { langAttribute } from '@/utils/langAttribute.js';
@@ -63,8 +63,7 @@
       LinkBadge
     },
     mixins: [
-      itemPrefLanguage,
-      collectionLinkGenMixin
+      itemPrefLanguage
     ],
     props: {
       dataProvider: {
@@ -102,6 +101,7 @@
     },
 
     methods: {
+      collectionLinkGen,
       collectionTitle,
       langAttribute,
       isEntityUri(uri) {
