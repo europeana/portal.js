@@ -8,7 +8,9 @@
         Harvest
       </b-button>
     </b-form-group>
-    <p>{{ message }}</p>
+    <p v-show="message">
+      <strong>{{ message }}</strong>
+    </p>
     <div class="cf-form-hint">
       Examples:
       <ul
@@ -30,7 +32,7 @@
     getEntityTypeHumanReadable,
     entityParamsFromUri
   } from '@/plugins/europeana/entity';
-  import contentfulSidebarMixin from '@/mixins/contentful/sidebar';
+  import { useContentfulSidebar } from '@/composables/contentful/sidebar.js';
   import { getLabelledSlug } from '@/plugins/europeana/utils.js';
   import { langMapValueForLocale } from '@europeana/i18n';
   import { BASE_URL } from '@/plugins/europeana/data';
@@ -38,16 +40,16 @@
   export default {
     name: 'ContentfulEntityHarvesterPage',
 
-    mixins: [
-      contentfulSidebarMixin
-    ],
-
     layout: 'contentful',
+
+    setup() {
+      const { sdk, entry, showError } = useContentfulSidebar();
+
+      return { sdk, entry, showError };
+    },
 
     data() {
       return {
-        contentfulExtensionSdk: null,
-        entry: null,
         message: null
       };
     },
@@ -74,6 +76,7 @@
           ({ type, id } = this.entityParamsFromUrl(entityUrl));
         } catch (error) {
           this.showError(`Unable to parse URL: ${entityUrl} Please make sure the URL conforms to the accepted formats.`, error);
+          this.message = 'Failed';
           return;
         }
 
@@ -82,6 +85,7 @@
           entity = await this.$apis.entity.get(type, id);
         } catch (error) {
           this.showError(`Unable to harvest: ${entityUrl} Please make sure the entity can be accessed on the entity API.`, error);
+          this.message = 'Failed';
           return;
         }
 
@@ -90,11 +94,12 @@
           this.message = 'Success';
         } catch (error) {
           this.showError(`There was a problem updating the entry. ${error.message}`, error);
+          this.message = 'Failed';
         }
       },
 
       async getUrlFromUser() {
-        return this.contentfulExtensionSdk.dialogs.openPrompt({
+        return this.sdk.dialogs.openPrompt({
           title: 'Harvest',
           message: 'Enter a Europeana.eu entity/collection page URL, or an entity URI',
           intent: 'positive'

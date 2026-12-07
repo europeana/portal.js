@@ -172,7 +172,7 @@ describe('pages/contentful/image-harvester/index', () => {
       it('uses the contentfulExtension to get a URL', async() => {
         const wrapper = factory();
         await wrapper.vm.getUrlFromUser();
-        expect(wrapper.vm.contentfulExtensionSdk.dialogs.openPrompt.called).toBe(true);
+        expect(wrapper.vm.sdk.dialogs.openPrompt.called).toBe(true);
       });
     });
 
@@ -297,7 +297,7 @@ describe('pages/contentful/image-harvester/index', () => {
           const wrapper = factory();
           const item = apiResponse().object;
           await wrapper.vm.populateFields(item);
-          expect(wrapper.vm.contentfulExtensionSdk.space.createAsset.calledWith({
+          expect(wrapper.vm.sdk.space.createAsset.calledWith({
             fields: {
               title: {
                 'en-GB': 'Madonna'
@@ -317,9 +317,9 @@ describe('pages/contentful/image-harvester/index', () => {
           const wrapper = factory();
           const item = apiResponse().object;
           await wrapper.vm.populateFields(item);
-          expect(wrapper.vm.contentfulExtensionSdk.space.processAsset.called).toBe(true);
-          expect(wrapper.vm.contentfulExtensionSdk.space.waitUntilAssetProcessed.called).toBe(true);
-          expect(wrapper.vm.contentfulExtensionSdk.space.publishAsset.called).toBe(true);
+          expect(wrapper.vm.sdk.space.processAsset.called).toBe(true);
+          expect(wrapper.vm.sdk.space.waitUntilAssetProcessed.called).toBe(true);
+          expect(wrapper.vm.sdk.space.publishAsset.called).toBe(true);
         });
 
         it('assigns the published image to the entry', async() => {
