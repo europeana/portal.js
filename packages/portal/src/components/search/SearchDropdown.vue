@@ -300,7 +300,7 @@
   };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   @import '@europeana/style/scss/variables';
   @import '@europeana/style/scss/dropdown-search-filter';
 
