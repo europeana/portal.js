@@ -48,7 +48,7 @@
 <script>
   import { isEntityUri } from '@/plugins/europeana/entity';
   import { langMapValueForLocale } from '@europeana/i18n';
-  import collectionLinkGenMixin from '@/mixins/collectionLinkGen';
+  import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
   import { collectionTitle } from '@/utils/europeana/entities/entityLinks';
   import { getPrefLanguage } from '@/utils/europeana/prefLang.js';
   import { langAttribute } from '@/utils/langAttribute.js';
@@ -62,10 +62,6 @@
       SmartLink: () => import('@/components/generic/SmartLink'),
       LinkBadge
     },
-
-    mixins: [
-      collectionLinkGenMixin
-    ],
 
     inject: ['metadataLanguage'],
 
@@ -102,6 +98,7 @@
     },
 
     methods: {
+      collectionLinkGen,
       collectionTitle,
       langAttribute,
       isEntityUri(uri) {

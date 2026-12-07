@@ -30,7 +30,7 @@
 <script>
   import pick from 'lodash/pick.js';
 
-  import collectionLinkGenMixin from '@/mixins/collectionLinkGen';
+  import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
   import { collectionTitle } from '@/utils/europeana/entities/entityLinks';
 
   export default {
@@ -39,10 +39,6 @@
     components: {
       ContentCard: () => import('@/components/content/ContentCard')
     },
-
-    mixins: [
-      collectionLinkGenMixin
-    ],
 
     props: {
       title: {
@@ -93,6 +89,7 @@
     },
 
     methods: {
+      collectionLinkGen,
       collectionTitle,
 
       setCollectionsFromEntities(entities) {

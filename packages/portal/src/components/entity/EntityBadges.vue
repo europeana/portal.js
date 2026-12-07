@@ -43,7 +43,7 @@
 
 <script>
   import { backendFetch } from '@/utils/backendFetch.js';
-  import collectionLinkGenMixin from '@/mixins/collectionLinkGen';
+  import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
   import { collectionTitle } from '@/utils/europeana/entities/entityLinks';
   import LinkBadge from '../generic/LinkBadge';
 
@@ -53,10 +53,6 @@
     components: {
       LinkBadge
     },
-
-    mixins: [
-      collectionLinkGenMixin
-    ],
 
     props: {
       /**
@@ -171,6 +167,7 @@
     },
 
     methods: {
+      collectionLinkGen,
       collectionTitle,
       draw() {
         this.$nextTick(() => {
