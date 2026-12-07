@@ -53,7 +53,6 @@
           <ItemDataProvider
             :data-provider="!dataProviderEntityUri ? metadata.edmDataProvider : null"
             :data-provider-entity="dataProviderEntity"
-            :metadata-language="metadataLanguage"
             :is-shown-at="isShownAt"
             :user-generated-content="metadata.edmUgc === 'true'"
           />

@@ -40,6 +40,9 @@ const factory = (propsData) => mount(ItemDataProvider, {
     },
     $t: (key) => key
   },
+  provide: {
+    metadataLanguage: null
+  },
   stubs: ['i18n']
 });
 
@@ -92,13 +95,12 @@ describe('components/item/ItemDataProvider', () => {
 
   describe('computed', () => {
     describe('namePrefLanguage', () => {
-      it('gets the pref language using the getPrefLanguage mixin', async()  => {
+      it('gets the pref language', async()  => {
         const wrapper = factory({});
-        sinon.spy(wrapper.vm, 'getPrefLanguage');
 
         await wrapper.setProps({ dataProvider });
 
-        expect(wrapper.vm.getPrefLanguage.calledWith('edmDataProvider', { def: [{ prefLabel: dataProvider }] })).toBe(true);
+        expect(wrapper.vm.namePrefLanguage).toBe('nl');
       });
     });
 

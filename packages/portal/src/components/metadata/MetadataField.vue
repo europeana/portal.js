@@ -109,7 +109,7 @@
   import ItemEntityField from '../item/ItemEntityField';
   import MetadataOriginLabel from './MetadataOriginLabel';
   import SmartLink from '../generic/SmartLink';
-  import itemPrefLanguageMixin from '@/mixins/europeana/item/itemPrefLanguage';
+  import { getPrefLanguage } from '@/utils/europeana/prefLang.js';
   import { langAttribute } from '@/utils/langAttribute.js';
 
   export default {
@@ -122,10 +122,6 @@
       MetadataOriginLabel,
       SmartLink
     },
-
-    mixins: [
-      itemPrefLanguageMixin
-    ],
 
     inject: ['deBias', 'metadataLanguage'],
 
@@ -217,7 +213,7 @@
       },
 
       prefLanguage() {
-        return this.getPrefLanguage(this.name, this.fieldData);
+        return getPrefLanguage(this.name, this.fieldData) || this.metadataLanguage || this.$i18n.locale;
       },
 
       langMappedValues() {
