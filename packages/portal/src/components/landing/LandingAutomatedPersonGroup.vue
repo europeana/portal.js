@@ -9,6 +9,8 @@
   import LandingPersonSection from '@/components/landing/LandingPersonSection';
   import contactsByGroupIdentifierGraphql from '@/graphql/queries/contactsByGroupIdentifier.graphql';
 
+  const ROLES = ['roleChair', 'roleViceChair', 'roleTreasurer', 'roleMember'];
+
   export default {
     name: 'LandingAutomatedPersonGroup',
 
@@ -63,39 +65,15 @@
     },
 
     methods: {
-      getRoleByGroupIdentifier(person) {
-        let personRole;
-        for (const role of ['roleChair', 'roleViceChair', 'roleTreasurer', 'roleMember']) {
-          if (person[role]?.includes(this.groupIdentifier)) {
-            personRole = role;
-            break;
-          }
-        }
-        return personRole;
+      getPersonRole(person) {
+        return ROLES.find((role) => person[role]?.includes(this.groupIdentifier));
       },
       peopleWithRoles(people) {
-        return this.sortByRole(people.map((person) => ({ ...person, role: this.getRoleByGroupIdentifier(person) })));
+        return this.sortByRole(people.map((person) => ({ ...person, role: this.getPersonRole(person) })));
       },
       sortByRole(people) {
         return people.sort((x, y) => {
-          if (x.role === y.role) {
-            return NaN;
-          }
-          switch (x.role) {
-          case 'roleChair':
-            return -1;
-          case 'roleViceChair':
-            if (['roleTreasurer', 'roleMember'].includes(y.role)) {
-              return -1;
-            }
-            break;
-          case 'roleTreasurer':
-            if (y.role === 'roleMember') {
-              return -1;
-            }
-            break;
-          }
-          return 1;
+          return ROLES.indexOf(x.role) - ROLES.indexOf(y.role);
         });
       }
     }
