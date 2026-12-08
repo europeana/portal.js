@@ -2,13 +2,18 @@ import { createLocalVue } from '@vue/test-utils';
 import { shallowMountNuxt } from '@test/utils.js';
 import BootstrapVue from 'bootstrap-vue';
 import sinon from 'sinon';
-import DebugApiRequests from '@/components/debug/DebugApiRequests.vue';
+import ApiRequests from '@/components/api/ApiRequests.vue';
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
 
-const factory = ({ mocks = {}, settings = {}, requests = [] } = {}) => shallowMountNuxt(DebugApiRequests, {
+const factory = ({ data = {}, mocks = {}, requests = [] } = {}) => shallowMountNuxt(ApiRequests, {
   localVue,
+  data() {
+    return {
+      ...data
+    };
+  },
   mocks: {
     $nuxt: {
       context: {
@@ -26,19 +31,18 @@ const factory = ({ mocks = {}, settings = {}, requests = [] } = {}) => shallowMo
         axiosLogger: {
           requests
         }
-      },
-      getters: {
-        'debug/settings': settings || {}
-      },
-      commit: sinon.spy()
+      }
     },
     ...mocks
   },
   stubs: ['i18n']
 });
 
-describe('components/debug/DebugApiRequests', () => {
+describe('@/components/api/ApiRequests', () => {
   beforeEach(sinon.resetHistory);
+  afterEach(() => {
+    delete localStorage.apiSettings;
+  });
 
   describe('fetch', () => {
     describe('when logged in', () => {
@@ -172,7 +176,11 @@ describe('components/debug/DebugApiRequests', () => {
       });
     });
 
-    describe('when API key is set in debug settings', () => {
+    describe('when API key is set in local storage', () => {
+      beforeEach(() => {
+        localStorage.apiSettings = JSON.stringify({ apiKey: 'OVERRIDE' });
+      });
+
       it('uses it to override the wskey query param in requests having it', () => {
         const requests = [
           { method: 'GET', url: 'https://api.example.org/request/1?wskey=SECRET' },
@@ -180,7 +188,6 @@ describe('components/debug/DebugApiRequests', () => {
         ];
 
         const wrapper = factory({ requests });
-        wrapper.vm.$store.getters['debug/settings'] = { apiKey: 'OVERRIDE' };
 
         expect(wrapper.vm.requests).toEqual([
           { method: 'GET', url: 'https://api.example.org/request/1?wskey=OVERRIDE' },
@@ -265,15 +272,15 @@ describe('components/debug/DebugApiRequests', () => {
         expect(wrapper.vm.$bvModal.hide.calledWith('api-requests')).toBe(true);
       });
 
-      describe('saveApiKey', () => {
-        const settings = { apiKey: 'SECRET' };
+      describe('saveSettings', () => {
+        const data = { apiKey: 'SECRET' };
 
         it('commits settings to the store', () => {
-          const wrapper = factory({ settings });
+          const wrapper = factory({ data });
 
-          wrapper.vm.saveApiKey();
+          wrapper.vm.saveSettings();
 
-          expect(wrapper.vm.$store.commit.calledWith('debug/updateSettings', settings)).toBe(true);
+          expect(localStorage.apiSettings).toBe(JSON.stringify(data));
         });
       });
     });

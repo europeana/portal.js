@@ -30,10 +30,7 @@ const factory = (options = {}) => shallowMountNuxt(layout, {
   },
   mocks: {
     $store: {
-      state: {},
-      getters: {
-        'debug/settings': {}
-      }
+      state: {}
     },
     $t: (key) => key,
     $auth: {

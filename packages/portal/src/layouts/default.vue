@@ -45,7 +45,7 @@
         data-qa="new feature notification"
       />
       <PageFooter />
-      <DebugApiRequests />
+      <ApiRequests />
     </client-only>
     <b-toaster
       name="b-toaster-bottom-left"
@@ -72,7 +72,7 @@
     name: 'DefaultLayout',
 
     components: {
-      DebugApiRequests: () => import('@/components/debug/DebugApiRequests'),
+      ApiRequests: () => import('@/components/api/ApiRequests'),
       ClientOnly,
       PageCookiesWidget: () => import('@/components/page/PageCookiesWidget'),
       PageHeader,
