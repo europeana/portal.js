@@ -89,6 +89,12 @@
     inject: {
       itemMultiSelect: {
         default: false
+      },
+      itemRouteHash: {
+        default: undefined
+      },
+      itemRouteQuery: {
+        default: undefined
       }
     },
 
@@ -169,20 +175,6 @@
       onAuxClickCard: {
         type: Function,
         default: null
-      },
-      /**
-       * Hash to include in router link to item
-       */
-      routeHash: {
-        type: String,
-        default: undefined
-      },
-      /**
-       * Query to include in router link to item
-       */
-      routeQuery: {
-        type: [Object, String],
-        default: undefined
       }
     },
 
@@ -232,10 +224,10 @@
 
       url() {
         return {
-          hash: this.routeHash,
+          hash: this.itemRouteHash,
           name: 'item-all',
           params: { pathMatch: this.identifier.slice(1) },
-          query: this.routeQuery
+          query: this.itemRouteQuery
         };
       },
 

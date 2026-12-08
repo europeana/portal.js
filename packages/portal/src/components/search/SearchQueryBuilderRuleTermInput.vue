@@ -43,7 +43,7 @@
   import vClickOutside from 'v-click-outside';
 
   import SearchQueryOptions from './SearchQueryOptions';
-  import advancedSearchMixin from '@/mixins/advancedSearch.js';
+  import { ENTITY_LOOKUP_FIELDS } from '@/utils/europeana/advancedSearch.js';
 
   export default {
     name: 'SearchQueryBuilderRuleTermInput',
@@ -55,8 +55,6 @@
     directives: {
       clickOutside: vClickOutside.directive
     },
-
-    mixins: [advancedSearchMixin],
 
     props: {
       /**
@@ -128,7 +126,7 @@
         return `${this.id}-options`;
       },
       fieldNeedsEntityLookUp() {
-        return this.advancedSearchFieldsForEntityLookUp.map(field => field?.name)
+        return ENTITY_LOOKUP_FIELDS.map(field => field?.name)
           .includes(this.advancedSearchField);
       }
     },
