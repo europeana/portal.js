@@ -2,12 +2,14 @@ import sinon from 'sinon';
 import { createLocalVue } from '@vue/test-utils';
 import { shallowMountNuxt, mountNuxt } from '@test/utils.js';
 import BootstrapVue from 'bootstrap-vue';
+import VueI18n from 'vue-i18n';
 
 import SearchFacetDropdown from '@/components/search/SearchFacetDropdown.vue';
 
 const localVue = createLocalVue();
 
 localVue.use(BootstrapVue);
+localVue.use(VueI18n);
 
 const storeDispatchStub = sinon.stub();
 
@@ -83,6 +85,12 @@ const providerFields = [
 
 const factory = (options = {}) => shallowMountNuxt(SearchFacetDropdown, {
   localVue,
+  i18n: new VueI18n({
+    locale: 'en',
+    messages: { en: {} },
+    silentTranslationWarn: true,
+    ...options.i18n
+  }),
   attachTo: document.body,
   mocks: {
     $apis: {
@@ -93,11 +101,6 @@ const factory = (options = {}) => shallowMountNuxt(SearchFacetDropdown, {
     $route: {
       query: {}
     },
-    $i18n: { locale: 'en' },
-    $n: (num) => num,
-    $t: (key) => key,
-    $tc: (key, count) => `${key} - ${count}`,
-    $te: () => true,
     $store: {
       commit: storeCommitSpy,
       dispatch: storeDispatchStub,
@@ -126,6 +129,11 @@ const factory = (options = {}) => shallowMountNuxt(SearchFacetDropdown, {
 
 const fullFactory = (options = {}) => mountNuxt(SearchFacetDropdown, {
   localVue,
+  i18n: new VueI18n({
+    locale: 'en',
+    messages: { en: {} },
+    ...options.i18n
+  }),
   mocks: {
     $apis: {
       record: {
@@ -135,11 +143,6 @@ const fullFactory = (options = {}) => mountNuxt(SearchFacetDropdown, {
     $route: {
       query: {}
     },
-    $i18n: { locale: 'en' },
-    $n: (num) => num,
-    $t: (key) => key,
-    $tc: (key, count) => `${key} - ${count}`,
-    $te: () => true,
     $store: {
       commit: storeCommitSpy,
       dispatch: storeDispatchStub,
@@ -171,7 +174,7 @@ describe('components/search/SearchFacetDropdown', () => {
 
       const label = wrapper.find('h3');
 
-      expect(label.text()).toBe('facets.COUNTRY.name - 1');
+      expect(label.text()).toBe('COUNTRY');
     });
   });
 
@@ -595,6 +598,9 @@ describe('components/search/SearchFacetDropdown', () => {
       describe('when there are multiple extra options available to display', () => {
         it('returns the pluralised name', () => {
           const wrapper = factory({
+            i18n: { messages: { en: {
+              facets: { 'COUNTRY': { moreName: 'countries' } }
+            } } },
             propsData: {
               search: true
             }
@@ -604,7 +610,7 @@ describe('components/search/SearchFacetDropdown', () => {
             fields: providerFields
           });
 
-          expect(wrapper.vm.moreOptionsName).toBe('facets.COUNTRY.moreName - 1');
+          expect(wrapper.vm.moreOptionsName).toBe('countries');
         });
       });
     });
@@ -651,8 +657,12 @@ describe('components/search/SearchFacetDropdown', () => {
 
     describe('facetName', () => {
       it('returns a translated facet name', () => {
-        const wrapper = factory();
-        expect(wrapper.vm.facetName).toBe('facets.COUNTRY.name - 1');
+        const wrapper = factory({
+          i18n: { messages: { en: {
+            facets: { 'COUNTRY': { name: 'Country' } }
+          } } }
+        });
+        expect(wrapper.vm.facetName).toBe('Country');
       });
     });
   });
