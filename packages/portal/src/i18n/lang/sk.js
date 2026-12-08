@@ -52,11 +52,13 @@ export default {
     "depublish": "Zrušiť zverejnenie",
     "download": "Stiahnuť",
     "edit": "Upraviť",
+    "email": "E-mail",
     "filter": "Filter",
     "goHome": "Prejsť na domovskú stránku",
     "hide": "Skryť",
     "learnMore": "Uč sa viac",
     "like": "Páči sa mi",
+    "linkedIn": "Profil na LinkedIn",
     "login": "Prihlásiť sa",
     "move": "Hýbať",
     "next": "Ďalšie",
@@ -168,6 +170,7 @@ export default {
     "time": "Storočia",
     "topic": "Témy"
   },
+  "breadcrumb": "Navigačná stopa",
   "cardLabels": {
     "aggregator": "Agregátor",
     "organisation": "Inštitúcia",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Farebná vzorkovník",
   "contentYouMightLike": "Obsah, ktorý by sa vám mohol páčiť",
+  "countries": {
+    "Europe": "Európa"
+  },
   "curatedAutomatically": "Spravované automaticky spol. Europeana",
   "dateFilter": {
     "endDate": "Dátum ukončenia",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Poskytujúca krajina",
-      "options": {
-        "Albania": "Albánsko",
-        "Austria": "Rakúsko",
-        "Belarus": "Bielorusko",
-        "Belgium": "Belgicko",
-        "Bosnia and Herzegovina": "Bosna a Hercegovina",
-        "Bulgaria": "Bulharsko",
-        "Croatia": "Chorvátsko",
-        "Cyprus": "Cyprus",
-        "Czech Republic": "Česká republika",
-        "Denmark": "Dánsko",
-        "Estonia": "Estónsko",
-        "Europe": "Európa",
-        "Finland": "Fínsko",
-        "France": "Francúzsko",
-        "Georgia": "Gruzínsko",
-        "Germany": "Nemecko",
-        "Greece": "Grécko",
-        "Holy See (Vatican City State)": "Svätá stolica (Vatikánsky mestský štát)",
-        "Hungary": "Maďarsko",
-        "Iceland": "Island",
-        "Ireland": "Írsko",
-        "Israel": "Izrael",
-        "Italy": "Taliansko",
-        "Latvia": "Lotyšsko",
-        "Lithuania": "Litva",
-        "Luxembourg": "Luxembursko",
-        "Macedonia": "Macedónsko",
-        "Malta": "Malta",
-        "Moldova": "Moldavsko",
-        "Montenegro": "Čierna Hora",
-        "Netherlands": "Holandsko",
-        "Norway": "Nórsko",
-        "Poland": "Poľsko",
-        "Portugal": "Portugalsko",
-        "Romania": "Rumunsko",
-        "Russia": "Rusko",
-        "Serbia": "Srbsko",
-        "Slovakia": "Slovensko",
-        "Slovenia": "Slovinsko",
-        "Spain": "Španielsko",
-        "Sweden": "Švédsko",
-        "Switzerland": "Švajčiarsko",
-        "Turkey": "Turecko",
-        "Ukraine": "Ukrajina",
-        "United Kingdom": "Spojené kráľovstvo",
-        "United States of America": "Spojené Štáty Americké"
-      },
       "select": "Vyberte poskytujúce krajiny"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Filtrovať výsledky",
   "footer": {
     "customiseWebsiteLanguage": "Prispôsobenie jazyka webovej lokality",
+    "disclaimerLine1": "Spoločný európsky dátový priestor pre kultúrne dedičstvo je iniciatívou Európskej únie financovanou z programu Európskej únie Digitálna Európa. Služby dátového priestoru vrátane tejto webovej stránky prevádzkuje konzorcium vedené nadáciou Europeana na základe zmluvy o poskytovaní služieb s Európskou komisiou, číslo zmluvy N° 300166489.",
     "findUsElsewhere": "Nájdite nás aj inde",
     "footer": "Päta",
     "imageDescription": "Financované Európskou úniou",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Vytvorené pomocou našich API",
+          "canDo": "Čo môžete robiť s rozhraniami API",
+          "getKey": "Získajte svoj bezplatný kľúč API"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Priemerný počet mesačných API požiadaviek",
       "dataProviders": "Poskytovatelia údajov",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Témy"
+      }
+    },
+    "enaMembers": {
+      "directory": "Adresár členov ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Všetky komunity",
+        "allCountries": "Všetky krajiny",
+        "communities": "Komunity",
+        "contact": "Kontakt",
+        "country": "Krajina:",
+        "name": "Meno",
+        "showMoreData": "Zobraziť viac údajov pre {person}",
+        "toggleMoreData": "Zobraziť alebo skryť ďalšie údaje"
       }
     }
   },

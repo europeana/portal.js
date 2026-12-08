@@ -52,11 +52,13 @@ export default {
     "depublish": "Αναδημοσίευση",
     "download": "Μεταφόρτωση",
     "edit": "Επεξεργασία",
+    "email": "Ηλεκτρονικό ταχυδρομείο",
     "filter": "Φίλτρο",
     "goHome": "Μεταβείτε στην αρχική σελίδα",
     "hide": "Απόκρυψη",
     "learnMore": "Μάθε περισσότερα",
     "like": "Μου αρέσει",
+    "linkedIn": "Προφίλ LinkedIn",
     "login": "Σύνδεση",
     "move": "Μετακινήστε",
     "next": "Επόμενο",
@@ -168,6 +170,7 @@ export default {
     "time": "Αιώνες",
     "topic": "Θέματα"
   },
+  "breadcrumb": "Διαδρομή πλοήγησης",
   "cardLabels": {
     "aggregator": "Συσσωρευτής",
     "organisation": "Ίδρυμα",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Δείγμα χρώματος",
   "contentYouMightLike": "Περιεχόμενο που μπορεί να σας αρέσει",
+  "countries": {
+    "Europe": "Ευρώπη"
+  },
   "curatedAutomatically": "Αυτόματη επιμέλεια από την Europeana",
   "dateFilter": {
     "endDate": "Ημερομηνία λήξης",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Χώρα",
-      "options": {
-        "Albania": "Αλβανία",
-        "Austria": "Αυστρία",
-        "Belarus": "Λευκορωσία",
-        "Belgium": "Βέλγιο",
-        "Bosnia and Herzegovina": "Βοσνία-Ερζεγοβίνη",
-        "Bulgaria": "Βουλγαρία",
-        "Croatia": "Κροατία",
-        "Cyprus": "Κύπρος",
-        "Czech Republic": "Τσεχική Δημοκρατία",
-        "Denmark": "Δανία",
-        "Estonia": "Εσθονία",
-        "Europe": "Ευρώπη",
-        "Finland": "Φινλανδία",
-        "France": "Γαλλία",
-        "Georgia": "Γεωργία",
-        "Germany": "Γερμανία",
-        "Greece": "Ελλάδα",
-        "Holy See (Vatican City State)": "Αγία Έδρα (Κράτος της Πόλης του Βατικανού)",
-        "Hungary": "Ουγγαρία",
-        "Iceland": "Ισλανδία",
-        "Ireland": "Ιρλανδία",
-        "Israel": "Ισραήλ",
-        "Italy": "Ιταλία",
-        "Latvia": "Λετονία",
-        "Lithuania": "Λιθουανία",
-        "Luxembourg": "Λουξεμβούργο",
-        "Macedonia": "Μακεδόνια",
-        "Malta": "Μάλτα",
-        "Moldova": "Μολδαβία",
-        "Montenegro": "Μαυροβούνιο",
-        "Netherlands": "Ολλανδία",
-        "Norway": "Νορβηγία",
-        "Poland": "Πολωνία",
-        "Portugal": "Πορτογαλία",
-        "Romania": "Ρουμανία",
-        "Russia": "Ρωσία",
-        "Serbia": "Σερβία",
-        "Slovakia": "Σλοβακία",
-        "Slovenia": "Σλοβενία",
-        "Spain": "Ισπανία",
-        "Sweden": "Σουηδία",
-        "Switzerland": "Ελβετία",
-        "Turkey": "Τουρκία",
-        "Ukraine": "Ουκρανία",
-        "United Kingdom": "Ηνωμένο Βασίλειο",
-        "United States of America": "Ηνωμένες Πολιτείες της Αμερικής"
-      },
       "select": "Επιλέξτε χώρες παροχής"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Αποτελέσματα φίλτρου",
   "footer": {
     "customiseWebsiteLanguage": "Προσαρμόστε τη γλώσσα του ιστότοπου",
+    "disclaimerLine1": "Ο κοινός ευρωπαϊκός χώρος δεδομένων για την πολιτιστική κληρονομιά είναι μια πρωτοβουλία της Ευρωπαϊκής Ένωσης, η οποία χρηματοδοτείται από το πρόγραμμα «Ψηφιακή Ευρώπη» της Ευρωπαϊκής Ένωσης. Οι υπηρεσίες του χώρου δεδομένων, συμπεριλαμβανομένου αυτού του ιστότοπου, λειτουργούν από μια κοινοπραξία με επικεφαλής το Ίδρυμα Europeana, βάσει σύμβασης παροχής υπηρεσιών με την Ευρωπαϊκή Επιτροπή, αριθμός σύμβασης N° 300166489.",
     "findUsElsewhere": "Βρείτε μας αλλού",
     "footer": "Υποσέλιδο",
     "imageDescription": "Χρηματοδοτείται από την Ευρωπαϊκή Ένωση",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Δημιουργήθηκε με τα API μας",
+          "canDo": "Τι μπορείτε να κάνετε με τα API",
+          "getKey": "Αποκτήστε το δωρεάν κλειδί API σας"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Μηνιαία αιτήματα API, κατά μέσο όρο",
       "dataProviders": "Πάροχοι δεδομένων",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Θέματα"
+      }
+    },
+    "enaMembers": {
+      "directory": "Κατάλογος μελών ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Όλες οι κοινότητες",
+        "allCountries": "Όλες οι χώρες",
+        "communities": "Κοινότητες",
+        "contact": "Επικοινωνία",
+        "country": "Χώρα",
+        "name": "Ονομα",
+        "showMoreData": "Εμφάνιση περισσότερων δεδομένων για {person}",
+        "toggleMoreData": "Εμφάνιση ή απόκρυψη περισσότερων δεδομένων"
       }
     }
   },

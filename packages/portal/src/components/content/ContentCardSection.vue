@@ -30,7 +30,7 @@
             v-for="(card, index) in cards"
             :key="index"
             :title="card.name"
-            :url="entityRouterLink(card.identifier, card.slug)"
+            :url="collectionLinkGen({ id: card.identifier, pathMatch: card.slug })"
             :image-url="card.entityImage"
             variant="mini"
           />
@@ -62,9 +62,8 @@
   import ContentCard from './ContentCard';
   import BrowseContentCard from '../browse/BrowseContentCard';
   import SmartLink from '../generic/SmartLink';
-  import collectionLinkGenMixin from '@/mixins/collectionLinkGen';
-
   import { entityParamsFromUri } from '@/plugins/europeana/entity';
+  import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
 
   export default {
     components: {
@@ -72,9 +71,7 @@
       ContentCard,
       SmartLink
     },
-    mixins: [
-      collectionLinkGenMixin
-    ],
+
     props: {
       section: {
         type: Object,
@@ -112,6 +109,9 @@
           return identifier ? entityParamsFromUri(identifier).type === 'person' : false;
         });
       }
+    },
+    methods: {
+      collectionLinkGen
     }
   };
 </script>

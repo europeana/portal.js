@@ -52,11 +52,13 @@ export default {
     "depublish": "Depublicați",
     "download": "Descarcă",
     "edit": "Editare",
+    "email": "E-mail",
     "filter": "Filtru",
     "goHome": "Mergeți la pagina de pornire",
     "hide": "Ascunde",
     "learnMore": "Află mai multe",
     "like": "Îmi place",
+    "linkedIn": "Profil LinkedIn",
     "login": "Autentificare",
     "move": "Muta",
     "next": "Următorul",
@@ -168,6 +170,7 @@ export default {
     "time": "Secole",
     "topic": "Subiecte"
   },
+  "breadcrumb": "Fir de navigare",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Instituție",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Specimen de culoare",
   "contentYouMightLike": "Conținut care ți-ar putea plăcea",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Curat automat de Europeana",
   "dateFilter": {
     "endDate": "Data de încheiere",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Țara de proveniență",
-      "options": {
-        "Albania": "Albania",
-        "Austria": "Austria",
-        "Belarus": "Belarus",
-        "Belgium": "Belgia",
-        "Bosnia and Herzegovina": "Bosnia și Herțegovina",
-        "Bulgaria": "Bulgaria",
-        "Croatia": "Croația",
-        "Cyprus": "Cipru",
-        "Czech Republic": "Republica Cehă",
-        "Denmark": "Danemarca",
-        "Estonia": "Estonia",
-        "Europe": "Europa",
-        "Finland": "Finlanda",
-        "France": "Franța",
-        "Georgia": "Georgia",
-        "Germany": "Germania",
-        "Greece": "Grecia",
-        "Holy See (Vatican City State)": "Sfântul Scaun (statul orașului Vatican)",
-        "Hungary": "Ungaria",
-        "Iceland": "Islanda",
-        "Ireland": "Irlanda",
-        "Israel": "Israel",
-        "Italy": "Italia",
-        "Latvia": "Letonia",
-        "Lithuania": "Lituania",
-        "Luxembourg": "Luxemburg",
-        "Macedonia": "Macedonia",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Muntenegru",
-        "Netherlands": "Olanda",
-        "Norway": "Norvegia",
-        "Poland": "Polonia",
-        "Portugal": "Portugalia",
-        "Romania": "România",
-        "Russia": "Rusia",
-        "Serbia": "Serbia",
-        "Slovakia": "Slovacia",
-        "Slovenia": "Slovenia",
-        "Spain": "Spania",
-        "Sweden": "Suedia",
-        "Switzerland": "Elveția",
-        "Turkey": "Turcia",
-        "Ukraine": "Ucraina",
-        "United Kingdom": "Regatul Unit",
-        "United States of America": "Statele Unite ale Americii"
-      },
       "select": "Selectați țările furnizoare"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Filtrați rezultatele",
   "footer": {
     "customiseWebsiteLanguage": "Personalizați limba de pe pagina de internet",
+    "disclaimerLine1": "Spațiul european comun de date pentru patrimoniul cultural este o inițiativă a Uniunii Europene, finanțată de Programul Europa digitală al Uniunii Europene. Serviciile de spațiu de date, inclusiv acest site web, sunt operate de un consorțiu condus de Fundația Europeana în cadrul unui contract de servicii cu Comisia Europeană, numărul contractului N° 300166489",
     "findUsElsewhere": "Ne puteți găsi și în altă parte",
     "footer": "Subsol",
     "imageDescription": "Finanțat de Uniunea Europeană",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Construit cu API-urile noastre",
+          "canDo": "Ce puteți face cu API-urile",
+          "getKey": "Obțineți cheia API gratuită"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Solicitări API lunare, în medie",
       "dataProviders": "Furnizorii de date",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Subiecte"
+      }
+    },
+    "enaMembers": {
+      "directory": "Directorul membrilor ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Toate comunitățile",
+        "allCountries": "Toate țările",
+        "communities": "Comunități",
+        "contact": "Contact",
+        "country": "Țara",
+        "name": "Nume",
+        "showMoreData": "Afișează mai multe date pentru {person}",
+        "toggleMoreData": "Afișează sau ascunde mai multe date"
       }
     }
   },

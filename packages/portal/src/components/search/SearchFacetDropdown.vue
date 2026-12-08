@@ -149,12 +149,13 @@
 </template>
 
 <script>
+  import deburr from 'lodash/deburr.js';
   import ColourSwatch from '../generic/ColourSwatch';
   import { BFormTags, BFormTag } from 'bootstrap-vue';
   import themes from '@/utils/europeana/themes';
   import { unquotableFacets } from '@/plugins/europeana/search';
   import { escapeLuceneSpecials, unescapeLuceneSpecials } from '@/plugins/europeana/utils';
-  import facetsMixin from '@/mixins/facets';
+  import { useFacetsI18n } from '@/composables/facetsI18n.js';
 
   /**
    * Dropdown for search facet, with removable tags and optional search.
@@ -169,8 +170,6 @@
       AlertMessage: () => import('../generic/AlertMessage'),
       LoadingSpinner: () => import('../generic/LoadingSpinner')
     },
-
-    mixins: [facetsMixin],
 
     props: {
       /**
@@ -246,6 +245,12 @@
         type: Object,
         default: () => ({})
       }
+    },
+
+    setup() {
+      const { tFacetKey, tFacetName, tFacetOption } = useFacetsI18n();
+
+      return { tFacetKey, tFacetName, tFacetOption };
     },
 
     data() {
@@ -347,8 +352,8 @@
           return options.filter(option => {
             const optionLabel = this.isRadio ? option : option.label;
             const optionLocalisedLabel = this.tFacetOption(this.name, optionLabel, { collection: this.collection });
-            const exactMatch = optionLocalisedLabel.toLowerCase().indexOf(criteria) > -1;
-            const facetValueMatch = optionLabel.toLowerCase().indexOf(criteria) > -1;
+            const exactMatch = deburr(optionLocalisedLabel).toLowerCase().indexOf(criteria) > -1;
+            const facetValueMatch = deburr(optionLabel).toLowerCase().indexOf(criteria) > -1;
             return exactMatch || facetValueMatch;
           });
         }
@@ -412,7 +417,7 @@
       },
 
       criteria() {
-        return this.searchFacet.trim().toLowerCase();
+        return deburr(this.searchFacet.trim().toLowerCase());
       },
 
       activeLabel() {

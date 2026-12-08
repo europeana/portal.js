@@ -52,11 +52,13 @@ export default {
     "depublish": "Депубликувай",
     "download": "Изтегляне",
     "edit": "Редактиране",
+    "email": "Имейл",
     "filter": "Филтър",
     "goHome": "Отидете на началната страница",
     "hide": "Скрий",
     "learnMore": "Научете повече",
     "like": "Харесвам",
+    "linkedIn": "Профил в LinkedIn",
     "login": "Влизане",
     "move": "Ход",
     "next": "Следваща",
@@ -168,6 +170,7 @@ export default {
     "time": "Векове",
     "topic": "Рубрика"
   },
+  "breadcrumb": "Навигационна пътека",
   "cardLabels": {
     "aggregator": "Агрегатор",
     "organisation": "Институция",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Цветен образец",
   "contentYouMightLike": "Съдържание, което може да ви хареса",
+  "countries": {
+    "Europe": "Европа"
+  },
   "curatedAutomatically": "Автоматично организирано от Europeana",
   "dateFilter": {
     "endDate": "Крайна дата",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Предоставяне на държава",
-      "options": {
-        "Albania": "Албания",
-        "Austria": "Австрия",
-        "Belarus": "Беларус",
-        "Belgium": "Белгия",
-        "Bosnia and Herzegovina": "Босна и Херцеговина",
-        "Bulgaria": "България",
-        "Croatia": "Хърватия",
-        "Cyprus": "Кипър",
-        "Czech Republic": "Чешка република",
-        "Denmark": "Дания",
-        "Estonia": "Естония",
-        "Europe": "Европа",
-        "Finland": "Финландия",
-        "France": "Франция",
-        "Georgia": "Грузия",
-        "Germany": "Германия",
-        "Greece": "Гърция",
-        "Holy See (Vatican City State)": "Светия престол (държава Ватикана)",
-        "Hungary": "Унгария",
-        "Iceland": "Исландия",
-        "Ireland": "Ирландия",
-        "Israel": "Израел",
-        "Italy": "Италия",
-        "Latvia": "Латвия",
-        "Lithuania": "Литва",
-        "Luxembourg": "Люксембург",
-        "Macedonia": "Македония",
-        "Malta": "Малта",
-        "Moldova": "Молдова",
-        "Montenegro": "Черна гора",
-        "Netherlands": "Холандия",
-        "Norway": "Норвегия",
-        "Poland": "Полша",
-        "Portugal": "Португалия",
-        "Romania": "Румъния",
-        "Russia": "Русия",
-        "Serbia": "Сърбия",
-        "Slovakia": "Словакия",
-        "Slovenia": "Словения",
-        "Spain": "Испания",
-        "Sweden": "Швеция",
-        "Switzerland": "Швейцария",
-        "Turkey": "Турция",
-        "Ukraine": "Украйна",
-        "United Kingdom": "Великобритания",
-        "United States of America": "Съединени Американски щати"
-      },
       "select": "Изберете предоставящи държави"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Филтриране на резултати",
   "footer": {
     "customiseWebsiteLanguage": "Персонализиране на езика на уебсайта",
+    "disclaimerLine1": "Общото европейско пространство за данни за културното наследство е инициатива на Европейския съюз, финансирана от програмата \"Цифрова Европа\" на Европейския съюз. Услугите на пространството за данни, включително този уебсайт, се управляват от консорциум, ръководен от фондация \"Europeana\", съгласно договор за услуги с Европейската комисия, номер на договор N° 300166489.",
     "findUsElsewhere": "Намерете ни другаде",
     "footer": "Футер",
     "imageDescription": "Финансиран от Европейския съюз",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Създадено с нашите API",
+          "canDo": "Какво можете да правите с API",
+          "getKey": "Вземете своя безплатен API ключ"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Средно месечни заявки за API",
       "dataProviders": "Доставчици на данни",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Рубрика"
+      }
+    },
+    "enaMembers": {
+      "directory": "Директория на членовете на ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Всички общности",
+        "allCountries": "Всички държави",
+        "communities": "Общности",
+        "contact": "Контакт",
+        "country": "Държава:",
+        "name": "Име",
+        "showMoreData": "Покажи повече данни за {person}",
+        "toggleMoreData": "Показване или скриване на повече данни"
       }
     }
   },

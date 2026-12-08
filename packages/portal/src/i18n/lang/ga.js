@@ -52,11 +52,13 @@ export default {
     "depublish": "Dífhoilsiú",
     "download": "Íoslódáil",
     "edit": "Cuir in eagar",
+    "email": "Ríomhphost",
     "filter": "Scagaire",
     "goHome": "Téigh go dtí an leathanach baile",
     "hide": "Folaigh",
     "learnMore": "Foghlaim níos mó",
     "like": "Is maith liom",
+    "linkedIn": "Próifíl LinkedIn",
     "login": "Logáil isteach",
     "move": "Bog",
     "next": "Ar Aghaidh",
@@ -168,6 +170,7 @@ export default {
     "time": "Céadta",
     "topic": "Ábhair"
   },
+  "breadcrumb": "Conair nascleanúna",
   "cardLabels": {
     "aggregator": "Comhbhailitheoir",
     "organisation": "Institiúid",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Swatch dath",
   "contentYouMightLike": "Ábhar b’fhéidir gur mhaith leat",
+  "countries": {
+    "Europe": "An Eoraip"
+  },
   "curatedAutomatically": "Coimeádaithe go huathoibríoch ag Europeana",
   "dateFilter": {
     "endDate": "Dáta deiridh",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Tír sholáthair",
-      "options": {
-        "Albania": "An Albáin",
-        "Austria": "An Ostair",
-        "Belarus": "An Bhealarúis",
-        "Belgium": "An Bheilg",
-        "Bosnia and Herzegovina": "An Bhoisnia agus an Heirseagaivéin",
-        "Bulgaria": "An Bhulgáir",
-        "Croatia": "An Chróit",
-        "Cyprus": "An Chipir",
-        "Czech Republic": "Poblacht na Seice",
-        "Denmark": "An Danmhairg",
-        "Estonia": "An Eastóin",
-        "Europe": "An Eoraip",
-        "Finland": "An Fhionlann",
-        "France": "An Fhrainc",
-        "Georgia": "An tSeoirsia",
-        "Germany": "An Ghearmáin",
-        "Greece": "An Ghréig",
-        "Holy See (Vatican City State)": "An Suí Naofa (Stát Chathair na Vatacáine)",
-        "Hungary": "An Ungáir",
-        "Iceland": "An Íoslainn",
-        "Ireland": "Éire",
-        "Israel": "Iosrael",
-        "Italy": "An Iodáil",
-        "Latvia": "An Laitvia",
-        "Lithuania": "An Liotuáin",
-        "Luxembourg": "Lucsamburg",
-        "Macedonia": "An Mhacadóin",
-        "Malta": "Málta",
-        "Moldova": "An Mholdóiv",
-        "Montenegro": "Montainéagró",
-        "Netherlands": "An Ísiltír",
-        "Norway": "An Iorua",
-        "Poland": "An Pholainn",
-        "Portugal": "An Phortaingéil",
-        "Romania": "An Rómáin",
-        "Russia": "An Rúis",
-        "Serbia": "An tSeirbia",
-        "Slovakia": "An tSlóvaic",
-        "Slovenia": "An tSlóvéin",
-        "Spain": "An Spáinn",
-        "Sweden": "An tSualainn",
-        "Switzerland": "An Eilvéis",
-        "Turkey": "An Tuirc",
-        "Ukraine": "An Úcráin",
-        "United Kingdom": "An Ríocht Aontaithe",
-        "United States of America": "Stáit Aontaithe Mhéiriceá"
-      },
       "select": "Roghnaigh tíortha soláthair"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Scag torthaí",
   "footer": {
     "customiseWebsiteLanguage": "Saincheap teanga an láithreáin ghréasáin",
+    "disclaimerLine1": "Is tionscnamh de chuid an Aontais Eorpaigh é an spás sonraí Eorpach coiteann do oidhreacht chultúrtha, atá maoinithe ag Clár Dhigiteach na hEorpa de chuid an Aontais Eorpaigh. Tá na seirbhísí spáis sonraí, lena n-áirítear an suíomh gréasáin seo, á n-oibriú ag comhaontas faoi cheannaireacht Fhondúireacht Europeana faoi chonradh seirbhíse leis an gCoimisiún Eorpach, uimhir chonartha N° 300166489.",
     "findUsElsewhere": "Aimsigh muid áit eile",
     "footer": "Buntásc",
     "imageDescription": "Maoinithe ag an Aontas Eorpach",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Tógtha lenár APIanna",
+          "canDo": "Na rudaí is féidir leat a dhéanamh leis na APIanna",
+          "getKey": "Faigh d’eochair API saor in aisce"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Iarratais API míosúla, ar an meán",
       "dataProviders": "Soláthraithe Sonraí",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Ábhair"
+      }
+    },
+    "enaMembers": {
+      "directory": "Eolaire comhaltaí ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Gach pobal",
+        "allCountries": "Gach tír",
+        "communities": "Pobail",
+        "contact": "Teagmháil",
+        "country": "Tír",
+        "name": "Ainm",
+        "showMoreData": "Taispeáin tuilleadh sonraí le haghaidh {person}",
+        "toggleMoreData": "Taispeáin nó folaigh tuilleadh sonraí"
       }
     }
   },

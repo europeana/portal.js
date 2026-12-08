@@ -52,11 +52,13 @@ export default {
     "depublish": "Depubblicare",
     "download": "Scarica",
     "edit": "Modifica",
+    "email": "E-mail",
     "filter": "Filtro",
     "goHome": "Vai alla homepage",
     "hide": "Nascondere",
     "learnMore": "Per saperne di più",
     "like": "Mi piace",
+    "linkedIn": "Profilo LinkedIn",
     "login": "Accedi",
     "move": "Spostare",
     "next": "Avanti",
@@ -168,6 +170,7 @@ export default {
     "time": "Secoli",
     "topic": "Argomenti"
   },
+  "breadcrumb": "Percorso di navigazione",
   "cardLabels": {
     "aggregator": "Aggregatore",
     "organisation": "Istituzione",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Campione di colore",
   "contentYouMightLike": "Contenuto che potrebbe piacerti",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Curato automaticamente da Europeana",
   "dateFilter": {
     "endDate": "Data di fine",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Paese fornitore",
-      "options": {
-        "Albania": "Albania",
-        "Austria": "Austria",
-        "Belarus": "Bielorussia",
-        "Belgium": "Belgio",
-        "Bosnia and Herzegovina": "Bosnia ed Erzegovina",
-        "Bulgaria": "Bulgaria",
-        "Croatia": "Croazia",
-        "Cyprus": "Cipro",
-        "Czech Republic": "Repubblica Ceca",
-        "Denmark": "Danimarca",
-        "Estonia": "Estonia",
-        "Europe": "Europa",
-        "Finland": "Finlandia",
-        "France": "Francia",
-        "Georgia": "Georgia",
-        "Germany": "Germania",
-        "Greece": "Grecia",
-        "Holy See (Vatican City State)": "Santa Sede (Stato della Città del Vaticano)",
-        "Hungary": "Ungheria",
-        "Iceland": "Islanda",
-        "Ireland": "Irlanda",
-        "Israel": "Israele",
-        "Italy": "Italia",
-        "Latvia": "Lettonia",
-        "Lithuania": "Lituania",
-        "Luxembourg": "Lussemburgo",
-        "Macedonia": "Macedonia",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Paesi Bassi",
-        "Norway": "Norvegia",
-        "Poland": "Polonia",
-        "Portugal": "Portogallo",
-        "Romania": "Romania",
-        "Russia": "Russia",
-        "Serbia": "Serbia",
-        "Slovakia": "Slovacchia",
-        "Slovenia": "Slovenia",
-        "Spain": "Spagna",
-        "Sweden": "Svezia",
-        "Switzerland": "Svizzera",
-        "Turkey": "Turchia",
-        "Ukraine": "Ucraina",
-        "United Kingdom": "Regno Unito",
-        "United States of America": "Stati Uniti d'America"
-      },
       "select": "Seleziona i paesi fornitori"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Filtra risultati",
   "footer": {
     "customiseWebsiteLanguage": "Personalizza la lingua del sito",
+    "disclaimerLine1": "Lo spazio comune europeo di dati per il patrimonio culturale è un'iniziativa dell'Unione Europea, finanziata dal Programma Europa Digitale dell'Unione Europea. I servizi dello spazio dati, compreso questo sito web, sono gestiti da un consorzio guidato dalla Fondazione Europeana nell'ambito di un contratto di servizi con la Commissione Europea, numero di contratto N° 300166489.",
     "findUsElsewhere": "Trovaci altrove",
     "footer": "Piè di pagina",
     "imageDescription": "Finanziato dall'Unione Europea",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Sviluppato con le nostre API",
+          "canDo": "Cosa puoi fare con le API",
+          "getKey": "Ottieni la tua chiave API gratuita"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Richieste API mensili, in media",
       "dataProviders": "Fornitori di dati",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Argomenti"
+      }
+    },
+    "enaMembers": {
+      "directory": "Elenco dei membri dell'ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Tutte le comunità",
+        "allCountries": "Tutti i paesi",
+        "communities": "Comunità",
+        "contact": "Contatto",
+        "country": "Paese",
+        "name": "Nome",
+        "showMoreData": "Mostra più dati per {person}",
+        "toggleMoreData": "Mostra o nascondi altri dati"
       }
     }
   },

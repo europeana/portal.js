@@ -52,11 +52,13 @@ export default {
     "depublish": "Depublish",
     "download": "Preuzmi",
     "edit": "Uredi",
+    "email": "E-pošta",
     "filter": "Filtar",
     "goHome": "Idite na početnu stranicu",
     "hide": "Sakriti",
     "learnMore": "Uči više",
     "like": "Lajk",
+    "linkedIn": "LinkedIn profil",
     "login": "Prijava",
     "move": "Potez",
     "next": "Sljedeći",
@@ -168,6 +170,7 @@ export default {
     "time": "Stoljeća",
     "topic": "Sadržaj"
   },
+  "breadcrumb": "Navigacijske mrvice",
   "cardLabels": {
     "aggregator": "Agregator",
     "organisation": "Institucija",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Uzorak u boji",
   "contentYouMightLike": "Sadržaj koji bi vam se mogao svidjeti",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatski kustos Europeana",
   "dateFilter": {
     "endDate": "Datum završetka",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Država iz koje dolazi",
-      "options": {
-        "Albania": "Albanija",
-        "Austria": "Austrija",
-        "Belarus": "Bjelorusija",
-        "Belgium": "Belgija",
-        "Bosnia and Herzegovina": "Bosna i Hercegovina",
-        "Bulgaria": "Bugarska",
-        "Croatia": "Hrvatska",
-        "Cyprus": "Cipar",
-        "Czech Republic": "Češka Republika",
-        "Denmark": "Danska",
-        "Estonia": "Estonija",
-        "Europe": "Europa",
-        "Finland": "Finska",
-        "France": "Francuska",
-        "Georgia": "Gruzija",
-        "Germany": "Njemačka",
-        "Greece": "Grčka",
-        "Holy See (Vatican City State)": "Sveta Stolica (Država Vatikan)",
-        "Hungary": "Mađarska",
-        "Iceland": "Island",
-        "Ireland": "Irska",
-        "Israel": "Izrael",
-        "Italy": "Italija",
-        "Latvia": "Latvija",
-        "Lithuania": "Litva",
-        "Luxembourg": "Luksemburg",
-        "Macedonia": "Makedonija",
-        "Malta": "Malta",
-        "Moldova": "Moldavija",
-        "Montenegro": "Crna Gora",
-        "Netherlands": "Nizozemska",
-        "Norway": "Norveška",
-        "Poland": "Poljska",
-        "Portugal": "Portugal",
-        "Romania": "Rumunjska",
-        "Russia": "Rusija",
-        "Serbia": "Srbija",
-        "Slovakia": "Slovačka",
-        "Slovenia": "Slovenija",
-        "Spain": "Španjolska",
-        "Sweden": "Švedska",
-        "Switzerland": "Švicarska",
-        "Turkey": "Turska",
-        "Ukraine": "Ukrajina",
-        "United Kingdom": "Ujedinjeno Kraljevstvo",
-        "United States of America": "Sjedinjene Američke Države"
-      },
       "select": "Odaberite zemlje pružanja"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Filtrirajte rezultate",
   "footer": {
     "customiseWebsiteLanguage": "Prilagodite jezik internetske stranice",
+    "disclaimerLine1": "Zajednički europski podatkovni prostor za kulturnu baštinu inicijativa je Europske unije koja se financira iz programa Europske unije Digitalna Europa. Uslugama podatkovnog prostora, uključujući ovu internetsku stranicu, upravlja konzorcij pod vodstvom Zaklade Europeana na temelju ugovora o uslugama s Europskom komisijom, broj ugovora N° 300166489.",
     "findUsElsewhere": "Pronađite nas negdje drugdje",
     "footer": "Podnožje",
     "imageDescription": "Financira Europska unija",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Izrađeno pomoću naših API-ja",
+          "canDo": "Što možete učiniti s API-jima",
+          "getKey": "Unesite svoj osobni API ključ"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Mjesečni API zahtjevi, u prosjeku",
       "dataProviders": "Davatelji podataka",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Sadržaj"
+      }
+    },
+    "enaMembers": {
+      "directory": "Imenik članova ENA-e",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Sve zajednice",
+        "allCountries": "Sve zemlje",
+        "communities": "Zajednice",
+        "contact": "Kontakt",
+        "country": "Država",
+        "name": "Ime",
+        "showMoreData": "Prikaži više podataka za {person}",
+        "toggleMoreData": "Prikaži ili sakrij više podataka"
       }
     }
   },

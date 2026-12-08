@@ -52,11 +52,13 @@ export default {
     "depublish": "Išskelbti",
     "download": "Parsisiųsti",
     "edit": "Redaguoti",
+    "email": "El. paštas",
     "filter": "Filtras",
     "goHome": "Eikite į pagrindinį puslapį",
     "hide": "Slėpti",
     "learnMore": "Sužinokite daugiau",
     "like": "Patinka",
+    "linkedIn": "„LinkedIn\" profilis",
     "login": "Prisijungti",
     "move": "Perkelti",
     "next": "Kitas",
@@ -168,6 +170,7 @@ export default {
     "time": "Šimtmečiai",
     "topic": "Potemė"
   },
+  "breadcrumb": "Naršymo takas",
   "cardLabels": {
     "aggregator": "Agregatorius",
     "organisation": "Institucija",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Spalvų pavyzdys",
   "contentYouMightLike": "Turinys, kuris jums gali patikti",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatiškai kuruoja „Europeana“.",
   "dateFilter": {
     "endDate": "Pabaigos data",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Teikianti šalis",
-      "options": {
-        "Albania": "Albanija",
-        "Austria": "Austrija",
-        "Belarus": "Baltarusija",
-        "Belgium": "Belgija",
-        "Bosnia and Herzegovina": "Bosnija ir Hercegovina",
-        "Bulgaria": "Bulgarija",
-        "Croatia": "Kroatija",
-        "Cyprus": "Kipras",
-        "Czech Republic": "Čekijos Respublika",
-        "Denmark": "Danija",
-        "Estonia": "Estija",
-        "Europe": "Europa",
-        "Finland": "Suomija",
-        "France": "Prancūzija",
-        "Georgia": "Gruzija",
-        "Germany": "Vokietija",
-        "Greece": "Graikija",
-        "Holy See (Vatican City State)": "Šventasis Sostas (Vatikano Miesto Valstybė)",
-        "Hungary": "Vengrija",
-        "Iceland": "Islandija",
-        "Ireland": "Airija",
-        "Israel": "Izraelis",
-        "Italy": "Italija",
-        "Latvia": "Latvija",
-        "Lithuania": "Lietuva",
-        "Luxembourg": "Liuksemburgas",
-        "Macedonia": "Makedonija",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Juodkalnija",
-        "Netherlands": "Nyderlandai",
-        "Norway": "Norvegija",
-        "Poland": "Lenkija",
-        "Portugal": "Portugalija",
-        "Romania": "Rumunija",
-        "Russia": "Rusija",
-        "Serbia": "Serbija",
-        "Slovakia": "Slovakija",
-        "Slovenia": "Slovėnija",
-        "Spain": "Ispanija",
-        "Sweden": "Švedija",
-        "Switzerland": "Šveicarija",
-        "Turkey": "Turkija",
-        "Ukraine": "Ukraina",
-        "United Kingdom": "Jungtinė Karalystė",
-        "United States of America": "Jungtinės Amerikos Valstijos"
-      },
       "select": "Pasirinkite teikiančias šalis"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Filtruoti rezultatus",
   "footer": {
     "customiseWebsiteLanguage": "Pasirinkti tinklalapio kalbą",
+    "disclaimerLine1": "Europos bendra kultūros paveldo duomenų erdvė yra Europos Sąjungos iniciatyva, finansuojama pagal Europos Sąjungos Skaitmeninės Europos programą. Duomenų erdvės paslaugas, įskaitant šią interneto svetainę, teikia Europeana fondo vadovaujamas konsorciumas pagal paslaugų sutartį su Europos Komisija, sutarties numeris N° 300166489.",
     "findUsElsewhere": "Raskite mus kitur",
     "footer": "Poraštė",
     "imageDescription": "Finansuoja Europos Sąjunga",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Sukurta naudojant mūsų API",
+          "canDo": "Ką galite nuveikti naudodami API",
+          "getKey": "Gaukite nemokamą API raktą"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Mėnesio API užklausos, vidutiniškai",
       "dataProviders": "Duomenų teikėjai",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Potemė"
+      }
+    },
+    "enaMembers": {
+      "directory": "ENA narių katalogas",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Visos bendruomenės",
+        "allCountries": "Visos šalys",
+        "communities": "Bendruomenės",
+        "contact": "Kontaktai",
+        "country": "Šalis",
+        "name": "Vardas",
+        "showMoreData": "Rodyti daugiau duomenų apie {person}",
+        "toggleMoreData": "Rodyti arba slėpti daugiau duomenų"
       }
     }
   },

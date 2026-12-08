@@ -52,11 +52,13 @@ export default {
     "depublish": "Zrušit publikování",
     "download": "Stáhnout",
     "edit": "Upravit",
+    "email": "E-mail",
     "filter": "Filtr",
     "goHome": "Přejít na domovskou stránku",
     "hide": "Skrýt",
     "learnMore": "Zjistěte více",
     "like": "Líbí se mi",
+    "linkedIn": "Profil na LinkedInu",
     "login": "Přihlásit se",
     "move": "Přestěhovat se",
     "next": "Další",
@@ -168,6 +170,7 @@ export default {
     "time": "Století",
     "topic": "Tématy"
   },
+  "breadcrumb": "Drobečková navigace",
   "cardLabels": {
     "aggregator": "Agregátor",
     "organisation": "Instituce",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Vzorník barev",
   "contentYouMightLike": "Obsah, který by se vám mohl líbit",
+  "countries": {
+    "Europe": "Evropa"
+  },
   "curatedAutomatically": "Kurátorem je automaticky Europeana",
   "dateFilter": {
     "endDate": "Datum do",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Země původu",
-      "options": {
-        "Albania": "Albánie",
-        "Austria": "Rakousko",
-        "Belarus": "Bělorusko",
-        "Belgium": "Belgie",
-        "Bosnia and Herzegovina": "Bosna a Hercegovina",
-        "Bulgaria": "Bulharsko",
-        "Croatia": "Chorvatsko",
-        "Cyprus": "Kypr",
-        "Czech Republic": "Česká republika",
-        "Denmark": "Dánsko",
-        "Estonia": "Estonsko",
-        "Europe": "Evropa",
-        "Finland": "Finsko",
-        "France": "Francie",
-        "Georgia": "Gruzie",
-        "Germany": "Německo",
-        "Greece": "Řecko",
-        "Holy See (Vatican City State)": "Svatý stolec (Vatikánský městský stát)",
-        "Hungary": "Maďarsko",
-        "Iceland": "Island",
-        "Ireland": "Irsko",
-        "Israel": "Izrael",
-        "Italy": "Itálie",
-        "Latvia": "Lotyšsko",
-        "Lithuania": "Litva",
-        "Luxembourg": "Lucembursko",
-        "Macedonia": "Makedonie",
-        "Malta": "Malta",
-        "Moldova": "Moldavsko",
-        "Montenegro": "Černá Hora",
-        "Netherlands": "Nizozemsko",
-        "Norway": "Norsko",
-        "Poland": "Polsko",
-        "Portugal": "Portugalsko",
-        "Romania": "Rumunsko",
-        "Russia": "Rusko",
-        "Serbia": "Srbsko",
-        "Slovakia": "Slovensko",
-        "Slovenia": "Slovinsko",
-        "Spain": "Španělsko",
-        "Sweden": "Švédsko",
-        "Switzerland": "Švýcarsko",
-        "Turkey": "Krocan",
-        "Ukraine": "Ukrajina",
-        "United Kingdom": "Spojené království",
-        "United States of America": "Spojené státy americké"
-      },
       "select": "Vyberte poskytující země"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Filtrovat výsledky",
   "footer": {
     "customiseWebsiteLanguage": "Přizpůsobit jazyk stránky",
+    "disclaimerLine1": "Společný evropský datový prostor pro kulturní dědictví je iniciativou Evropské unie, financovanou z programu Digitální Evropa Evropské unie. Služby datového prostoru, včetně této webové stránky, provozuje konsorcium vedené nadací Europeana na základě smlouvy o poskytování služeb s Evropskou komisí, číslo smlouvy N° 300166489.",
     "findUsElsewhere": "Najděte nás jinde",
     "footer": "Zápatí",
     "imageDescription": "Financováno Evropskou unií",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Vytvořeno pomocí našich API",
+          "canDo": "Co můžete pomocí API dělat",
+          "getKey": "Získejte bezplatný klíč API"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Průměrně měsíční požadavky API",
       "dataProviders": "Poskytovatelé dat",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Tématy"
+      }
+    },
+    "enaMembers": {
+      "directory": "Adresář členů ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Všechny komunity",
+        "allCountries": "Všechny země",
+        "communities": "Komunity",
+        "contact": "Kontakt",
+        "country": "Země",
+        "name": "Název",
+        "showMoreData": "Zobrazit více dat pro {person}",
+        "toggleMoreData": "Zobrazit nebo skrýt další data"
       }
     }
   },

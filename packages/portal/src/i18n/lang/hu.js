@@ -52,11 +52,13 @@ export default {
     "depublish": "Közzététel visszavonása",
     "download": "Letöltés",
     "edit": "Szerkesztés",
+    "email": "E-mail",
     "filter": "Szűrő",
     "goHome": "Ugrás a kezdőlapra",
     "hide": "elrejtése",
     "learnMore": "Tudj meg többet",
     "like": "Kedvelés",
+    "linkedIn": "LinkedIn-profil",
     "login": "Bejelentkezés",
     "move": "Mozgatás",
     "next": "Következő",
@@ -168,6 +170,7 @@ export default {
     "time": "Évszázadok",
     "topic": "Témák"
   },
+  "breadcrumb": "Navigációs morzsa",
   "cardLabels": {
     "aggregator": "Aggregátor",
     "organisation": "Intézmény",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Színminta",
   "contentYouMightLike": "Tartalom, amely tetszhet",
+  "countries": {
+    "Europe": "Európa"
+  },
   "curatedAutomatically": "Az Europeana által automatikusan válogatott",
   "dateFilter": {
     "endDate": "Záró dátum",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Szolgáltató ország",
-      "options": {
-        "Albania": "Albánia",
-        "Austria": "Ausztria",
-        "Belarus": "Fehéroroszország",
-        "Belgium": "Belgium",
-        "Bosnia and Herzegovina": "Bosznia-Hercegovina",
-        "Bulgaria": "Bulgária",
-        "Croatia": "Horvátország",
-        "Cyprus": "Ciprus",
-        "Czech Republic": "Cseh Köztársaság",
-        "Denmark": "Dánia",
-        "Estonia": "Észtország",
-        "Europe": "Európa",
-        "Finland": "Finnország",
-        "France": "Franciaország",
-        "Georgia": "Grúzia",
-        "Germany": "Németország",
-        "Greece": "Görögország",
-        "Holy See (Vatican City State)": "Vatikán",
-        "Hungary": "Magyarország",
-        "Iceland": "Izland",
-        "Ireland": "Írország",
-        "Israel": "Izrael",
-        "Italy": "Olaszország",
-        "Latvia": "Lettország",
-        "Lithuania": "Litvánia",
-        "Luxembourg": "Luxemburg",
-        "Macedonia": "Macedónia",
-        "Malta": "Málta",
-        "Moldova": "Moldova",
-        "Montenegro": "Montenegró",
-        "Netherlands": "Hollandia",
-        "Norway": "Norvégia",
-        "Poland": "Lengyelország",
-        "Portugal": "Portugália",
-        "Romania": "Románia",
-        "Russia": "Oroszország",
-        "Serbia": "Szerbia",
-        "Slovakia": "Szlovákia",
-        "Slovenia": "Szlovénia",
-        "Spain": "Spanyolország",
-        "Sweden": "Svédország",
-        "Switzerland": "Svájc",
-        "Turkey": "Törökország",
-        "Ukraine": "Ukrajna",
-        "United Kingdom": "Egyesült Királyság",
-        "United States of America": "Amerikai Egyesült Államok"
-      },
       "select": "Szolgáltató ország kiválasztása"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Találatok szűrése",
   "footer": {
     "customiseWebsiteLanguage": "A webhely nyelvének testreszabása",
+    "disclaimerLine1": "A közös európai kulturális örökségadat-tér az Európai Unió kezdeményezése, amelyet az EU Digitális Európa programja finanszíroz. Az adattér szolgáltatásait, beleértve ezt a weboldalt is, az Europeana Alapítvány által vezetett konzorcium működteti az Európai Bizottsággal kötött szolgáltatási szerződés alapján, szerződésszám: N° 300166489.",
     "findUsElsewhere": "Megtalálsz minket itt is:",
     "footer": "Lábléc",
     "imageDescription": "Az Európai Unió támogatásával",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "API-jainkkal építve",
+          "canDo": "Mire használhatók az API-k?",
+          "getKey": "Szerezze meg az ingyenes API-kulcsát"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Átlagos havi API-kérés",
       "dataProviders": "Adatszolgáltató",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Témák"
+      }
+    },
+    "enaMembers": {
+      "directory": "ENA-tagok jegyzéke",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Összes közösség",
+        "allCountries": "Minden ország",
+        "communities": "Közösségek",
+        "contact": "Kapcsolat",
+        "country": "Ország",
+        "name": "Név",
+        "showMoreData": "További adatok megjelenítése a következőhöz: {person}",
+        "toggleMoreData": "További adatok megjelenítése vagy elrejtése"
       }
     }
   },

@@ -52,11 +52,13 @@ export default {
     "depublish": "Avpublicera",
     "download": "Ladda ner",
     "edit": "Redigera",
+    "email": "E-post",
     "filter": "Filtrera",
     "goHome": "Gå till hemsidan",
     "hide": "Dölj",
     "learnMore": "Läs mer",
     "like": "Gilla",
+    "linkedIn": "LinkedIn-profil",
     "login": "Logga in",
     "move": "Flytta",
     "next": "Nästa",
@@ -168,6 +170,7 @@ export default {
     "time": "Århundraden",
     "topic": "Ämnen"
   },
+  "breadcrumb": "Brödsmula",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Institution",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Färgprov",
   "contentYouMightLike": "Innehåll du kanske skulle gilla",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Sammanställt automatiskt av Europeana",
   "dateFilter": {
     "endDate": "Slutdatum",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Tillhandahållande land",
-      "options": {
-        "Albania": "Albanien",
-        "Austria": "Österrike",
-        "Belarus": "Vitryssland",
-        "Belgium": "Belgien",
-        "Bosnia and Herzegovina": "Bosnien och Hercegovina",
-        "Bulgaria": "Bulgarien",
-        "Croatia": "Kroatien",
-        "Cyprus": "Cypern",
-        "Czech Republic": "Tjeckien",
-        "Denmark": "Danmark",
-        "Estonia": "Estland",
-        "Europe": "Europa",
-        "Finland": "Finland",
-        "France": "Frankrike",
-        "Georgia": "Georgien",
-        "Germany": "Tyskland",
-        "Greece": "Grekland",
-        "Holy See (Vatican City State)": "Heliga stolen (Vatikanstaten)",
-        "Hungary": "Ungern",
-        "Iceland": "Island",
-        "Ireland": "Irland",
-        "Israel": "Israel",
-        "Italy": "Italien",
-        "Latvia": "Lettland",
-        "Lithuania": "Litauen",
-        "Luxembourg": "Luxemburg",
-        "Macedonia": "Makedonien",
-        "Malta": "Malta",
-        "Moldova": "Moldavien",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Nederländerna",
-        "Norway": "Norge",
-        "Poland": "Polen",
-        "Portugal": "Portugal",
-        "Romania": "Rumänien",
-        "Russia": "Ryssland",
-        "Serbia": "Serbien",
-        "Slovakia": "Slovakien",
-        "Slovenia": "Slovenien",
-        "Spain": "Spanien",
-        "Sweden": "Sverige",
-        "Switzerland": "Schweiz",
-        "Turkey": "Turkiet",
-        "Ukraine": "Ukraina",
-        "United Kingdom": "Storbritannien",
-        "United States of America": "Amerikas förenta stater"
-      },
       "select": "Välj tillhandahållande länder"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Filtrera resultat",
   "footer": {
     "customiseWebsiteLanguage": "Anpassa webbplatsens språk",
+    "disclaimerLine1": "Det gemensamma europeiska datarummet för kulturarv är ett initiativ från Europeiska unionen, finansierat av Europeiska unionens program för ett digitalt Europa. Datarummets tjänster, inklusive denna webbplats, drivs av ett konsortium lett av Europeana Foundation enligt ett tjänsteavtal med Europeiska kommissionen, kontraktsnummer N° 300166489.",
     "findUsElsewhere": "Vi finns också på",
     "footer": "Sidfot",
     "imageDescription": "Finansieras av Europeiska unionen",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Byggt med våra API:er",
+          "canDo": "Vad du kan göra med API:erna",
+          "getKey": "Skaffa din kostnadsfria API-nyckel"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Månatliga API-förfrågningar, i genomsnitt",
       "dataProviders": "Dataleverantörer",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Ämnen"
+      }
+    },
+    "enaMembers": {
+      "directory": "Medlemsförteckning för ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Alla samhällen",
+        "allCountries": "Alla länder",
+        "communities": "Samhällen",
+        "contact": "Kontakt",
+        "country": "Land",
+        "name": "Namn",
+        "showMoreData": "Visa mer data för {person}",
+        "toggleMoreData": "Visa eller dölj mer information"
       }
     }
   },

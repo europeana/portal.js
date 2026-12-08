@@ -170,6 +170,7 @@ export default {
     "time": "Centuries",
     "topic": "Topics"
   },
+  "breadcrumb": "Breadcrumb",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Institution",
@@ -223,6 +224,9 @@ export default {
   },
   "colourSwatch": "Colour swatch",
   "contentYouMightLike": "Content you might like",
+  "countries": {
+    "Europe": "Europe"
+  },
   "curatedAutomatically": "Curated automatically by Europeana",
   "dateFilter": {
     "endDate": "End date",
@@ -570,54 +574,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Providing country",
-      "options": {
-        "Albania": "Albania",
-        "Austria": "Austria",
-        "Belarus": "Belarus",
-        "Belgium": "Belgium",
-        "Bosnia and Herzegovina": "Bosnia and Herzegovina",
-        "Bulgaria": "Bulgaria",
-        "Croatia": "Croatia",
-        "Cyprus": "Cyprus",
-        "Czech Republic": "Czech Republic",
-        "Denmark": "Denmark",
-        "Estonia": "Estonia",
-        "Europe": "Europe",
-        "Finland": "Finland",
-        "France": "France",
-        "Georgia": "Georgia",
-        "Germany": "Germany",
-        "Greece": "Greece",
-        "Holy See (Vatican City State)": "Holy See (Vatican City State)",
-        "Hungary": "Hungary",
-        "Iceland": "Iceland",
-        "Ireland": "Ireland",
-        "Israel": "Israel",
-        "Italy": "Italy",
-        "Latvia": "Latvia",
-        "Lithuania": "Lithuania",
-        "Luxembourg": "Luxembourg",
-        "Macedonia": "Macedonia",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Netherlands",
-        "Norway": "Norway",
-        "Poland": "Poland",
-        "Portugal": "Portugal",
-        "Romania": "Romania",
-        "Russia": "Russia",
-        "Serbia": "Serbia",
-        "Slovakia": "Slovakia",
-        "Slovenia": "Slovenia",
-        "Spain": "Spain",
-        "Sweden": "Sweden",
-        "Switzerland": "Switzerland",
-        "Turkey": "Turkey",
-        "Ukraine": "Ukraine",
-        "United Kingdom": "United Kingdom",
-        "United States of America": "United States of America"
-      },
       "select": "Select providing countries"
     },
     "CREATOR": {
@@ -889,7 +845,7 @@ export default {
   "filterResults": "Filter results",
   "footer": {
     "customiseWebsiteLanguage": "Customise website language",
-    "disclaimerLine1": "The common European data space for cultural heritage is an initiative of the European Union, financed by the European Union’s Digital Europe Programme. The data space services, including this website, are operated by a consortium led by the Europeana Foundation under a service contract with the European Commission, contract number LC-01901432.",
+    "disclaimerLine1": "The common European data space for cultural heritage is an initiative of the European Union, financed by the European Union’s Digital Europe Programme. The data space services, including this website, are operated by a consortium led by the Europeana Foundation under a service contract with the European Commission, contract number N° 300166489.",
     "findUsElsewhere": "Find us elsewhere",
     "footer": "Footer",
     "imageDescription": "Funded by the European Union",
@@ -1261,16 +1217,28 @@ export default {
       }
     },
     "enaMembers": {
+      "directory": "ENA members directory",
+      "ena": "Europeana Network Association",
       "table": {
+        "allCommunities": "All communities",
+        "allCountries": "All countries",
         "communities": "Communities",
         "contact": "Contact",
         "country": "Country",
-        "name": "Name"
+        "name": "Name",
+        "showMoreData": "Show more data for {person}",
+        "toggleMoreData": "Show or hide more data"
       }
     }
   },
   "pagination": {
     "label": "Pagination"
+  },
+  "person": {
+    "roleChair": "Chair",
+    "roleMember": "Member",
+    "roleTreasurer": "Treasurer",
+    "roleViceChair": "Vice chair"
   },
   "provider": {
     "linkText": "View on the providing institution's website",

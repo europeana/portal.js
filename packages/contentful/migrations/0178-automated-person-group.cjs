@@ -1,15 +1,13 @@
-
 module.exports = function(migration) {
-  const personGroup = migration.createContentType('personGroup')
-    .name('Person group')
-    .description(
-      'Group of person entries.'
-    )
+  const automatedPersonGroup = migration
+    .createContentType('automatedPersonGroup')
+    .name('Automated person group')
+    .description('Automated person group per working group or task force')
     .displayField('identifier');
 
-  personGroup
+  automatedPersonGroup
     .createField('identifier')
-    .name('Name')
+    .name('Group name')
     .type('Symbol')
     .localized(false)
     .required(true)
@@ -21,7 +19,7 @@ module.exports = function(migration) {
     .disabled(false)
     .omitted(false);
 
-  personGroup
+  automatedPersonGroup
     .createField('headline')
     .name('Title')
     .type('Symbol')
@@ -31,7 +29,7 @@ module.exports = function(migration) {
     .disabled(false)
     .omitted(false);
 
-  personGroup
+  automatedPersonGroup
     .createField('text')
     .name('Description')
     .type('Text')
@@ -41,37 +39,16 @@ module.exports = function(migration) {
     .disabled(false)
     .omitted(false);
 
-  personGroup.changeFieldControl('text', 'builtin', 'markdown', {});
-
-  personGroup
-    .createField('hasPart')
-    .name('People')
-    .type('Array')
-    .localized(false)
-    .required(false)
-    .validations([])
-    .disabled(false)
-    .omitted(false)
-    .items({
-      type: 'Link',
-
-      validations: [
-        {
-          linkContentType: ['person']
-        }
-      ],
-
-      linkType: 'Entry'
-    });
-
-  personGroup.changeFieldControl(
+  automatedPersonGroup.changeFieldControl(
     'identifier',
     'builtin',
     'singleLine',
     {
-      helpText: 'For editorial context only.'
+      helpText: 'Should be identical to the person role value'
     }
   );
+
+  automatedPersonGroup.changeFieldControl('text', 'builtin', 'markdown', {});
 
   const blogPosting = migration.editContentType('blogPosting');
 
@@ -80,7 +57,7 @@ module.exports = function(migration) {
       type: 'Link',
       validations: [
         {
-          linkContentType: ['cardGroup', 'documentLinkSection', 'embed', 'imageComparison', 'imageWithAttribution', 'link', 'personGroup', 'richText']
+          linkContentType: ['automatedPersonGroup', 'cardGroup', 'documentLinkSection', 'embed', 'imageComparison', 'imageWithAttribution', 'link', 'personGroup', 'richText']
         }
       ],
       linkType: 'Entry'
@@ -93,6 +70,7 @@ module.exports = function(migration) {
     validations: [
       {
         linkContentType: [
+          'automatedPersonGroup',
           'cardGroup',
           'embedSection',
           'illustrationGroup',
@@ -117,6 +95,7 @@ module.exports = function(migration) {
       {
         linkContentType: [
           'automatedCardGroup',
+          'automatedPersonGroup',
           'cardGroup',
           'illustrationGroup',
           'infoCardGroup',

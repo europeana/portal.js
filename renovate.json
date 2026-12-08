@@ -1,12 +1,28 @@
 {
+  "$schema": "https://renovatebot.com",
   "dependencyDashboard": {
     "enabled": true
   },
   "extends": [
     "config:best-practices",
     ":automergeMinor",
-    "security:minimumReleaseAgeNpm"
+    "security:minimumReleaseAgeNpm",
+    "group:stylelint",
+    "group:postcss",
+    "group:jsUnitTest"
   ],
-  "prConcurrentLimit": 5,
-  "lockFileMaintenance": { "enabled": true }
+  "packageRules": [
+    {
+      "extends": ["packages:eslint"],
+      "groupName": "eslint packages",
+      "groupSlug": "eslint",
+      "separateMajorMinor": false
+    }
+  ],
+  "platformAutomerge": true,
+  "prConcurrentLimit": 10,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  }
 }

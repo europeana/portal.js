@@ -60,9 +60,9 @@
           :key="index"
           :lang="langAttribute(langMappedValues.code, $i18n.locale)"
           data-qa="literal value"
-          :class="{ 'colour-swatch-list-item': isColourValue }"
+          :class="{ 'colour-swatch-list-item': isColourField }"
         >
-          <template v-if="isColourValue">
+          <template v-if="isColourField">
             <ColourSwatch
               :hex-code="value"
             />
@@ -77,9 +77,14 @@
             <span>{{ value }}</span>
           </SmartLink>
           <template
-            v-else-if="isDurationValue"
+            v-else-if="isDurationField"
           >
             {{ formatDuration(value) }}
+          </template>
+          <template
+            v-else-if="isCountryField"
+          >
+            {{ translateCountry(value) }}
           </template>
           <template
             v-else-if="isNumberValue(value)"
@@ -104,7 +109,7 @@
   import ItemEntityField from '../item/ItemEntityField';
   import MetadataOriginLabel from './MetadataOriginLabel';
   import SmartLink from '../generic/SmartLink';
-  import itemPrefLanguageMixin from '@/mixins/europeana/item/itemPrefLanguage';
+  import { getPrefLanguage } from '@/utils/europeana/prefLang.js';
   import { langAttribute } from '@/utils/langAttribute.js';
 
   export default {
@@ -117,10 +122,6 @@
       MetadataOriginLabel,
       SmartLink
     },
-
-    mixins: [
-      itemPrefLanguageMixin
-    ],
 
     inject: ['deBias', 'metadataLanguage'],
 
@@ -212,7 +213,7 @@
       },
 
       prefLanguage() {
-        return this.getPrefLanguage(this.name, this.fieldData);
+        return getPrefLanguage(this.name, this.fieldData) || this.metadataLanguage || this.$i18n.locale;
       },
 
       langMappedValues() {
@@ -246,10 +247,15 @@
         return !this.timestampIsUnixEpochValue && (this.name !== 'edmUgc');
       },
 
-      isColourValue() {
+      isColourField() {
         return this.name === 'edmComponentColor';
       },
-      isDurationValue() {
+
+      isCountryField() {
+        return this.name === 'edmCountry';
+      },
+
+      isDurationField() {
         return this.name === 'ebucoreDuration';
       }
     },
@@ -258,6 +264,9 @@
       langAttribute,
       isNumberValue(value) {
         return typeof value === 'number';
+      },
+      translateCountry(value) {
+        return this.$te(`countries.${value}`) ? this.$t(`countries.${value}`) : value;
       },
       formatDuration(value) {
         // format to (h)h:(m)m:ss first

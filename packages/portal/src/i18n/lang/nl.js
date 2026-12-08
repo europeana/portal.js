@@ -52,11 +52,13 @@ export default {
     "depublish": "Depubliceren",
     "download": "Download",
     "edit": "Bewerken",
+    "email": "E-mail",
     "filter": "Filter",
     "goHome": "Ga naar de homepage",
     "hide": "Verbergen",
     "learnMore": "Leer meer",
     "like": "Like",
+    "linkedIn": "LinkedIn-profiel",
     "login": "Inloggen",
     "move": "Verplaats",
     "next": "Volgende",
@@ -168,6 +170,7 @@ export default {
     "time": "Eeuwen",
     "topic": "Onderwerpen"
   },
+  "breadcrumb": "Broodkruimel",
   "cardLabels": {
     "aggregator": "Aggregator",
     "organisation": "Instelling",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Kleurstaal",
   "contentYouMightLike": "Content die u misschien interessant vindt",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Automatisch beheerd door Europeana",
   "dateFilter": {
     "endDate": "Einddatum",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Land van levering",
-      "options": {
-        "Albania": "Albanië",
-        "Austria": "Oostenrijk",
-        "Belarus": "Belarus",
-        "Belgium": "België",
-        "Bosnia and Herzegovina": "Bosnië-Herzegovina",
-        "Bulgaria": "Bulgarije",
-        "Croatia": "Kroatië",
-        "Cyprus": "Cyprus",
-        "Czech Republic": "Tsjechische Republiek",
-        "Denmark": "Denemarken",
-        "Estonia": "Estland",
-        "Europe": "Europa",
-        "Finland": "Finland",
-        "France": "Frankrijk",
-        "Georgia": "Georgië",
-        "Germany": "Duitsland",
-        "Greece": "Griekenland",
-        "Holy See (Vatican City State)": "Heilige Stoel (Vaticaanstad)",
-        "Hungary": "Hongarije",
-        "Iceland": "IJsland",
-        "Ireland": "Ierland",
-        "Israel": "Israël",
-        "Italy": "Italië",
-        "Latvia": "Letland",
-        "Lithuania": "Litouwen",
-        "Luxembourg": "Luxemburg",
-        "Macedonia": "Macedonië",
-        "Malta": "Malta",
-        "Moldova": "Moldavië",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Nederland",
-        "Norway": "Noorwegen",
-        "Poland": "Polen",
-        "Portugal": "Portugal",
-        "Romania": "Roemenië",
-        "Russia": "Rusland",
-        "Serbia": "Servië",
-        "Slovakia": "Slowakije",
-        "Slovenia": "Slovenië",
-        "Spain": "Spanje",
-        "Sweden": "Zweden",
-        "Switzerland": "Zwitserland",
-        "Turkey": "Turkije",
-        "Ukraine": "Oekraïne",
-        "United Kingdom": "Verenigd Koninkrijk",
-        "United States of America": "Verenigde Staten van Amerika"
-      },
       "select": "Selecteer leverende landen"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Resultaten filteren",
   "footer": {
     "customiseWebsiteLanguage": "Pas de taal van de website aan",
+    "disclaimerLine1": "De gemeenschappelijke Europese dataspace voor cultureel erfgoed is een initiatief van de Europese Unie, gefinancierd door het programma Digitaal Europa van de EU. De dataspace-diensten, waaronder deze website, worden beheerd door een consortium onder leiding van de Europeana Foundation op basis van een dienstverleningsovereenkomst met de Europese Commissie, contractnummer N° 300166489.",
     "findUsElsewhere": "Vind ons ergens anders",
     "footer": "Voettekst",
     "imageDescription": "Gefinancierd door de Europese Unie",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Gebouwd met onze API's",
+          "canDo": "Wat u kunt doen met de API's",
+          "getKey": "Ontvang uw gratis API-sleutel"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Gemiddeld maandelijkse API-verzoeken",
       "dataProviders": "Dataleveranciers",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Onderwerpen"
+      }
+    },
+    "enaMembers": {
+      "directory": "Ledenlijst van de ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Alle gemeenschappen",
+        "allCountries": "Alle landen",
+        "communities": "Gemeenschappen",
+        "contact": "Contact",
+        "country": "Land",
+        "name": "Naam",
+        "showMoreData": "Meer gegevens weergeven voor {person}",
+        "toggleMoreData": "Meer gegevens weergeven of verbergen"
       }
     }
   },

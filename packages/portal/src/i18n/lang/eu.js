@@ -52,11 +52,13 @@ export default {
     "depublish": "Argitalpena bertan behera utzi",
     "download": "Deskargatu",
     "edit": "Editatu",
+    "email": "Posta elektronikoa",
     "filter": "Iragazkia",
     "goHome": "Joan hasierako orrialdera",
     "hide": "Ezkutatu",
     "learnMore": "Gehiago ikasi",
     "like": "Atsegin dut",
+    "linkedIn": "LinkedIn profila",
     "login": "Hasi saioa",
     "move": "Mugitu",
     "next": "Hurrengoa",
@@ -168,6 +170,7 @@ export default {
     "time": "Mendeak",
     "topic": "Gaiak"
   },
+  "breadcrumb": "Ogi-apurra",
   "cardLabels": {
     "aggregator": "Agregatzailea",
     "organisation": "Erakundea:",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Kolore swatch",
   "contentYouMightLike": "Gustatu ahal zaizun edukia",
+  "countries": {
+    "Europe": "Europa"
+  },
   "curatedAutomatically": "Europeanak automatikoki komisario lanak egin ditu",
   "dateFilter": {
     "endDate": "Amaiera data",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Herrialde hornitzailea",
-      "options": {
-        "Albania": "Albania",
-        "Austria": "Austria",
-        "Belarus": "Bielorrusia",
-        "Belgium": "Belgika",
-        "Bosnia and Herzegovina": "Bosnia eta Herzegovina",
-        "Bulgaria": "Bulgaria",
-        "Croatia": "Kroazia",
-        "Cyprus": "Zipre",
-        "Czech Republic": "Txekiar Errepublika",
-        "Denmark": "Danimarka",
-        "Estonia": "Estonia",
-        "Europe": "Europa",
-        "Finland": "Finlandia",
-        "France": "Frantzia",
-        "Georgia": "Georgia",
-        "Germany": "Alemania",
-        "Greece": "Grezia",
-        "Holy See (Vatican City State)": "Egoitza Santua (Vatikano Hiria)",
-        "Hungary": "Hungaria",
-        "Iceland": "Islandia",
-        "Ireland": "Irlanda",
-        "Israel": "Israel",
-        "Italy": "Italia",
-        "Latvia": "Letonia",
-        "Lithuania": "Lituania",
-        "Luxembourg": "Luxenburgo",
-        "Macedonia": "Mazedonia",
-        "Malta": "Malta",
-        "Moldova": "Moldavia",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Herbehereak",
-        "Norway": "Norvegia",
-        "Poland": "Polonia",
-        "Portugal": "Portugal",
-        "Romania": "Errumania",
-        "Russia": "Errusia",
-        "Serbia": "Serbia",
-        "Slovakia": "Eslovakia",
-        "Slovenia": "Eslovenia",
-        "Spain": "Espainia",
-        "Sweden": "Suedia",
-        "Switzerland": "Suitza",
-        "Turkey": "Turkia",
-        "Ukraine": "Ukraina",
-        "United Kingdom": "Erresuma Batua",
-        "United States of America": "Ameriketako Estatu Batuak"
-      },
       "select": "Hautatu herrialde hornitzaileak"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Iragazi emaitzak",
   "footer": {
     "customiseWebsiteLanguage": "Pertsonalizatu webgunearen hizkuntza",
+    "disclaimerLine1": "Europako kultura-ondarearen datu-espazio komun europarra Europar Batasunaren ekimena da, Europar Batasunaren Europa Digitala Programak finantzatua. Datu-espazioko zerbitzuak, webgune hau barne, Europeana Fundazioak gidatutako partzuergo batek kudeatzen ditu, Europako Batzordearekin egindako zerbitzu-kontratu baten bidez, kontratu zenbakia N° 300166489.",
     "findUsElsewhere": "Beste nonbait aurkitu gaitzazu",
     "footer": "Orri-oin",
     "imageDescription": "Europar Batasunak finantzatua",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Gure APIekin eraikia",
+          "canDo": "APIekin egin dezakezuna",
+          "getKey": "Lortu zure doako API gakoa"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Hileroko API eskaerak, batez beste",
       "dataProviders": "Datu-hornitzaileak",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Gaiak"
+      }
+    },
+    "enaMembers": {
+      "directory": "ENAko kideen direktorioa",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Komunitate guztiak",
+        "allCountries": "Herrialde guztiak",
+        "communities": "Komunitateak",
+        "contact": "Kontaktua",
+        "country": "Herrialdea",
+        "name": "Izena",
+        "showMoreData": "Erakutsi datu gehiago {person}-rako",
+        "toggleMoreData": "Erakutsi edo ezkutatu datu gehiago"
       }
     }
   },

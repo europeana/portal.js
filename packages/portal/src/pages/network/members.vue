@@ -1,5 +1,20 @@
 <template>
   <div class="page browse-page-4-col xxl-page">
+    <nav :aria-label="$t('breadcrumb')">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <SmartLink destination="/network">
+            {{ $t('pages.enaMembers.ena') }}
+          </SmartLink>
+        </li>
+        <li
+          class="breadcrumb-item active"
+          aria-current="page"
+        >
+          {{ $t('pages.enaMembers.directory') }}
+        </li>
+      </ol>
+    </nav>
     <LoadingSpinner
       v-if="$fetchState.pending"
       class="flex-md-row py-4 text-center"
@@ -12,6 +27,7 @@
     />
     <b-container
       v-else
+      class="mb-3"
     >
       <b-row class="justify-content-center">
         <b-col
@@ -33,6 +49,15 @@
               :items="people"
               :total-results="total"
               :per-page="perPage"
+              :countries="countries"
+              :communities="communities"
+              :options-fetched="{ country: countryOptionsFetched, communities: communitiesOptionsFetched }"
+              @showDropdown="fetchOptions"
+            />
+            <AlertMessage
+              v-else
+              :error="$t('errorMessage.genericUnknownError.description')"
+              data-qa="alert message"
             />
           </article>
         </b-col>
@@ -44,8 +69,11 @@
 <script>
   import ContentHeader from '@/components/content/ContentHeader';
   import LoadingSpinner from '@/components/generic/LoadingSpinner';
+  import SmartLink from '@/components/generic/SmartLink';
   import staticPageGraphql from '@/graphql/queries/staticPage.graphql';
-  import peopleGraphql  from '@/graphql/queries/people.graphql';
+  import contactsGraphql  from '@/graphql/queries/contacts.graphql';
+  import contactsCommunitiesGraphql  from '@/graphql/queries/contactsCommunities.graphql';
+  import contactsCountriesGraphql  from '@/graphql/queries/contactsCountries.graphql';
   import pageMetaMixin from '@/mixins/pageMeta';
   import PersonTable from '../../components/person/PersonTable.vue';
   import useScrollTo from '@/composables/scrollTo.js';
@@ -56,10 +84,12 @@
     name: 'NetworkMembersPage',
 
     components: {
+      AlertMessage: () => import('@/components/generic/AlertMessage'),
       ContentHeader,
       ErrorMessage: () => import('@/components/error/ErrorMessage'),
       LoadingSpinner,
-      PersonTable
+      PersonTable,
+      SmartLink
     },
 
     mixins: [
@@ -79,7 +109,12 @@
         pageFetched: false,
         total: null,
         people: null,
-        perPage: PER_PAGE
+        perPage: PER_PAGE,
+        // TODO: countries translations
+        countries: [],
+        communities: [],
+        countryOptionsFetched: false,
+        communitiesOptionsFetched: false
       };
     },
 
@@ -101,13 +136,28 @@
       },
       skip() {
         return ((this.$route.query.page || 1) - 1) * this.perPage;
+      },
+      countryQuery() {
+        return this.$route.query.country;
+      },
+      communitiesQuery() {
+        return this.$route.query.communities;
+      },
+      basePeopleQueryVariables() {
+        return Object.entries({
+          participation: ['Network Association'],
+          communities: this.communitiesQuery?.split(','),
+          country: this.countryQuery,
+          locale: this.$i18n.localeProperties.iso,
+          preview: this.$route.query.mode === 'preview'
+        }).reduce((memo, [key, value]) => value ? { ...memo, [key]: value } : memo, {});
       }
     },
 
     watch: {
-      '$route.query.page': 'handleSearchParamsChanged'
-      // '$route.query.communities': 'handleSearchParamsChanged',
-      // '$route.query.country': 'handleSearchParamsChanged'
+      '$route.query.page': 'handlePageChanged',
+      '$route.query.communities': 'handleFilterChange',
+      '$route.query.country': 'handleFilterChange'
     },
 
     methods: {
@@ -120,7 +170,7 @@
           locale: this.$i18n.localeProperties.iso,
           preview: this.$route.query.mode === 'preview'
         };
-        const pageResponse = await this.$contentful.query(staticPageGraphql, variables);
+        const pageResponse = await this.$contentful.query(staticPageGraphql, variables).catch(() => {});
         const pageEntry = pageResponse?.data?.staticPageCollection?.items?.[0];
         if (pageEntry) {
           this.name = pageEntry.name;
@@ -133,26 +183,82 @@
       },
       async fetchPeople() {
         const variables = {
-          participation: ['Network Association'],
-          skip: this.skip,
-          locale: this.$i18n.localeProperties.iso,
-          preview: this.$route.query.mode === 'preview'
+          ...this.basePeopleQueryVariables,
+          skip: this.skip
         };
-        const peopleResponse = await this.$contentful.query(peopleGraphql, variables);
 
-        this.people = peopleResponse?.data?.personCollection?.items;
-        this.total = peopleResponse?.data?.personCollection?.total;
+        const peopleResponse = await this.$contentful.query(contactsGraphql, variables).catch(() => {});
+
+        if (peopleResponse?.data?.zohoContactCollection) {
+          this.people = peopleResponse.data.zohoContactCollection.items;
+          this.total = peopleResponse.data.zohoContactCollection.total;
+        } else {
+          this.people = undefined;
+          this.total = undefined;
+        }
       },
-      handleSearchParamsChanged() {
+      resetFilterOptions() {
+        this.countries = [];
+        this.communities = [];
+        this.countryOptionsFetched = false;
+        this.communitiesOptionsFetched = false;
+      },
+      handleFilterChange() {
+        this.resetFilterOptions();
+        this.fetchPeople();
+      },
+      handlePageChanged() {
         this.scrollToSelector('#members-table', {
           behavior: 'smooth'
         });
         this.$fetch();
+      },
+      async fetchPaginatedOptions(name) {
+        let query;
+        let variables = this.basePeopleQueryVariables;
+
+        if (name === 'country') {
+          query = contactsCountriesGraphql;
+          delete variables.country;
+        } else if (name === 'communities') {
+          query = contactsCommunitiesGraphql;
+        }
+
+        const limit = 1000;
+        let skip = 0;
+        let hasMore = true;
+        let results = [];
+
+        while (hasMore) {
+          const response = await this.$contentful.query(query, {
+            ...variables,
+            limit,
+            skip
+          }).catch(() => {});
+
+          const collection = response?.data?.zohoContactCollection;
+          const items = collection?.items || [];
+          const total = collection?.total || 0;
+
+          results = results.concat(items.map(person => person[name]).flat().filter(Boolean));
+
+          skip += limit;
+          hasMore = total > skip;
+        }
+
+        return [...new Set(results)].sort((a, b) => a.localeCompare(b));
+      },
+
+      async fetchOptions(name) {
+        if (name === 'country' && !this.countryOptionsFetched) {
+          this.countries = (await this.fetchPaginatedOptions('country')).filter((value) => this.$te(`countries.${value}`));
+          this.countryOptionsFetched = true;
+        } else if (name === 'communities' && !this.communitiesOptionsFetched) {
+          this.communities = await this.fetchPaginatedOptions('communities');
+          this.communitiesOptionsFetched = true;
+        }
       }
+
     }
   };
 </script>
-
-<style lang="scss" scoped>
-@import '@europeana/style/scss/variables';
-</style>

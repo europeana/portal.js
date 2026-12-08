@@ -52,11 +52,13 @@ export default {
     "depublish": "Julkaisun peruuttaminen",
     "download": "Lataa",
     "edit": "Muokkaa",
+    "email": "Sähköposti",
     "filter": "Suodattaa",
     "goHome": "Siirry kotisivulle",
     "hide": "Piilota",
     "learnMore": "Opi lisää",
     "like": "Tykkää",
+    "linkedIn": "LinkedIn-profiili",
     "login": "Kirjaudu sisään",
     "move": "Liikkua",
     "next": "Seuraava",
@@ -168,6 +170,7 @@ export default {
     "time": "Vuosisadat",
     "topic": "Aiheet"
   },
+  "breadcrumb": "Murupolku",
   "cardLabels": {
     "aggregator": "Aggregaattori",
     "organisation": "Instituutio",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Värimalli",
   "contentYouMightLike": "Saattaisit tykätä näistä sisällöistä",
+  "countries": {
+    "Europe": "Eurooppa"
+  },
   "curatedAutomatically": "Europeanan automaattisesti kuratoima",
   "dateFilter": {
     "endDate": "Päättymispäivämäärä",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Alkuperämaa",
-      "options": {
-        "Albania": "Albania",
-        "Austria": "Itävalta",
-        "Belarus": "Valko-Venäjä",
-        "Belgium": "Belgia",
-        "Bosnia and Herzegovina": "Bosnia ja Hertsegovina",
-        "Bulgaria": "Bulgaria",
-        "Croatia": "Kroatia",
-        "Cyprus": "Kypros",
-        "Czech Republic": "Tšekin tasavalta",
-        "Denmark": "Tanska",
-        "Estonia": "Viro",
-        "Europe": "Eurooppa",
-        "Finland": "Suomi",
-        "France": "Ranska",
-        "Georgia": "Georgia",
-        "Germany": "Saksa",
-        "Greece": "Kreikka",
-        "Holy See (Vatican City State)": "Pyhä istuin (Vatikaanivaltio)",
-        "Hungary": "Unkari",
-        "Iceland": "Islanti",
-        "Ireland": "Irlanti",
-        "Israel": "Israel",
-        "Italy": "Italia",
-        "Latvia": "Latvia",
-        "Lithuania": "Liettua",
-        "Luxembourg": "Luxemburg",
-        "Macedonia": "Makedonia",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Montenegro",
-        "Netherlands": "Alankomaat",
-        "Norway": "Norja",
-        "Poland": "Puola",
-        "Portugal": "Portugali",
-        "Romania": "Romania",
-        "Russia": "Venäjä",
-        "Serbia": "Serbia",
-        "Slovakia": "Slovakia",
-        "Slovenia": "Slovenia",
-        "Spain": "Espanja",
-        "Sweden": "Ruotsi",
-        "Switzerland": "Sveitsi",
-        "Turkey": "Turkki",
-        "Ukraine": "Ukraina",
-        "United Kingdom": "Yhdistynyt kuningaskunta",
-        "United States of America": "Yhdysvallat"
-      },
       "select": "Valitse tarjottavat maat"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Suodata tulokset",
   "footer": {
     "customiseWebsiteLanguage": "Muokkaa verkkosivuston kieltä",
+    "disclaimerLine1": "Kulttuuriperinnön yhteinen eurooppalainen data-avaruus on Euroopan unionin aloite, jota rahoitetaan Euroopan unionin Digitaalinen Eurooppa -ohjelmasta. Data-avaruuspalveluja, mukaan lukien tämä verkkosivusto, ylläpitää Europeana-säätiön johtama konsortio Euroopan komission kanssa tehdyn palvelusopimuksen nojalla, sopimusnumero N° 300166489.",
     "findUsElsewhere": "Löydä meidät muualta",
     "footer": "Alatunniste",
     "imageDescription": "Euroopan unionin rahoittama",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Rakennettu sovellusliittymillämme",
+          "canDo": "Mitä voit tehdä API-rajapinnoilla",
+          "getKey": "Hanki ilmainen API-avain"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Kuukausittaiset API-pyynnöt keskimäärin",
       "dataProviders": "Tietojen tarjoajat",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Aiheet"
+      }
+    },
+    "enaMembers": {
+      "directory": "ENA-jäsenhakemisto",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Kaikki yhteisöt",
+        "allCountries": "Kaikki maat",
+        "communities": "Yhteisöt",
+        "contact": "Yhteystiedot",
+        "country": "Maa",
+        "name": "Nimi",
+        "showMoreData": "Näytä lisää tietoja kohteelle {person}",
+        "toggleMoreData": "Näytä tai piilota lisää tietoja"
       }
     }
   },

@@ -52,11 +52,13 @@ export default {
     "depublish": "Tneħħi l-pubblikazzjoni",
     "download": "Niżżel",
     "edit": "Editja",
+    "email": "Email",
     "filter": "Filtru",
     "goHome": "Mur fil-homepage",
     "hide": "Aħbi",
     "learnMore": "Itagħllem iżjed",
     "like": "Like",
+    "linkedIn": "Profil ta’ LinkedIn",
     "login": "Illoggja",
     "move": "Nimxu",
     "next": "Li jmiss",
@@ -168,6 +170,7 @@ export default {
     "time": "Sekli",
     "topic": "Suġġetti"
   },
+  "breadcrumb": "Frak tal-ħobż",
   "cardLabels": {
     "aggregator": "Aggregatur",
     "organisation": "Istituzzjoni",
@@ -221,6 +224,9 @@ export default {
   },
   "colourSwatch": "Swatch tal-kuluri",
   "contentYouMightLike": "Kontenut li jista' jinteressak",
+  "countries": {
+    "Europe": "Ewropa"
+  },
   "curatedAutomatically": "Amministrat awtomatikament minn Europeana",
   "dateFilter": {
     "endDate": "Data tat-tmiem",
@@ -565,54 +571,6 @@ export default {
     },
     "COUNTRY": {
       "name": "Pajjiż fornitur",
-      "options": {
-        "Albania": "L-Albanija",
-        "Austria": "L-Awstrija",
-        "Belarus": "Belarus",
-        "Belgium": "Il-Belġju",
-        "Bosnia and Herzegovina": "Bosnja u Ħerzegovina",
-        "Bulgaria": "Bulgarija",
-        "Croatia": "Il-Kroazja",
-        "Cyprus": "Ċipru",
-        "Czech Republic": "Repubblika Ċeka",
-        "Denmark": "Id-Danimarka",
-        "Estonia": "Estonja",
-        "Europe": "Ewropa",
-        "Finland": "Finlandja",
-        "France": "Franza",
-        "Georgia": "Ġeorġja",
-        "Germany": "Il-Ġermanja",
-        "Greece": "Il-Greċja",
-        "Holy See (Vatican City State)": "Santa Sede (Stat tal-Belt tal-Vatikan)",
-        "Hungary": "Ungerija",
-        "Iceland": "L-Islanda",
-        "Ireland": "L-Irlanda",
-        "Israel": "Iżrael",
-        "Italy": "L-Italja",
-        "Latvia": "Il-Latvja",
-        "Lithuania": "Il-Litwanja",
-        "Luxembourg": "Lussemburgu",
-        "Macedonia": "Maċedonja",
-        "Malta": "Malta",
-        "Moldova": "Moldova",
-        "Montenegro": "Montenegro",
-        "Netherlands": "L-Olanda",
-        "Norway": "Norveġja",
-        "Poland": "Polonja",
-        "Portugal": "Portugall",
-        "Romania": "Ir-Rumanija",
-        "Russia": "Ir-Russja",
-        "Serbia": "Serbja",
-        "Slovakia": "Is-Slovakkja",
-        "Slovenia": "Is-Slovenja",
-        "Spain": "Spanja",
-        "Sweden": "l-Isvezja",
-        "Switzerland": "L-Isvizzera",
-        "Turkey": "Turkija",
-        "Ukraine": "l-Ukrajna",
-        "United Kingdom": "Ir-Renju Unit",
-        "United States of America": "Stati Uniti ta 'l-Amerika"
-      },
       "select": "Agħżel pajjiżi li jipprovdu"
     },
     "CREATOR": {
@@ -865,6 +823,7 @@ export default {
   "filterResults": "Riżultati tal-filtru",
   "footer": {
     "customiseWebsiteLanguage": "Ippersonalizza l-lingwa tas-sit web",
+    "disclaimerLine1": "L-ispazju komuni Ewropew tad-dejta għall-wirt kulturali huwa inizjattiva tal-Unjoni Ewropea, iffinanzjata mill-Programm Diġitali tal-Ewropa tal-Unjoni Ewropea. Is-servizzi tal-ispazju tad-dejta, inkluż dan is-sit elettroniku, huma mħaddma minn konsorzju mmexxi mill-Fondazzjoni Europeana taħt kuntratt ta’ servizz mal-Kummissjoni Ewropea, numru tal-kuntratt N° 300166489.",
     "findUsElsewhere": "Sibna x'imkien ieħor",
     "footer": "Footer",
     "imageDescription": "Ffinanzjat mill-Unjoni Ewropea",
@@ -1052,6 +1011,15 @@ export default {
     }
   },
   "landing": {
+    "apis": {
+      "header": {
+        "navigation": {
+          "builtWith": "Mibni bl-APIs tagħna",
+          "canDo": "X'tista' tagħmel bl-APIs",
+          "getKey": "Ikseb iċ-ċavetta API b'xejn tiegħek"
+        }
+      }
+    },
     "counts": {
       "apiRequests": "Talbiet API ta' kull xahar, bħala medja",
       "dataProviders": "Fornituri tad-Data",
@@ -1211,6 +1179,20 @@ export default {
       },
       "topics": {
         "title": "Suġġetti"
+      }
+    },
+    "enaMembers": {
+      "directory": "Direttorju tal-membri tal-ENA",
+      "ena": "Europeana Network Association",
+      "table": {
+        "allCommunities": "Il-komunitajiet kollha",
+        "allCountries": "Il-pajjiżi kollha",
+        "communities": "Komunitajiet",
+        "contact": "Kuntatt",
+        "country": "Pajjiż",
+        "name": "Isem",
+        "showMoreData": "Uri aktar data għal {person}",
+        "toggleMoreData": "Uri jew aħbi aktar data"
       }
     }
   },

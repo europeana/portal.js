@@ -1,5 +1,21 @@
 <template>
   <div class="person-table">
+    <!-- TODO: move up to page level? -->
+    <div class="d-flex flex-wrap align-items-bottom">
+      <SearchDropdown
+        v-for="filter in filters"
+        :key="filter.name"
+        :name="filter.name"
+        :type="filter.type"
+        :fields="filter.fields"
+        :fields-fetched="filter.fieldsFetched"
+        :labeller="filter.labeller"
+        :placeholder="filter.placeholder"
+        :search="true"
+        class="search-dropdown d-inline-flex flex-column justify-content-end mb-2 mr-sm-3"
+        @showDropdown="$emit('showDropdown', filter.name)"
+      />
+    </div>
     <table
       v-if="people.length"
       :id="tableId"
@@ -11,19 +27,23 @@
             v-for="(field, index) in fields"
             :key="index"
             scope="col"
-            :class="field.class"
+            :class="[field.class, field.thClass]"
           >
             {{ field.label }}
           </th>
         </tr>
       </thead>
-      <tbody>
+      <TransitionGroup
+        appear
+        name="fade"
+        tag="tbody"
+      >
         <template v-for="(person, index) in people">
           <tr
-            :key="`row-${index}`"
+            :key="`row-${nameNoSpaces(person.name)}-${index}`"
             :class="{ 'details-open': person.showDetails }"
-            :aria-owns="`table-details-${index}`"
-            :aria-details="`table-details-${index}`"
+            :aria-owns="person.showDetails ? `table-details-${index}` : null"
+            :aria-details="person.showDetails ? `table-details-${index}` : null"
           >
             <td
               v-for="(field, fieldIndex) in fields"
@@ -34,17 +54,17 @@
                 {{ person.name }}
               </template>
               <template v-if="field.key === 'country'">
-                {{ person.country || "—" }}
+                {{ $te(`countries.${person.country}`) ? $t(`countries.${person.country}`) : "—" }}
               </template>
               <div v-if="field.key === 'communities'">
                 {{ person.communities?.join(", ") || "—" }}
               </div>
               <template v-if="field.key === 'contact'">
                 <PersonContactLinks
-                  v-if="person.email || person.website"
+                  v-if="person.email || person.linkedInUrl"
                   class="d-flex flex-column"
                   :email="person.email"
-                  :website="person.website"
+                  :website="person.linkedInUrl"
                 />
                 <span v-else>—</span>
               </template>
@@ -53,6 +73,9 @@
                   class="btn btn-light-flat button-icon-only"
                   @click="toggleDetails(person)"
                 >
+                  <span class="visually-hidden">
+                    {{ $t('pages.enaMembers.table.showMoreData', {person: person.name}) }}
+                  </span>
                   <span class="icon-chevron" />
                 </button>
               </template>
@@ -66,41 +89,42 @@
             aria-hidden="true"
             class="d-none"
           />
-          <Transition
+          <tr
             v-if="person.showDetails"
+            :id="`table-details-${index}`"
             :key="`row-details-${index}`"
-            appear
-            name="fade"
+            class="table-details d-lg-none"
           >
-            <tr
-              :id="`table-details-${index}`"
-              class="table-details d-lg-none"
+            <td
+              colspan="4"
+              class="pt-0"
             >
-              <td
-                colspan="4"
-                class="pt-0"
+              <div
+                v-if="person.communities"
+                class="mb-3"
               >
-                <div
-                  v-if="person.communities"
-                  class="mb-3"
-                >
-                  {{ person.communities?.join(", ") }}
-                </div>
-                <PersonContactLinks
-                  v-if="person.email || person.url"
-                  class="d-flex flex-column"
-                  :email="person.email"
-                  :website="person.url"
-                />
-                <template v-if="!person.email && !person.website && !person.communities">
-                  —
-                </template>
-              </td>
-            </tr>
-          </Transition>
+                {{ person.communities?.join(", ") }}
+              </div>
+              <PersonContactLinks
+                v-if="person.email || person.linkedInUrl"
+                class="d-flex flex-column"
+                :email="person.email"
+                :website="person.linkedInUrl"
+              />
+              <template v-if="!person.email && !person.linkedInUrl && !person.communities">
+                —
+              </template>
+            </td>
+          </tr>
         </template>
-      </tbody>
+      </TransitionGroup>
     </table>
+    <div
+      v-else
+      class="my-5"
+    >
+      {{ $t('noResults') }}
+    </div>
     <PaginationNavInput
       v-if="perPage"
       :total-results="totalResults"
@@ -111,15 +135,17 @@
 </template>
 
 <script>
+  import PersonContactLinks from '@/components/person/PersonContactLinks';
+  import SearchDropdown from '@/components/search/SearchDropdown';
   import PaginationNavInput from '@/components/generic/PaginationNavInput';
-  import PersonContactLinks from '@/components/person/PersonContactLinks.vue';
 
   export default {
     name: 'PersonTable',
 
     components: {
-      PaginationNavInput,
-      PersonContactLinks
+      PersonContactLinks,
+      SearchDropdown,
+      PaginationNavInput
     },
 
     props: {
@@ -127,6 +153,27 @@
        * Items (persons) to render in the table
        */
       items: {
+        type: Array,
+        default: () => []
+      },
+      /**
+       * Countries to list in the search filter dropdown
+       */
+      countries: {
+        type: Array,
+        default: () => []
+      },
+      /**
+       * Country and communities options are fetched
+       */
+      optionsFetched: {
+        type: Object,
+        default: () => ({ country: false, communities: false })
+      },
+      /**
+       * Communities to list in the search filter dropdown
+       */
+      communities: {
         type: Array,
         default: () => []
       },
@@ -178,16 +225,52 @@
           },
           {
             key: 'showDetails',
-            class: 'table-toggle-cell d-lg-none'
+            label: this.$t('pages.enaMembers.table.toggleMoreData'),
+            class: 'table-toggle-cell d-lg-none',
+            thClass: 'visually-hidden'
           }
         ],
-        people: [...this.items].map((p) => ({ ...p, showDetails: false }))
+        people: this.addShowDetailsPropToPeopleItems()
       };
+    },
+
+    computed: {
+      filters() {
+        return {
+          ...this.countries && { country: {
+            name: 'country',
+            type: 'radio',
+            fields: this.countries,
+            labeller: (value) => this.$te(`countries.${value}`) ? this.$t(`countries.${value}`) : value,
+            placeholder: this.$t('pages.enaMembers.table.allCountries'),
+            fieldsFetched: this.optionsFetched.country
+          } },
+          ...this.communities && { communities: {
+            name: 'communities',
+            type: 'checkbox',
+            fields: this.communities,
+            placeholder: this.$t('pages.enaMembers.table.allCommunities'),
+            fieldsFetched: this.optionsFetched.communities
+          } }
+        };
+      }
+    },
+
+    watch: {
+      items() {
+        this.people = this.addShowDetailsPropToPeopleItems();
+      }
     },
 
     methods: {
       toggleDetails(person) {
         person.showDetails = !person.showDetails;
+      },
+      addShowDetailsPropToPeopleItems() {
+        return [...this.items].map((p) => ({ ...p, showDetails: false }));
+      },
+      nameNoSpaces(name) {
+        return name.replace(/\s/g, '-').toLowerCase();
       }
     }
   };
@@ -291,6 +374,12 @@
       }
     }
   }
+
+  .search-dropdown {
+    @media (max-width: ($bp-small - 1px)) {
+      flex-basis: 100%;
+    }
+  }
 }
 </style>
 
@@ -306,6 +395,14 @@ With pagination
   :items="people"
   :per-page="4"
   :total-results="5"
+/>
+```
+With filters
+```jsx
+<PersonTable
+  :items="people"
+  :countries="['France', 'Mexico']"
+  :communities="['Research', 'Education']"
 />
 ```
 </docs>

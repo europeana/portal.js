@@ -15,7 +15,7 @@
   import ContentCard from '../content/ContentCard';
   import { BASE_URL as EUROPEANA_DATA_URL } from '@/plugins/europeana/data';
   import { isEuropeanaRecordId } from '@/plugins/europeana/record';
-  import { getEntityTypeHumanReadable } from '@/plugins/europeana/entity';
+  import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
 
   export default {
     name: 'BrowseContentCard',
@@ -82,7 +82,7 @@
           destination = this.recordRouterLink(this.fields.identifier);
         } else if (typeof this.fields.identifier === 'string' && /^https?:\/\//.test(this.fields.identifier)) {
           if (this.forEuropeanaEntity()) {
-            destination = this.entityRouterLink(this.fields.identifier, this.fields.slug);
+            destination = collectionLinkGen({ id: this.fields.identifier, pathMatch: this.fields.slug });
           } else {
             destination = this.fields.identifier;
           }
@@ -119,12 +119,6 @@
       },
       forEuropeanaEntity() {
         return (typeof this.fields.identifier === 'string') && this.fields.identifier.includes(EUROPEANA_DATA_URL);
-      },
-      entityRouterLink(uri, slug) {
-        const uriMatch = uri.match(`^${EUROPEANA_DATA_URL}/([^/]+)/(.+)$`);
-        return {
-          name: 'collections-type-all', params: { type: getEntityTypeHumanReadable(uriMatch[1]), pathMatch: slug || uriMatch[2] }
-        };
       },
       recordRouterLink(identifier) {
         return {

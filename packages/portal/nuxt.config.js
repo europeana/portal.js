@@ -368,7 +368,8 @@ export default {
 
   buildModules: [
     '@nuxtjs/axios',
-    '@nuxtjs/auth'
+    '@nuxtjs/auth',
+    '~/modules/i18n-euvoc-country.js'
   ],
 
   /*
@@ -544,6 +545,15 @@ export default {
       }
     },
 
+    loaders: {
+      scss: {
+        sassOptions: {
+          // Silence deprecation warnings interfering with dev build
+          silenceDeprecations: ['legacy-js-api', 'import']
+        }
+      }
+    },
+
     // Prevent irrelevant postcss warnings
     // See https://github.com/postcss/postcss/issues/1375
     postcss: {},
@@ -562,6 +572,7 @@ export default {
       'color-space',
       'cookie',
       'dom7',
+      /node_modules\/graphql\/language\//,
       'ol/Collection.js',
       'ol/color.js',
       'ol/control/Attribution.js',
