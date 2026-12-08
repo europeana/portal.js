@@ -280,7 +280,7 @@
         min-width: auto;
       }
 
-      .navbar-nav {
+      ::v-deep .navbar-nav {
         flex-direction: column;
         width: 100%;
         padding: 0.25rem 0.5rem 0;
