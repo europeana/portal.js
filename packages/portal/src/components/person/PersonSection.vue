@@ -29,7 +29,7 @@
         class="person-card col"
         :image="person.image"
         :name="person.name"
-        :role="person.role ? $t(`person.${person.role}`) : person.title"
+        :label="person.label"
         :email="person.email"
         :website="person.linkedInUrl"
         :show-contact-buttons="showContactButtons"

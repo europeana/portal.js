@@ -68,8 +68,13 @@
       getPersonRole(person) {
         return ROLES.find((role) => person[role]?.includes(this.groupIdentifier));
       },
+      getPersonLabel(role) {
+        return role && this.$t(`person.${role}`);
+      },
       peopleWithRoles(people) {
-        return this.sortByRole(people.map((person) => ({ ...person, role: this.getPersonRole(person) })));
+        return this.sortByRole(
+          people.map((person) => ({ ...person, role: this.getPersonRole(person), label: this.getPersonLabel(this.getPersonRole(person)) }))
+        );
       },
       sortByRole(people) {
         return people.sort((x, y) => {
