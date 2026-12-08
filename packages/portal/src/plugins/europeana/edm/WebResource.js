@@ -240,8 +240,4 @@ export default class WebResource extends Base {
     return this.dctermsIsReferencedBy?.includes(iiifPresentationManifest) &&
       HTML_IMAGE_MEDIA_TYPES.includes(this.ebucoreHasMimeType);
   }
-
-  get requiresDashJS() {
-    return (this.mediaType === MEDIA_TYPE_APPLICATION_DASH_XML);
-  }
 }

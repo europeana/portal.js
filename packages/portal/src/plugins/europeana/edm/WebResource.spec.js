@@ -405,14 +405,6 @@ describe('plugins/europeana/edm/WebResource', () => {
       }
     });
 
-    describe('.requiresDashJS', () => {
-      it('is `true` if ebucoreHasMimeType is for Dash XML', () => {
-        const wr = new WebResource({ ebucoreHasMimeType: 'application/dash+xml' });
-
-        expect(wr.requiresDashJS).toBe(true);
-      });
-    });
-
     describe('.isIIIFPresentationManifest', () => {
       it('is `true` if rdfType starts with IIIF Presentation API URL', () => {
         const wr = new WebResource({ rdfType: 'http://iiif.io/api/presentation/3#Manifest' });
