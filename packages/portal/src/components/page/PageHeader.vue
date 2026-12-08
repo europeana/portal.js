@@ -60,6 +60,7 @@
         <b-navbar
           class="sidebar-nav align-items-start flex-column p-0 pb-4"
           role="navigation"
+          :aria-label="$t('header.sideNavigation')"
           data-qa="sidebar navigation"
         >
           <div class="sidebar-header w-100 d-flex align-items-center pl-3">

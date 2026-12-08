@@ -3,43 +3,47 @@
     class="ml-xl-auto top-navbar"
     data-qa="main navigation"
   >
-    <b-navbar-nav
+    <div
       v-for="(group, index) in linkGroups"
       :key="index"
     >
-      <h3
+      <h2
         v-if="group.key"
       >
         {{ $t(`sideNavigation.${group.key}`) }}
-      </h3>
-      <li
-        v-for="(link, i) in group.items"
-        :key="i"
-        class="nav-item"
-        :class="{ 'sidebar-nav-item': sidebarNav }"
+      </h2>
+      <ul
+        class="navbar-nav"
       >
-        <b-link
-          v-b-toggle.menu
-          :to="link.to || localePath(link.url)"
-          :target="null"
-          :data-qa="link.dataQa"
-          class="nav-link"
+        <li
+          v-for="(link, i) in group.items"
+          :key="i"
+          class="nav-item"
+          :class="{ 'sidebar-nav-item': sidebarNav }"
         >
-          <span
-            v-if="sidebarNav"
-            :class="renderIcon(link.url)"
-          />
-          {{ link.text }}
-        </b-link>
-      </li>
-    </b-navbar-nav>
+          <b-link
+            v-b-toggle.menu
+            :to="link.to || localePath(link.url)"
+            :target="null"
+            :data-qa="link.dataQa"
+            class="nav-link"
+          >
+            <span
+              v-if="sidebarNav"
+              :class="renderIcon(link.url)"
+            />
+            {{ link.text }}
+          </b-link>
+        </li>
+      </ul>
+    </div>
     <b-button
       v-if="sidebarNav"
-      :url="authLinks.items[0].url"
-      :to="authLinks.items[0].to"
-      :data-qa="authLinks.items[0].dataQa"
+      :url="authLinks[0].url"
+      :to="authLinks[0].to"
+      :data-qa="authLinks[0].dataQa"
     >
-      {{ authLinks.items[0].text }}
+      {{ authLinks[0].text }}
     </b-button>
   </div>
 </template>
@@ -55,15 +59,33 @@
       }
     },
 
+    data() {
+      return {
+        accountLink: { url: '/account',
+                       text: this.$t('account.title'),
+                       dataQa: 'account link' },
+
+        logoutLink: { url: '/account/logout',
+                      to: '/account/logout',
+                      text: this.$t('account.linkLogout'),
+                      dataQa: 'log out link' }
+
+      };
+    },
+
     computed: {
+      loginLink() {
+        return { url: '/account/login',
+                 to: { name: 'account-login', query: { redirect: this.$route.fullPath } },
+                 text: this.$t('account.linkLoginJoin'),
+                 dataQa: 'log in link' };
+      },
       authLinks() {
-        return {
-          items: this.isAuthenticated ? [
-            this.sidebarNav ? { url: '/account/logout', to: '/account/logout', text: this.$t('account.linkLogout'), dataQa: 'log out link' } : { url: '/account', text: this.$t('account.title'), dataQa: 'account link' }
-          ] : [
-            { url: '/account/login', to: { name: 'account-login', query: { redirect: this.$route.fullPath } }, text: this.$t('account.linkLoginJoin'), dataQa: 'log in link' }
-          ]
-        };
+        return this.isAuthenticated ? [
+          this.sidebarNav ? this.logoutLink : this.accountLink
+        ] : [
+          this.loginLink
+        ];
       },
       mainNavigation() {
         return [
@@ -94,11 +116,11 @@
         ];
       },
       linkGroups() {
-        return [
-          {
-            items: this.mainNavigation
-          }
-        ].concat(this.sidebarNav ? this.sidebarNavigation : this.authLinks);
+        if (this.sidebarNav) {
+          return [{ items: this.mainNavigation }].concat(this.sidebarNavigation);
+        } else {
+          return [{ items: this.mainNavigation.concat(this.authLinks) }];
+        }
       },
       isAuthenticated() {
         return this.$store.state.auth.loggedIn;
