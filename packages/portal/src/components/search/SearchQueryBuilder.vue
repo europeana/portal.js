@@ -60,7 +60,7 @@
 
 <script>
   import SearchQueryBuilderRule from './SearchQueryBuilderRule';
-  import advancedSearchMixin from '@/mixins/advancedSearch.js';
+  import { useAdvancedSearch } from '@/composables/advancedSearch.js';
 
   export default {
     name: 'SearchQueryBuilder',
@@ -68,10 +68,6 @@
     components: {
       SearchQueryBuilderRule
     },
-
-    mixins: [
-      advancedSearchMixin
-    ],
 
     props: {
       /**
@@ -81,6 +77,12 @@
         type: String,
         default: 'search-query-builder'
       }
+    },
+
+    setup() {
+      const { fieldLabel, routeQueryFromRules, ruleIsValid, rulesFromRouteQuery, ruleValidations, ruleValidationsPass } = useAdvancedSearch();
+
+      return { fieldLabel, routeQueryFromRules, ruleIsValid, rulesFromRouteQuery, ruleValidations, ruleValidationsPass };
     },
 
     data() {
@@ -118,7 +120,7 @@
         this.handleSubmitForm();
       },
       handleRuleChange(newVal) {
-        if (this.advancedSearchRuleIsValid(newVal)) {
+        if (this.ruleIsValid(newVal)) {
           this.handleSubmitForm();
         }
       },
@@ -128,18 +130,18 @@
         // based on term selection
         this.$nextTick(() => {
           this.validateRules();
-          const allRulesValid = this.validations.every(this.advancedSearchRuleValidationsPass);
+          const allRulesValid = this.validations.every(this.ruleValidationsPass);
           if (allRulesValid) {
             this.trackAdvancedSearch();
             this.$store.commit('search/setLoggableInteraction', true);
-            this.$router.push(this.advancedSearchRouteQueryFromRules(this.nonEmptyQueryRules));
+            this.$router.push(this.routeQueryFromRules(this.nonEmptyQueryRules));
           }
         });
       },
       initRulesFromRouteQuery() {
         // FIXME: this gets called too often on 1st load
         // console.log('SearchQueryBuilder initRulesFromRouteQuery');
-        this.queryRules = this.advancedSearchRulesFromRouteQuery();
+        this.queryRules = this.rulesFromRouteQuery();
         if (this.queryRules.length === 0) {
           this.addNewRule();
         } else {
@@ -153,14 +155,14 @@
         }
 
         for (const rule of this.nonEmptyQueryRules) {
-          const fieldLabel = this.advancedSearchFieldLabel(rule.field, 'en');
+          const fieldLabel = this.fieldLabel(rule.field, 'en');
           const modifierLabel = this.$t(`search.advanced.modifiers.${rule.modifier}`, 'en');
           const eventName = `Adv search: ${fieldLabel} ${modifierLabel}`;
           this.$matomo.trackEvent('Adv search', 'Apply adv search', eventName);
         }
       },
       validateRules() {
-        this.validations = this.queryRules.map(this.advancedSearchRuleValidations);
+        this.validations = this.queryRules.map(this.ruleValidations);
       }
     }
   };

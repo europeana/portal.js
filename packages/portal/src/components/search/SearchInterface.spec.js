@@ -400,6 +400,19 @@ describe('components/search/SearchInterface', () => {
         });
       });
     });
+
+    describe('itemRouteQuery', () => {
+      it('includes adv search fulltext terms from route', () => {
+        const query = 'hamburger';
+        const qa = ['fulltext:(theater)', 'fulltext:"den haag"', 'NOT fulltext:(direktor)', 'when:1901'];
+        const mocks = { $route: { query: { qa, query } } };
+        const wrapper = factory({ propsData: { items: searchResult.items }, mocks });
+
+        const routeQuery = wrapper.vm.itemRouteQuery;
+
+        expect(routeQuery).toEqual({ fulltext: 'theater "den haag"' });
+      });
+    });
   });
 
   describe('destroyed', () => {

@@ -57,10 +57,6 @@
             :hit-selector="itemHitSelector(card)"
             :variant="cardVariant"
             :lazy="true"
-            :enable-accept-recommendation="enableAcceptRecommendations"
-            :enable-reject-recommendation="enableRejectRecommendations"
-            :route-hash="routeHash"
-            :route-query="routeQuery"
             :show-pins="showPins"
             :show-move="useDraggable"
             :show-remove="userEditableItems"
@@ -120,8 +116,6 @@
             :item="card"
             :hit-selector="itemHitSelector(card)"
             :variant="cardVariant"
-            :route-hash="routeHash"
-            :route-query="routeQuery"
             :show-pins="showPins"
             :show-move="useDraggable"
             :show-remove="userEditableItems"
@@ -136,7 +130,6 @@
 </template>
 
 <script>
-  import advancedSearchMixin from '@/mixins/advancedSearch';
   import ItemPreviewCard from './ItemPreviewCard';
 
   export default {
@@ -146,10 +139,6 @@
       draggable: () => import('vuedraggable'),
       ItemPreviewCard
     },
-
-    mixins: [
-      advancedSearchMixin
-    ],
 
     inject: {
       relatedCollectionsHasResults: { default: false },
@@ -181,14 +170,6 @@
         type: Boolean,
         default: false
       },
-      enableAcceptRecommendations: {
-        type: Boolean,
-        default: false
-      },
-      enableRejectRecommendations: {
-        type: Boolean,
-        default: false
-      },
       onClickCard: {
         type: Function,
         default: null
@@ -216,22 +197,6 @@
 
       cardVariant() {
         return this.view === 'grid' ? 'default' : this.view;
-      },
-
-      routeHash() {
-        return this.routeQuery ? '#search' : undefined;
-      },
-
-      routeQuery() {
-        if (this.$route.query?.qa) {
-          const fulltext = this.advancedSearchRulesFromRouteQuery(this.$route.query.qa)
-            .filter((rule) => (rule.field === 'fulltext') && (['contains', 'exact'].includes(rule.modifier)))
-            .map((rule) => (rule.modifier === 'exact') ? `"${rule.term}"` : rule.term)
-            .join(' ');
-          return { fulltext };
-        } else {
-          return undefined;
-        }
       },
 
       masonryActive() {

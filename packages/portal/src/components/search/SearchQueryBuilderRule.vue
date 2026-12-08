@@ -88,7 +88,8 @@
 <script>
   import SearchQueryBuilderRuleDropdown from './SearchQueryBuilderRuleDropdown';
   import SearchQueryBuilderRuleTermInput from './SearchQueryBuilderRuleTermInput';
-  import advancedSearchMixin, { FIELD_TYPE_FULLTEXT } from '@/mixins/advancedSearch.js';
+  import { useAdvancedSearch } from '@/composables/advancedSearch.js';
+  import { FIELDS, FIELD_TYPE_FULLTEXT, FIELD_TYPES, MODIFIERS } from '@/utils/europeana/advancedSearch.js';
 
   export default {
     name: 'SearchQueryBuilderRule',
@@ -97,10 +98,6 @@
       SearchQueryBuilderRuleDropdown,
       SearchQueryBuilderRuleTermInput
     },
-
-    mixins: [
-      advancedSearchMixin
-    ],
 
     props: {
       /**
@@ -137,6 +134,12 @@
       }
     },
 
+    setup() {
+      const { fieldLabel, findFieldByName } = useAdvancedSearch();
+
+      return { fieldLabel, findFieldByName };
+    },
+
     data() {
       return {
         rule: this.value
@@ -145,7 +148,7 @@
 
     computed: {
       aggregatedFields() {
-        return this.advancedSearchFields.filter((field) => field.aggregated);
+        return FIELDS.filter((field) => field.aggregated);
       },
       dropdownSections() {
         return {
@@ -160,23 +163,26 @@
         };
       },
       fieldOptions() {
-        return this.advancedSearchFields.map((field) => ({
-          text: this.advancedSearchFieldLabel(field.name),
+        return FIELDS.map((field) => ({
+          text: this.fieldLabel(field.name),
           value: field.name
         }))
           .sort((a, b) => a.text.localeCompare(b.text));
       },
       fulltextField() {
-        return this.advancedSearchFields.find((field) => field.type === FIELD_TYPE_FULLTEXT);
+        return FIELDS.find((field) => field.type === FIELD_TYPE_FULLTEXT);
       },
       individualFields() {
-        return this.advancedSearchFields
+        return FIELDS
           .filter((field) => !this.aggregatedFields.concat(this.fulltextField).includes(field));
+      },
+      modifiersForAllFields() {
+        return MODIFIERS.filter((mod) => FIELD_TYPES.every((type) => !!mod.query[type]));
       },
       modifierOptions() {
         const modifiers = this.rule.field ?
-          this.advancedSearchModifiersForField(this.rule.field) :
-          this.advancedSearchModifiersForAllFields;
+          this.modifiersForField(this.rule.field) :
+          this.modifiersForAllFields;
 
         return modifiers.map((mod) => ({
           text: this.$t(`search.advanced.modifiers.${mod.name}`),
@@ -187,14 +193,14 @@
         return Object.keys(this.rule);
       },
       ruleValuesString() {
-        const fieldLabel = this.rule.field ? this.advancedSearchFieldLabel(this.rule.field) : '';
+        const fieldLabel = this.rule.field ? this.fieldLabel(this.rule.field) : '';
         const modifierLabel = this.rule.modifier ? this.$t(`search.advanced.modifiers.${this.rule.modifier}`) : '';
         const term = this.rule.term || '';
 
         return [fieldLabel, modifierLabel, term].join(' ').trim();
       },
       suggestEntityTypeForTerm() {
-        return this.advancedSearchFields.find((field) => field.name === this.rule.field)?.suggestEntityType;
+        return this.findFieldByName(this.rule.field)?.suggestEntityType;
       }
     },
 
@@ -218,7 +224,7 @@
       },
       fieldOption(field) {
         return {
-          text: this.advancedSearchFieldLabel(field.name),
+          text: this.fieldLabel(field.name),
           value: field.name
         };
       },
@@ -229,6 +235,12 @@
       },
       handleChange() {
         this.$emit('change', this.rule);
+      },
+      modifiersForFieldType(fieldType) {
+        return MODIFIERS.filter((mod) => !!mod.query[fieldType]);
+      },
+      modifiersForField(fieldName) {
+        return this.modifiersForFieldType(this.findFieldByName(fieldName)?.type);
       }
     }
   };
