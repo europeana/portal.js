@@ -37,7 +37,7 @@
   import { addContentTierFilter } from '@/plugins/europeana/search';
   import { langMapValueForLocale } from '@europeana/i18n';
   import ItemPreviewCardGroup from '@/components/item/ItemPreviewCardGroup';
-  import elasticApmReporterMixin from '@/mixins/elasticApmReporter';
+  import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
   import { similarItemsQuery } from '@/utils/europeana/similarItems.js';
 
   const PORTAL_ALGORITHM = 'Portal similar items query';
@@ -48,10 +48,6 @@
     components: {
       ItemPreviewCardGroup
     },
-
-    mixins: [
-      elasticApmReporterMixin
-    ],
 
     props: {
       identifier: {
@@ -78,6 +74,12 @@
         type: [String, Object, Array],
         default: null
       }
+    },
+
+    setup() {
+      const { logApmTransaction } = useElasticApmReporter();
+
+      return { logApmTransaction };
     },
 
     data() {

@@ -49,7 +49,7 @@
   import matchHighlight from 'autosuggest-highlight/match';
   import parseHighlight from 'autosuggest-highlight/parse';
   import TextHighlighter from '../generic/TextHighlighter';
-  import elasticApmReporterMixin from '@/mixins/elasticApmReporter';
+  import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
 
   export default {
     name: 'SearchQueryOptions',
@@ -57,8 +57,6 @@
     components: {
       TextHighlighter
     },
-
-    mixins: [elasticApmReporterMixin],
 
     props: {
       /**
@@ -134,6 +132,12 @@
         type: Object,
         default: null
       }
+    },
+
+    setup() {
+      const { logApmTransaction } = useElasticApmReporter();
+
+      return { logApmTransaction };
     },
 
     data() {

@@ -141,9 +141,9 @@
   import SearchFilters from './SearchFilters';
   import SearchSidebar from './SearchSidebar';
 
-  import elasticApmReporterMixin from '@/mixins/elasticApmReporter';
   import { addContentTierFilter, filtersFromQf } from '@/plugins/europeana/search';
   import advancedSearchMixin from '@/mixins/advancedSearch.js';
+  import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
   import useScrollTo from '@/composables/scrollTo.js';
   import { useSelectedItems } from '@/composables/selectedItems.js';
   import SearchMultilingualButton from './SearchMultilingualButton.vue';
@@ -164,8 +164,7 @@
     },
 
     mixins: [
-      advancedSearchMixin,
-      elasticApmReporterMixin
+      advancedSearchMixin
     ],
 
     props: {
@@ -188,10 +187,11 @@
     },
 
     setup() {
+      const { logApmTransaction } = useElasticApmReporter();
       const { scrollToSelector } = useScrollTo();
       const { clear: clearSelectedItems } = useSelectedItems();
 
-      return { clearSelectedItems, scrollToSelector };
+      return { clearSelectedItems, logApmTransaction, scrollToSelector };
     },
 
     data() {
