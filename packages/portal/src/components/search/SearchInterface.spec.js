@@ -4,6 +4,9 @@ import BootstrapVue from 'bootstrap-vue';
 import sinon from 'sinon';
 
 import SearchInterface from '@/components/search/SearchInterface.vue';
+import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
+
+jest.mock('@/composables/elasticApmReporter.js');
 
 const localVue = createLocalVue();
 localVue.filter('localise', (number) => number);
@@ -23,7 +26,7 @@ const searchResult = {
   ]
 };
 
-const logApmTransactionSpy = sinon.spy();
+const { logApmTransaction } = useElasticApmReporter();
 
 const factory = ({ mocks = {}, propsData = {}, data = {} } = {}) => shallowMountNuxt(SearchInterface, {
   localVue,
@@ -69,13 +72,6 @@ const factory = ({ mocks = {}, propsData = {}, data = {} } = {}) => shallowMount
   },
   propsData,
   data: () => data,
-  mixins: [
-    {
-      methods: {
-        logApmTransaction: logApmTransactionSpy
-      }
-    }
-  ],
   stubs: ['ErrorMessage', 'SearchQueryBuilder', 'SearchFilters', 'SearchResultsContext', 'LoadingSpinner', 'i18n']
 });
 
@@ -174,7 +170,6 @@ describe('components/search/SearchInterface', () => {
 
     it('logs the search interaction to APM', async() => {
       const wrapper = factory();
-      sinon.spy(wrapper.vm, 'logApmTransaction');
       wrapper.vm.$route.query = {
         query: 'sponge',
         qf: ['TYPE:"IMAGE"'],
@@ -183,7 +178,7 @@ describe('components/search/SearchInterface', () => {
 
       await wrapper.vm.fetch();
 
-      expect(wrapper.vm.logApmTransaction.calledWith({
+      expect(logApmTransaction.calledWith({
         name: 'Search - fetch results',
         labels: {
           'search_params_query': 'sponge',
@@ -279,7 +274,7 @@ describe('components/search/SearchInterface', () => {
 
           await wrapper.vm.fetch();
 
-          expect(logApmTransactionSpy.calledWith({
+          expect(logApmTransaction.calledWith({
             name: 'Search - fetch results',
             labels: { 'search_params_qf': ['contentTier:(1 OR 2 OR 3 OR 4)'], 'search_results_total': 1 }
           })).toBe(true);
@@ -313,7 +308,7 @@ describe('components/search/SearchInterface', () => {
 
             await wrapper.vm.fetch();
 
-            expect(logApmTransactionSpy.calledWith({
+            expect(logApmTransaction.calledWith({
               name: 'Search - fetch results',
               labels: { 'search_params_qf': ['contentTier:(1 OR 2 OR 3 OR 4)'], 'search_results_total': 1 }
             })).toBe(true);
@@ -338,7 +333,7 @@ describe('components/search/SearchInterface', () => {
 
             await wrapper.vm.fetch();
 
-            expect(logApmTransactionSpy.called).toBe(false);
+            expect(logApmTransaction.called).toBe(false);
           });
         });
       });
@@ -550,18 +545,17 @@ describe('components/search/SearchInterface', () => {
     describe('onClickItem', () => {
       it('logs the interaction to APM', async() => {
         const wrapper = factory();
-        sinon.spy(wrapper.vm, 'logApmTransaction');
         wrapper.vm.$route.query = {
           query: 'sponge',
           qf: ['TYPE:"IMAGE"'],
           reusability: 'open'
         };
         await wrapper.vm.$fetch();
-        wrapper.vm.logApmTransaction.resetHistory();
+        logApmTransaction.resetHistory();
 
         await wrapper.vm.onClickItem(searchResult.items[0].id);
 
-        expect(wrapper.vm.logApmTransaction.calledWith({
+        expect(logApmTransaction.calledWith({
           name: 'Search - click result',
           labels: {
             'search_params_query': 'sponge',

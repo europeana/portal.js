@@ -1,9 +1,13 @@
 import { createLocalVue } from '@vue/test-utils';
 import BootstrapVue from 'bootstrap-vue';
+import sinon from 'sinon';
+
 import { shallowMountNuxt } from '@test/utils.js';
 import ItemRecommendations from '@/components/item/ItemRecommendations.vue';
+import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
 
-import sinon from 'sinon';
+jest.mock('@/composables/elasticApmReporter.js');
+
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
 
@@ -94,12 +98,12 @@ describe('components/item/ItemRecommendations', () => {
       const identifier = '/123/abc';
       const propsData = { identifier };
       const wrapper = factory({ propsData });
-      sinon.spy(wrapper.vm, 'logApmTransaction');
+      const { logApmTransaction } = useElasticApmReporter();
 
       await wrapper.vm.$fetch();
       await wrapper.vm.onClickItem(recommendedItems[0].id);
 
-      expect(wrapper.vm.logApmTransaction.calledWith({
+      expect(logApmTransaction.calledWith({
         name: 'Similar items - click item',
         labels: { 'logged_in_user': false,
           'similar_items_algorithm': wrapper.vm.similarItemsAlgorithm,

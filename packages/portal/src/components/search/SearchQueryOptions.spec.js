@@ -1,8 +1,12 @@
 import { createLocalVue, shallowMount, mount } from '@vue/test-utils';
 import BootstrapVue from 'bootstrap-vue';
 import VueI18n from 'vue-i18n';
-import SearchQueryOptions from '@/components/search/SearchQueryOptions.vue';
 import sinon from 'sinon';
+
+import SearchQueryOptions from '@/components/search/SearchQueryOptions.vue';
+import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
+
+jest.mock('@/composables/elasticApmReporter.js');
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
@@ -234,12 +238,12 @@ describe('components/search/SearchQueryOptions', () => {
 
           it('logs the selected suggestion to APM', async() => {
             const wrapper = factory();
-            sinon.spy(wrapper.vm, 'logApmTransaction');
+            const { logApmTransaction } = useElasticApmReporter();
 
             const option = wrapper.find('[data-qa="Medicine search suggestion"]');
             option.trigger('click');
 
-            expect(wrapper.vm.logApmTransaction.calledWith({
+            expect(logApmTransaction.calledWith({
               name: 'Search - select autosuggest option',
               labels: {
                 'search_params_query': '"Medicine"',

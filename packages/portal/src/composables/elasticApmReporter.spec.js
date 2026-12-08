@@ -2,11 +2,15 @@ import sinon from 'sinon';
 import { createLocalVue } from '@vue/test-utils';
 import { shallowMountNuxt } from '@test/utils.js';
 
-import mixin from '@/mixins/elasticApmReporter';
+import { useElasticApmReporter } from './elasticApmReporter.js';
 
 const component = {
   template: '<div></div>',
-  mixins: [mixin]
+  setup() {
+    const { apmTransaction, logApmTransaction } = useElasticApmReporter();
+
+    return { apmTransaction, logApmTransaction };
+  }
 };
 
 const localVue = createLocalVue();
@@ -35,21 +39,10 @@ const transaction = {
   }
 };
 
-describe('mixins/elasticApmReporter', () => {
+describe('@/composables/elasticApmReporter.js', () => {
   afterEach(sinon.reset);
 
-  describe('mounted', () => {
-    beforeAll(() => {
-      sinon.spy(mixin.methods, 'logApmTransaction');
-    });
-    it('calls logApmTransaction', () => {
-      factory();
-
-      expect(mixin.methods.logApmTransaction.called).toBe(true);
-    });
-  });
-
-  describe('methods', () => {
+  describe('useElasticApmReporter', () => {
     describe('logApmTransaction', () => {
       describe('when server-side', () => {
         beforeAll(() => {

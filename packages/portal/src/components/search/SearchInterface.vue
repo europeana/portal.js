@@ -146,9 +146,9 @@
   import { useAdvancedSearch } from '@/composables/advancedSearch.js';
   import useScrollTo from '@/composables/scrollTo.js';
   import { useSelectedItems } from '@/composables/selectedItems.js';
-  import elasticApmReporterMixin from '@/mixins/elasticApmReporter';
   import { addContentTierFilter, filtersFromQf } from '@/plugins/europeana/search';
   import { ENTITY_LOOKUP_FIELDS } from '@/utils/europeana/advancedSearch.js';
+  import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
 
   export default {
     name: 'SearchInterface',
@@ -164,10 +164,6 @@
       SearchMultilingualButton,
       SearchSidebar
     },
-
-    mixins: [
-      elasticApmReporterMixin
-    ],
 
     provide() {
       return {
@@ -197,10 +193,11 @@
 
     setup() {
       const { queryFromRule, routeQuery: advancedSearchRouteQuery, rulesFromRouteQuery } = useAdvancedSearch();
+      const { logApmTransaction } = useElasticApmReporter();
       const { scrollToSelector } = useScrollTo();
       const { clear: clearSelectedItems } = useSelectedItems();
 
-      return { advancedSearchRouteQuery, clearSelectedItems, queryFromRule, rulesFromRouteQuery, scrollToSelector };
+      return { advancedSearchRouteQuery, clearSelectedItems, logApmTransaction, queryFromRule, rulesFromRouteQuery, scrollToSelector };
     },
 
     data() {
