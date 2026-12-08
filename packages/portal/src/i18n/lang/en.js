@@ -883,10 +883,10 @@ export default {
       "collections": "Collections",
       "educators": "For educators",
       "featureIdeas": "Feature ideas",
-      "help": "Help",
+      "help": "Help & FAQ",
       "home": "Home",
       "partners": "Partner with us",
-      "research": "For academia and research",
+      "research": "For academia & research",
       "shareYourCollections": "Share your collections",
       "stories": "Stories"
     },
