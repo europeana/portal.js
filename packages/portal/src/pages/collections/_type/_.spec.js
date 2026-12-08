@@ -255,7 +255,7 @@ describe('pages/collections/_type/_', () => {
   });
 
   describe('beforeRouteLeave', () => {
-    it('resets set id and set entity', async() => {
+    it('resets collection label in store', async() => {
       const to = { name: 'search__eu', fullPath: '/en/search', matched: [{ path: '/en/search' }] };
       const wrapper = factory(topicEntity);
 
@@ -263,7 +263,7 @@ describe('pages/collections/_type/_', () => {
 
       await wrapper.vm.$options.beforeRouteLeave.call(wrapper.vm, to, null, next);
 
-      expect(wrapper.vm.$store.commit.calledWith('entity/setId', null)).toBe(true);
+      expect(wrapper.vm.$store.commit.calledWith('search/setCollectionLabel', null)).toBe(true);
       expect(next.called).toBe(true);
     });
     it('hides search bar when not navigating to search page', async() => {
