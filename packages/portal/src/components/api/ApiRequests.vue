@@ -30,7 +30,7 @@
       </template>
       <b-form
         class="mb-5"
-        @submit.stop.prevent="saveApiKey"
+        @submit.stop.prevent="saveSettings"
       >
         <b-form-group
           :label="$t('debug.apiRequests.form.apiKey.label')"
@@ -122,11 +122,11 @@
 </template>
 
 <script>
-  import InfoMessage from '../generic/InfoMessage';
+  import InfoMessage from '@/components/generic/InfoMessage';
   import SmartLink from '@/components/generic/SmartLink';
 
   export default {
-    name: 'DebugApiRequests',
+    name: 'ApiRequests',
 
     components: {
       InfoMessage,
@@ -135,7 +135,7 @@
 
     data() {
       return {
-        apiKey: this.$store.getters['debug/settings'].apiKey,
+        apiKey: null,
         hash: '#api-requests',
         logoSrc: require('@europeana/style/img/landing/apis-logo.svg'),
         userApiKey: null
@@ -156,14 +156,14 @@
         if (!this.$store.state.axiosLogger) {
           return null;
         }
-        if (!this.$store.getters['debug/settings']?.apiKey) {
+        if (!this.apiKey) {
           return this.$store.state.axiosLogger.requests;
         }
 
         return this.$store.state.axiosLogger.requests.map((request) => {
           const url = new URL(request.url);
           if (url.searchParams.has('wskey')) {
-            url.searchParams.set('wskey', this.$store.getters['debug/settings'].apiKey);
+            url.searchParams.set('wskey', this.apiKey);
           }
           return {
             ...request,
@@ -189,9 +189,20 @@
       if (this.$route.hash === this.hash) {
         this.showModal();
       }
+
+      if (localStorage?.apiSettings) {
+        const settings = { ...JSON.parse(localStorage.apiSettings) };
+        this.apiKey = settings.apiKey;
+      }
     },
 
     methods: {
+      saveSettings() {
+        if (localStorage) {
+          localStorage.apiSettings = JSON.stringify({ apiKey: this.apiKey });
+        }
+      },
+
       handleClickUsePersonalApiKey() {
         this.apiKey = this.userApiKey['client_id'];
       },
@@ -205,12 +216,6 @@
         if (updateRoute) {
           this.$nuxt.context.app.router.push({ ...this.$route, hash: undefined });
         }
-      },
-      saveApiKey() {
-        this.$store.commit('debug/updateSettings', {
-          ...this.$store.getters['debug/settings'],
-          apiKey: this.apiKey
-        });
       }
     }
   };
