@@ -2,6 +2,8 @@ import { createLocalVue, shallowMount } from '@vue/test-utils';
 import SearchQueryBuilderRule from '@/components/search/SearchQueryBuilderRule.vue';
 import BootstrapVue from 'bootstrap-vue';
 
+jest.mock('@/composables/i18n.js');
+
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
 

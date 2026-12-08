@@ -129,6 +129,7 @@
 </template>
 
 <script>
+  import { computed } from 'vue';
   import ClientOnly from 'vue-client-only';
   import merge from 'deepmerge';
   import isEqual from 'lodash/isEqual.js';
@@ -141,12 +142,13 @@
   import SearchFilters from './SearchFilters';
   import SearchSidebar from './SearchSidebar';
 
-  import elasticApmReporterMixin from '@/mixins/elasticApmReporter';
-  import { addContentTierFilter, filtersFromQf } from '@/plugins/europeana/search';
-  import advancedSearchMixin from '@/mixins/advancedSearch.js';
+  import SearchMultilingualButton from './SearchMultilingualButton.vue';
+  import { useAdvancedSearch } from '@/composables/advancedSearch.js';
   import useScrollTo from '@/composables/scrollTo.js';
   import { useSelectedItems } from '@/composables/selectedItems.js';
-  import SearchMultilingualButton from './SearchMultilingualButton.vue';
+  import elasticApmReporterMixin from '@/mixins/elasticApmReporter';
+  import { addContentTierFilter, filtersFromQf } from '@/plugins/europeana/search';
+  import { ENTITY_LOOKUP_FIELDS } from '@/utils/europeana/advancedSearch.js';
 
   export default {
     name: 'SearchInterface',
@@ -164,9 +166,15 @@
     },
 
     mixins: [
-      advancedSearchMixin,
       elasticApmReporterMixin
     ],
+
+    provide() {
+      return {
+        itemRouteHash: computed(() => this.itemRouteHash),
+        itemRouteQuery: computed(() => this.itemRouteQuery)
+      };
+    },
 
     props: {
       perPage: {
@@ -188,10 +196,11 @@
     },
 
     setup() {
+      const { queryFromRule, routeQuery: advancedSearchRouteQuery, rulesFromRouteQuery } = useAdvancedSearch();
       const { scrollToSelector } = useScrollTo();
       const { clear: clearSelectedItems } = useSelectedItems();
 
-      return { clearSelectedItems, scrollToSelector };
+      return { advancedSearchRouteQuery, clearSelectedItems, queryFromRule, rulesFromRouteQuery, scrollToSelector };
     },
 
     data() {
@@ -222,7 +231,7 @@
       );
 
       // Remove cleared rules
-      const qaRules = this.advancedSearchRulesFromRouteQuery();
+      const qaRules = this.rulesFromRouteQuery();
       this.qasWithAddedEntityValue = this.qasWithAddedEntityValue.filter(qaWithEntity => {
         return qaRules.find(qa => isEqual(qa, qaWithEntity.qa));
       });
@@ -319,6 +328,20 @@
       hasFulltextQa() {
         return this.fulltextQas.length > 0;
       },
+      itemRouteHash() {
+        return this.itemRouteQuery ? '#search' : undefined;
+      },
+      itemRouteQuery() {
+        if (this.advancedSearchRouteQuery) {
+          const fulltext = this.rulesFromRouteQuery()
+            .filter((rule) => (rule.field === 'fulltext') && (['contains', 'exact'].includes(rule.modifier)))
+            .map((rule) => (rule.modifier === 'exact') ? `"${rule.term}"` : rule.term)
+            .join(' ');
+          return { fulltext };
+        } else {
+          return undefined;
+        }
+      },
       translateLang() {
         return this.translate ? this.$i18n.locale : null;
       },
@@ -393,7 +416,7 @@
           if (this.qaes.length) {
             this.qasWithAddedEntityValue.forEach((qaWithEntity) => {
               if (qaWithEntity.qae) {
-                const indexOfQaToEnrich = qasEnrichedWithEntities.findIndex((qa) => isEqual(this.advancedSearchRulesFromRouteQuery(qa)[0], qaWithEntity.qa));
+                const indexOfQaToEnrich = qasEnrichedWithEntities.findIndex((qa) => isEqual(this.rulesFromRouteQuery(qa)[0], qaWithEntity.qa));
 
                 qasEnrichedWithEntities.splice(indexOfQaToEnrich, 1, qaWithEntity.qae);
               }
@@ -504,9 +527,9 @@
       },
 
       advancedSearchQueriesForEntityLookUp() {
-        const qasToLookUp = this.advancedSearchRulesFromRouteQuery()
+        const qasToLookUp = this.rulesFromRouteQuery()
           .filter(query => {
-            const fieldNeedsLookUp = this.advancedSearchFieldsForEntityLookUp.map(field => field?.name).includes(query?.field);
+            const fieldNeedsLookUp = ENTITY_LOOKUP_FIELDS.map(field => field?.name).includes(query?.field);
             const newQuery = !this.qasWithAddedEntityValue.find(qaWithEntity => isEqual(qaWithEntity.qa, query));
 
             return fieldNeedsLookUp && newQuery;
@@ -535,7 +558,7 @@
         }
 
         if (queryEqualsEntity) {
-          const qae = this.advancedSearchQueryFromRule({ ...query, term: `((${query.term}) OR "${queryEqualsEntity.id}")` });
+          const qae = this.queryFromRule({ ...query, term: `((${query.term}) OR "${queryEqualsEntity.id}")` });
 
           return {
             qa: query,

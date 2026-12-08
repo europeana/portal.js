@@ -1,71 +1,94 @@
+import { computed } from 'vue';
 import { createLocalVue } from '@vue/test-utils';
 import { shallowMountNuxt } from '@test/utils.js';
 
-import mixin from '@/mixins/advancedSearch';
+import { useAdvancedSearch } from './advancedSearch.js';
+import { useRoute } from '@/composables/vueRouter.js';
+
+jest.mock('@/composables/i18n.js');
+jest.mock('@/composables/vueRouter.js');
 
 const component = {
   template: '<div></div>',
-  mixins: [mixin]
+  setup() {
+    const {
+      fieldLabel,
+      findFieldByName,
+      queryFromRule,
+      routeQuery,
+      routeQueryFromRules,
+      ruleIsValid,
+      rulesFromRouteQuery,
+      ruleValidationsPass,
+      ruleValidations
+    } = useAdvancedSearch();
+
+    return {
+      fieldLabel,
+      findFieldByName,
+      queryFromRule,
+      routeQuery,
+      routeQueryFromRules,
+      ruleIsValid,
+      rulesFromRouteQuery,
+      ruleValidationsPass,
+      ruleValidations
+    };
+  }
 };
 
 const localVue = createLocalVue();
 
-const factory = ({ mocks = {} } = {}) => shallowMountNuxt(component, {
-  localVue,
-  mocks: {
-    $route: {
-      query: {}
-    },
-    $t: (key) => key,
-    ...mocks
-  }
+const factory = () => shallowMountNuxt(component, {
+  localVue
 });
 
-describe('mixins/advancedSearch', () => {
-  describe('methods', () => {
-    describe('advancedSearchFieldByName', () => {
+describe('@/composables/advancedSearch', () => {
+  describe('useAdvancedSearch', () => {
+    describe('findFieldByName', () => {
       it('looks up the field based on the name attribute', () => {
         const wrapper = factory();
 
-        const advancedSearchField = wrapper.vm.advancedSearchFieldByName('proxy_dc_date');
+        const advancedSearchField = wrapper.vm.findFieldByName('proxy_dc_date');
 
         expect(advancedSearchField).toStrictEqual({ name: 'proxy_dc_date', type: 'string', suggestEntityType: 'timespan' });
       });
     });
 
-    describe('advancedSearchFieldLabel', () => {
+    describe('fieldLabel', () => {
       it('translates "year" label for "YEAR" field', () => {
         const wrapper = factory();
 
-        const advancedSearchFieldLabel = wrapper.vm.advancedSearchFieldLabel('YEAR');
+        const fieldLabel = wrapper.vm.fieldLabel('YEAR');
 
-        expect(advancedSearchFieldLabel).toBe('fieldLabels.default.year');
+        expect(fieldLabel).toBe('fieldLabels.default.year');
       });
 
       it('translates camel-cased field labels without proxy_ prefix for other fields', () => {
         const wrapper = factory();
 
-        const advancedSearchFieldLabel = wrapper.vm.advancedSearchFieldLabel('proxy_dc_type');
+        const fieldLabel = wrapper.vm.fieldLabel('proxy_dc_type');
 
-        expect(advancedSearchFieldLabel).toBe('fieldLabels.default.dcType');
+        expect(fieldLabel).toBe('fieldLabels.default.dcType');
       });
     });
 
-    describe('advancedSearchRouteQueryFromRules', () => {
+    describe('routeQueryFromRules', () => {
       it('constructs a new route from advanced search rules', () => {
         const rules = [
           { field: 'proxy_dc_title', modifier: 'contains', term: 'den haag' },
           { field: 'proxy_dc_type', modifier: 'doesNotContain', suggestEntityType: 'concept', term: 'photograph' }
         ];
-        const $route = {
+        const route = {
           path: '/en/search',
           query: { query: 'bone', page: 2 }
         };
-        const wrapper = factory({ mocks: { $route } });
+        useRoute.mockReturnValue(computed(() => route));
+        const wrapper = factory();
 
-        const advancedSearchRouteQueryFromRules = wrapper.vm.advancedSearchRouteQueryFromRules(rules);
+        const routeQueryFromRules = wrapper.vm.routeQueryFromRules(rules);
 
-        expect(advancedSearchRouteQueryFromRules).toEqual({
+        expect(routeQueryFromRules).toEqual({
           path: '/en/search',
           query: {
             page: 1,
@@ -77,10 +100,11 @@ describe('mixins/advancedSearch', () => {
           }
         });
       });
+
       describe('when search rules are cleared', () => {
         it('deletes the advanced search query from the route', () => {
           const rules = [];
-          const $route = {
+          const route = {
             path: '/en/search',
             query: {
               query: 'bone',
@@ -91,11 +115,12 @@ describe('mixins/advancedSearch', () => {
               ]
             }
           };
-          const wrapper = factory({ mocks: { $route } });
+          useRoute.mockReturnValue(computed(() => route));
+          const wrapper = factory();
 
-          const advancedSearchRouteQueryFromRules = wrapper.vm.advancedSearchRouteQueryFromRules(rules);
+          const routeQueryFromRules = wrapper.vm.routeQueryFromRules(rules);
 
-          expect(advancedSearchRouteQueryFromRules).toEqual({
+          expect(routeQueryFromRules).toEqual({
             path: '/en/search',
             query: {
               page: 1,
@@ -106,9 +131,9 @@ describe('mixins/advancedSearch', () => {
       });
     });
 
-    describe('advancedSearchRulesFromRouteQuery', () => {
+    describe('rulesFromRouteQuery', () => {
       it('extracts advanced search rules from route query, ignoring unknown', () => {
-        const $route = {
+        const route = {
           query: {
             qa: [
               'proxy_dc_title:den\\ haag',
@@ -118,11 +143,12 @@ describe('mixins/advancedSearch', () => {
             ]
           }
         };
-        const wrapper = factory({ mocks: { $route } });
+        useRoute.mockReturnValue(computed(() => route));
+        const wrapper = factory();
 
-        const advancedSearchRulesFromRouteQuery = wrapper.vm.advancedSearchRulesFromRouteQuery();
+        const rulesFromRouteQuery = wrapper.vm.rulesFromRouteQuery();
 
-        expect(advancedSearchRulesFromRouteQuery).toEqual([
+        expect(rulesFromRouteQuery).toEqual([
           { field: 'proxy_dc_title', modifier: 'contains', term: 'den haag' },
           { field: 'proxy_dc_type', modifier: 'doesNotContain', term: 'photograph' },
           { field: 'fulltext', modifier: 'contains', term: 'europe' }
@@ -130,14 +156,14 @@ describe('mixins/advancedSearch', () => {
       });
     });
 
-    describe('advancedSearchRuleIsValid', () => {
+    describe('ruleIsValid', () => {
       describe('when none of the rule components have a value', () => {
         const rule = { field: null, modifier: null, term: null };
 
         it('is valid', () => {
           const wrapper = factory();
 
-          const isValid = wrapper.vm.advancedSearchRuleIsValid(rule);
+          const isValid = wrapper.vm.ruleIsValid(rule);
 
           expect(isValid).toBe(true);
         });
@@ -149,7 +175,7 @@ describe('mixins/advancedSearch', () => {
         it('is valid', () => {
           const wrapper = factory();
 
-          const isValid = wrapper.vm.advancedSearchRuleIsValid(rule);
+          const isValid = wrapper.vm.ruleIsValid(rule);
 
           expect(isValid).toBe(true);
         });
@@ -161,7 +187,7 @@ describe('mixins/advancedSearch', () => {
         it('is invalid', () => {
           const wrapper = factory();
 
-          const isValid = wrapper.vm.advancedSearchRuleIsValid(rule);
+          const isValid = wrapper.vm.ruleIsValid(rule);
 
           expect(isValid).toBe(false);
         });

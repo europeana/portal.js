@@ -4,6 +4,8 @@ import SearchQueryBuilder from '@/components/search/SearchQueryBuilder.vue';
 import BootstrapVue from 'bootstrap-vue';
 import sinon from 'sinon';
 
+jest.mock('@/composables/i18n.js');
+
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
 
