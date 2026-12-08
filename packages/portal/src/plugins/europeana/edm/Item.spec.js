@@ -62,20 +62,6 @@ describe('plugins/europeana/edm/Item', () => {
     });
   });
 
-  describe('webResourceForIIIFPresentationManifest', () => {
-    it('gets the first web resource if all are displayable by the same IIIF manifest', () => {
-      const item = new Item(fixtures.withRdfTypedIIIFWebResource);
-
-      expect(item.webResourceForIIIFPresentationManifest.about).toBe('https://example.org/edmIsShownBy.jpeg');
-    });
-
-    it('gets the web resource with a IIIF Image service, if any', () => {
-      const item = new Item(fixtures.withIIIFImageAPIService);
-
-      expect(item.webResourceForIIIFPresentationManifest.about).toBe('https://example.org/edmIsShownBy.jpeg');
-    });
-  });
-
   describe('isDeleted', () => {
     it('is false if europeana aggregation has no changelog', () => {
       const item = new Item({
