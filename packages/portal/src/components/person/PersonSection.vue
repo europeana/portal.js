@@ -23,6 +23,7 @@
     <div
       class="row justify-content-center row-cols-2 row-cols-md-3 row-cols-lg-5"
     >
+      <!-- TODO: pass in title as label on EF staff page -->
       <PersonCard
         v-for="(person, index) in people"
         :key="index"
