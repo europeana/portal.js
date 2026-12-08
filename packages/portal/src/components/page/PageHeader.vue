@@ -58,7 +58,7 @@
         lazy
       >
         <b-navbar
-          class="sidebar-nav align-items-start flex-column p-0 pb-4"
+          class="sidebar-nav align-items-start flex-column"
           role="navigation"
           :aria-label="$t('header.sideNavigation')"
           data-qa="sidebar navigation"
@@ -87,6 +87,7 @@
           </div>
           <PageNavigation
             sidebar-nav
+            class="d-flex flex-column flex-grow-1"
           />
           <div />
         </b-navbar>
@@ -258,15 +259,6 @@
   }
 
   .navbar {
-    @media (min-width: $bp-large) {
-      position: relative;
-      display: flex;
-      height: auto;
-      left: initial;
-      top: initial;
-      width: auto;
-      padding: 0;
-    }
 
     .navbar-nav {
       @media (min-width: $bp-large) {
@@ -277,6 +269,12 @@
     }
 
     &.sidebar-nav {
+      padding: 0 0 2rem;
+      min-height: 100%;
+
+      @media (min-width: $bp-4k) {
+        padding-bottom: 2.5rem;
+      }
       .logo {
         min-width: auto;
       }
@@ -284,10 +282,10 @@
       ::v-deep .navbar-nav {
         flex-direction: column;
         width: 100%;
-        padding: 0.25rem 0.5rem 0;
+        padding: 0.75rem 0.5rem 1.25rem;
 
         @media (min-width: $bp-4k) {
-          padding: 0.375rem 0.75rem 0;
+          padding: calc(1.5 * 0.75rem) 0.75rem calc(1.5 * 1.25rem);
         }
       }
     }

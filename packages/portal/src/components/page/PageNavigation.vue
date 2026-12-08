@@ -1,14 +1,16 @@
 <template>
   <div
-    class="ml-xl-auto top-navbar"
+    class="ml-xl-auto w-100"
     data-qa="main navigation"
   >
     <div
       v-for="(group, index) in linkGroups"
       :key="index"
+      class="w-100"
     >
       <h2
         v-if="group.key"
+        class="link-group-label text-uppercase mb-0"
       >
         {{ $t(`sideNavigation.${group.key}`) }}
       </h2>
@@ -42,7 +44,12 @@
       :url="authLinks[0].url"
       :to="authLinks[0].to"
       :data-qa="authLinks[0].dataQa"
+      :variant="isAuthenticated? 'outline-primary': 'primary'"
+      class="account-button mt-auto"
     >
+      <span
+        :class="renderIcon(authLinks[0].url)"
+      />
       {{ authLinks[0].text }}
     </b-button>
   </div>
@@ -181,6 +188,29 @@
 <style lang="scss" scoped>
   @import '@europeana/style/scss/variables';
   @import '@europeana/style/scss/icon-font';
+
+  .link-group-label {
+    font-size: $font-size-small;
+    color: $darkgrey-light;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    padding: 0 0.5rem;
+
+    @media (min-width: $bp-4k) {
+      font-size: $font-size-small-4k;
+      margin-left: 0.75rem;
+      padding: 0 0.75rem;
+    }
+  }
+
+  .account-button {
+    margin-left: 1rem;
+    margin-right: 1rem;
+
+    @media (min-width: $bp-4k) {
+      margin-left: 1.5rem;
+      margin-right: 1.5rem;    }
+  }
 
   .nav-item {
     margin-right: 1rem;
