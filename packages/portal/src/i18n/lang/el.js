@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Σελιδοποίηση"
   },
+  "person": {
+    "roleChair": "Πρόεδρος",
+    "roleMember": "Μέλος",
+    "roleTreasurer": "Ταμίας",
+    "roleViceChair": "Αντιπρόεδρος"
+  },
   "provider": {
     "linkText": "Προβολή στον ιστότοπο του φορέα προέλευσης",
     "providedBy": "Αυτό το τεκμήριο παρέχεται και διατηρείται από τον {provider}.",

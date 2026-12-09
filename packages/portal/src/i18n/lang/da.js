@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Paginering"
   },
+  "person": {
+    "roleChair": "Formand",
+    "roleMember": "Medlem",
+    "roleTreasurer": "Kasserer",
+    "roleViceChair": "Næstformand"
+  },
   "provider": {
     "linkText": "Se på den ejerinstiutions hjemmeside",
     "providedBy": "Denne vare leveres og vedligeholdes af {provider}",

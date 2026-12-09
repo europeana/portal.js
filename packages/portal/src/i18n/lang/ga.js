@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Leathanaigh"
   },
+  "person": {
+    "roleChair": "Cathaoirleach",
+    "roleMember": "Ball",
+    "roleTreasurer": "Cisteoir",
+    "roleViceChair": "Leas-chathaoirleach"
+  },
   "provider": {
     "linkText": "Amharc air ag láithreán institiúid sholáthartha",
     "providedBy": "Soláthraíonn {provider} an mhír seo agus déanann sé cothabháil uirthi",

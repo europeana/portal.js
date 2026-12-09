@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Paginazioa"
   },
+  "person": {
+    "roleChair": "Aulkia",
+    "roleMember": "Kidea",
+    "roleTreasurer": "Diruzaina",
+    "roleViceChair": "Lehendakariordea"
+  },
   "provider": {
     "linkText": "Erakunde hornitzailearen webgunean ikusi",
     "providedBy": "Elementu hau {provider} k hornitu eta mantentzen du",
