@@ -1,25 +1,15 @@
 import { createLocalVue, shallowMount } from '@vue/test-utils';
 import SearchSidebarToggleButton from '@/components/search/SearchSidebarToggleButton.vue';
 import BootstrapVue from 'bootstrap-vue';
-import sinon from 'sinon';
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
 
-const factory = ({ mocks = {}, state = {} } = {}) => shallowMount(SearchSidebarToggleButton, {
+const factory = ({ mocks = {} } = {}) => shallowMount(SearchSidebarToggleButton, {
   localVue,
   mocks: {
     $route: {
       query: {}
-    },
-    $store: {
-      commit: sinon.spy(),
-      state: {
-        search: {
-          showSearchSidebar: false
-        },
-        ...state
-      }
     },
     $t: (key) => key,
     $features: {},

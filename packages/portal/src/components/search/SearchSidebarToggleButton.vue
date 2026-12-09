@@ -11,12 +11,24 @@
 </template>
 
 <script>
+  import { useSwitchable } from '@/composables/switchable.js';
+  import { name as SearchSidebarName } from './SearchSidebar.vue';
+
+  export const name = 'SearchSidebarToggleButton';
+
   export default {
-    name: 'SearchSidebarToggleButton',
+    name,
+
+    setup() {
+      const selfSwitch = useSwitchable(name);
+      const sidebarSwitch = useSwitchable(SearchSidebarName);
+
+      return { selfSwitch, sidebarSwitch };
+    },
 
     computed: {
       showSidebarToggle() {
-        return this.$store.state.search.showSidebarToggle;
+        return this.selfSwitch.state.value;
       },
 
       hasSelectedFilters() {
@@ -27,7 +39,7 @@
 
     methods: {
       toggleSearchSidebar() {
-        this.$store.commit('search/setShowSearchSidebar', !this.$store.state.search.showSearchSidebar);
+        this.sidebarSwitch.toggle();
       }
     }
   };

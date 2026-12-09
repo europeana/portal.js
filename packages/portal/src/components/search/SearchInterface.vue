@@ -149,9 +149,13 @@
   import { addContentTierFilter, filtersFromQf } from '@/plugins/europeana/search';
   import { ENTITY_LOOKUP_FIELDS } from '@/utils/europeana/advancedSearch.js';
   import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
+  import { useSwitchable } from '@/composables/switchable.js';
+  import { name as SearchFormName } from './SearchForm.vue';
+
+  export const name = 'SearchInterface';
 
   export default {
-    name: 'SearchInterface',
+    name,
 
     components: {
       ClientOnly,
@@ -196,8 +200,10 @@
       const { logApmTransaction } = useElasticApmReporter();
       const { scrollToSelector } = useScrollTo();
       const { clear: clearSelectedItems } = useSelectedItems();
+      const selfSwitch = useSwitchable(name);
+      const searchFormSwitch = useSwitchable(SearchFormName);
 
-      return { advancedSearchRouteQuery, clearSelectedItems, logApmTransaction, queryFromRule, rulesFromRouteQuery, scrollToSelector };
+      return { advancedSearchRouteQuery, clearSelectedItems, logApmTransaction, queryFromRule, rulesFromRouteQuery, scrollToSelector, searchFormSwitch, selfSwitch };
     },
 
     data() {
@@ -215,7 +221,7 @@
     },
 
     async fetch() {
-      this.$store.commit('search/setActive', true);
+      this.selfSwitch.on();
 
       // NOTE: this helps prevent lazy-loading issues when paginating in Chrome 103
       await this.$nextTick();
@@ -345,9 +351,6 @@
       qasWithSelectedEntityValue() {
         return this.$store.state.search.qasWithSelectedEntityValue;
       },
-      showSearchBar() {
-        return this.$store.state.search.showSearchBar;
-      },
       translateSearchForCurrentLocale() {
         return !['en', 'eu'].includes(this.$i18n.locale);
       }
@@ -367,12 +370,12 @@
 
     mounted() {
       if (this.query) {
-        this.$store.commit('search/setShowSearchBar', true);
+        this.searchFormSwitch.on();
       }
     },
 
     destroyed() {
-      this.$store.commit('search/setActive', false);
+      this.selfSwitch.off();
     },
 
     methods: {

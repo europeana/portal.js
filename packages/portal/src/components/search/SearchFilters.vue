@@ -129,6 +129,37 @@
   import themes from '@/utils/europeana/themes';
   import SearchFacetDropdown from './SearchFacetDropdown';
 
+  const DEFAULT_FACET_NAMES = [
+    'TYPE',
+    'REUSABILITY',
+    'contentTier'
+  ];
+  const ADDITIONAL_FACET_NAMES = [
+    'COUNTRY',
+    'LANGUAGE',
+    'PROVIDER',
+    'DATA_PROVIDER',
+    'COLOURPALETTE',
+    'IMAGE_ASPECTRATIO',
+    'IMAGE_SIZE',
+    'MIME_TYPE',
+    'RIGHTS'
+  ];
+  const COLLECTION_FACET_NAME = 'collection';
+  const SEARCHABLE_FACETS = [
+    'COUNTRY',
+    'LANGUAGE',
+    'PROVIDER',
+    'DATA_PROVIDER',
+    'COLOURPALETTE',
+    'MIME_TYPE',
+    'CREATOR',
+    'proxy_dc_type.en',
+    'proxy_dc_format.en',
+    'proxy_dcterms_medium.en'
+  ];
+  const SORT_FILTER = 'SORT';
+
   export default {
     name: 'SearchFilters',
 
@@ -137,6 +168,11 @@
       SearchFacetDropdown,
       SearchDateFilter: () => import('./SearchDateFilter'),
       SearchSwitchFilter: () => import('./SearchSwitchFilter')
+    },
+    inject: {
+      currentEntity: {
+        default: null
+      }
     },
     props: {
       route: {
@@ -168,42 +204,12 @@
     },
     data() {
       return {
-        DEFAULT_FACET_NAMES: [
-          'TYPE',
-          'REUSABILITY',
-          'contentTier'
-        ],
-        ADDITIONAL_FACET_NAMES: [
-          'COUNTRY',
-          'LANGUAGE',
-          'PROVIDER',
-          'DATA_PROVIDER',
-          'COLOURPALETTE',
-          'IMAGE_ASPECTRATIO',
-          'IMAGE_SIZE',
-          'MIME_TYPE',
-          'RIGHTS'
-        ],
-        COLLECTION_FACET_NAME: 'collection',
-        SEARCHABLE_FACETS: [
-          'COUNTRY',
-          'LANGUAGE',
-          'PROVIDER',
-          'DATA_PROVIDER',
-          'COLOURPALETTE',
-          'MIME_TYPE',
-          'CREATOR',
-          'proxy_dc_type.en',
-          'proxy_dc_format.en',
-          'proxy_dcterms_medium.en'
-        ],
-        SORT_FILTER: 'SORT',
         showAdditionalFilters: false
       };
     },
     computed: {
       collectionFacetEnabled() {
-        return this.$store.state.search.collectionFacetEnabled;
+        return !this.currentEntity;
       },
       // TODO: do not assume filters are fielded, e.g. `qf=whale`
       filters() {
@@ -213,13 +219,13 @@
           filters['REUSABILITY'] = this.userParams.reusability.split(',');
         }
         if (this.userParams?.sort) {
-          filters[this.SORT_FILTER] = this.userParams.sort?.split(',');
+          filters[SORT_FILTER] = this.userParams.sort?.split(',');
         }
         return filters;
       },
       resettableFilters() {
         const filters = this.filterableFacets
-          .map(facet => facet.name)
+          .map((facet) => facet.name)
           .filter(name => this.filters[name]);
 
         if (this.contentTierFacetSwitch && this.filters.contentTier) {
@@ -229,7 +235,7 @@
           filters.push(this.dateFilterField);
         }
         if (this.enableSortFilter && this.sort?.length > 0) {
-          filters.push(this.SORT_FILTER);
+          filters.push(SORT_FILTER);
         }
 
         return filters;
@@ -241,10 +247,10 @@
         return (this.theme?.facets || []).map((facet) => facet.field);
       },
       defaultFacetNames() {
-        return this.themeSpecificFacetNames.concat(this.DEFAULT_FACET_NAMES);
+        return this.themeSpecificFacetNames.concat(DEFAULT_FACET_NAMES);
       },
       additionalFacetNames() {
-        return this.ADDITIONAL_FACET_NAMES;
+        return ADDITIONAL_FACET_NAMES;
       },
       facetNames() {
         return this.defaultFacetNames.concat(this.additionalFacetNames);
@@ -252,12 +258,12 @@
       filterableFacets() {
         let facets = this.facetNames.map(facetName => ({
           name: facetName,
-          search: this.SEARCHABLE_FACETS.includes(facetName)
+          search: SEARCHABLE_FACETS.includes(facetName)
         }));
 
         if (this.collectionFacetEnabled) {
           facets.unshift({
-            name: this.COLLECTION_FACET_NAME,
+            name: COLLECTION_FACET_NAME,
             staticFields: themes.map(theme => theme.qf)
           });
         }
@@ -270,13 +276,13 @@
         return facets;
       },
       defaultFilterableFacets() {
-        const defaultAndCollectionFacetNames = [this.COLLECTION_FACET_NAME].concat(this.defaultFacetNames);
-        const defaultFacets = this.filterableFacets.filter(facet => defaultAndCollectionFacetNames.includes(facet.name));
+        const defaultAndCollectionFacetNames = [COLLECTION_FACET_NAME].concat(this.defaultFacetNames);
+        const defaultFacets = this.filterableFacets.filter((facet) => defaultAndCollectionFacetNames.includes(facet.name));
 
         return defaultFacets;
       },
       additionalFilterableFacets() {
-        const additionalFacets = this.filterableFacets.filter(facet => this.additionalFacetNames.includes(facet.name));
+        const additionalFacets = this.filterableFacets.filter((facet) => this.additionalFacetNames.includes(facet.name));
 
         return additionalFacets;
       },
@@ -364,7 +370,7 @@
         }
       },
       facetDropdownType(name) {
-        return name === this.COLLECTION_FACET_NAME ? 'radio' : 'checkbox';
+        return name === COLLECTION_FACET_NAME ? 'radio' : 'checkbox';
       },
       changeFacet(name, selected) {
         if (typeof this.filters[name] === 'undefined') {
@@ -385,24 +391,24 @@
         }
 
         // Remove collection-specific filters when collection is changed
-        if (Object.prototype.hasOwnProperty.call(selected, this.COLLECTION_FACET_NAME) || !this.collection) {
+        if (Object.prototype.hasOwnProperty.call(selected, COLLECTION_FACET_NAME) || !this.collection) {
           for (const name in filters) {
-            if (name !== this.COLLECTION_FACET_NAME && name !== this.SORT_FILTER && !this.DEFAULT_FACET_NAMES.concat(this.ADDITIONAL_FACET_NAMES).includes(name)) {
+            if (name !== COLLECTION_FACET_NAME && name !== SORT_FILTER && !DEFAULT_FACET_NAMES.concat(ADDITIONAL_FACET_NAMES).includes(name)) {
               filters[name] = [];
             }
           }
           // removes sort from query when the target theme does not support it.
           // TODO: Should this remove sort only for unsupported sort fields specifically?
           // Should sort always be removed on collection switch? Then just remove the exception in the condition above.
-          if (!themes.find((theme) => theme.qf === filters[this.COLLECTION_FACET_NAME])?.filters?.sort) {
-            filters[this.SORT_FILTER] = undefined;
+          if (!themes.find((theme) => theme.qf === filters[COLLECTION_FACET_NAME])?.filters?.sort) {
+            filters[SORT_FILTER] = undefined;
           }
         }
 
         // Reset contenTier filter when changed to or from a collection (i.e. contentTierFacetSwitch replaced with contentTier as a SearchFacetDropdown and vice versa)
         // But not when changing from one theme to another
-        if (Object.prototype.hasOwnProperty.call(filters, 'contentTier') && selected[this.COLLECTION_FACET_NAME] &&
-          ((!this.collection && selected[this.COLLECTION_FACET_NAME].length) || (this.collection && !selected[this.COLLECTION_FACET_NAME].length))) {
+        if (Object.prototype.hasOwnProperty.call(filters, 'contentTier') && selected[COLLECTION_FACET_NAME] &&
+          ((!this.collection && selected[COLLECTION_FACET_NAME].length) || (this.collection && !selected[COLLECTION_FACET_NAME].length))) {
           filters['contentTier'] = [];
         }
 
@@ -418,7 +424,7 @@
           if (name === 'REUSABILITY') {
             // `reusability` has its own API parameter and can not be queried in `qf`
             queryUpdates.reusability = (filters[name]?.length || 0) > 0 ? filters[name].join(',') : null;
-          } else if (name === this.SORT_FILTER) {
+          } else if (name === SORT_FILTER) {
             // `sort` has its own API parameter and can not be queried in `qf`
             queryUpdates.sort = filters[name];
           } else {

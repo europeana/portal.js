@@ -77,6 +77,8 @@
     getEntityTypeApi, getEntityUri, getEntityQuery, normalizeEntityId
   } from '@/plugins/europeana/entity';
   import { langMapValueForLocale } from  '@europeana/i18n';
+  import { name as SearchFormName } from '@/components/search/SearchForm.vue';
+  import { useSwitchable } from '@/composables/switchable.js';
 
   const FIELDS = [
     'id',
@@ -126,10 +128,17 @@
 
     beforeRouteLeave(to, from, next) {
       if (to.matched[0].path !== `/${this.$i18n.locale}/search`) {
-        this.$store.commit('search/setShowSearchBar', false);
+        // TODO: why is this needed when it's never enabled by this page?
+        this.searchFormSwitch.off();
       }
       this.$store.commit('entity/setId', null); // needed to re-enable auto-suggest in header
       next();
+    },
+
+    setup() {
+      const searchFormSwitch = useSwitchable(SearchFormName);
+
+      return { searchFormSwitch };
     },
 
     data() {
@@ -146,8 +155,6 @@
       if (!this.isRouteValid) {
         return this.$error(404, { scope: 'page' });
       }
-
-      this.$store.commit('search/disableCollectionFacet');
 
       const entityUri = getEntityUri(this.collectionType, this.$route.params.pathMatch);
       if (entityUri !== this.$store.state.entity.id) {

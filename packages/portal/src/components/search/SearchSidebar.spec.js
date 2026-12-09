@@ -14,15 +14,7 @@ const factory = () => {
     attachTo: document.body,
     mocks: {
       $t: (key) => key,
-      $route: { query: {} },
-      $store: {
-        commit: sinon.spy(),
-        state: {
-          search: {
-            showSearchSidebar: false
-          }
-        }
-      }
+      $route: { query: {} }
     }
   });
 };

@@ -2,34 +2,6 @@ import store from '@/store/search';
 
 describe('store/search', () => {
   describe('mutations', () => {
-    describe('disableCollectionFacet', () => {
-      it('sets the collectionFacetEnabled state to false', () => {
-        const state = { collectionFacetEnabled: true };
-        store.mutations.disableCollectionFacet(state);
-        expect(state.collectionFacetEnabled).toEqual(false);
-      });
-    });
-    describe('enableCollectionFacet', () => {
-      it('sets the collectionFacetEnabled state to true', () => {
-        const state = { collectionFacetEnabled: false };
-        store.mutations.enableCollectionFacet(state);
-        expect(state.collectionFacetEnabled).toEqual(true);
-      });
-    });
-    describe('setActive', () => {
-      it('sets the active state', () => {
-        const state = { active: false };
-        store.mutations.setActive(state, true);
-        expect(state.active).toEqual(true);
-      });
-    });
-    describe('setShowSearchBar', () => {
-      it('sets the showSearchBar state', () => {
-        const state = { showSearchBar: false };
-        store.mutations.setShowSearchBar(state, true);
-        expect(state.showSearchBar).toEqual(true);
-      });
-    });
     describe('setTotalResults', () => {
       it('sets the totalResults state', () => {
         const state = { totalResults: 0 };
@@ -49,20 +21,6 @@ describe('store/search', () => {
         const state = { collectionLabel: null };
         store.mutations.setCollectionLabel(state, 'Art');
         expect(state.collectionLabel).toEqual('Art');
-      });
-    });
-    describe('setShowSearchSidebar', () => {
-      it('sets the showSearchSidebar state', () => {
-        const state = { showSearchSidebar: false };
-        store.mutations.setShowSearchSidebar(state, true);
-        expect(state.showSearchSidebar).toEqual(true);
-      });
-    });
-    describe('setshowSidebarToggle', () => {
-      it('sets the showSidebarToggle state', () => {
-        const state = { showSidebarToggle: false };
-        store.mutations.setShowSidebarToggle(state, true);
-        expect(state.showSidebarToggle).toEqual(true);
       });
     });
     describe('addQasWithSelectedEntityValue', () => {
