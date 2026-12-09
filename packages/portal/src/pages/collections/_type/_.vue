@@ -74,7 +74,7 @@
   import { redirectToPrefPath } from '@/utils/redirect/redirectToPrefPath.js';
 
   import {
-    getEntityTypeApi, getEntityUri, getEntityQuery, normalizeEntityId
+    getEntityTypeApi, getEntityQuery, normalizeEntityId
   } from '@/plugins/europeana/entity';
   import { langMapValueForLocale } from  '@europeana/i18n';
 
