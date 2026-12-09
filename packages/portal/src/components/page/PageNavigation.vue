@@ -131,9 +131,6 @@
       },
       isAuthenticated() {
         return this.$store.state.auth.loggedIn;
-      },
-      isAccountPage() {
-        return this.$route.name.startsWith('account');
       }
     },
     mounted() {
