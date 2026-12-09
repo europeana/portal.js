@@ -159,6 +159,7 @@
   ::v-deep .b-sidebar-backdrop.bg-black {
     background-color: rgb(0 0 0);
     opacity: 0.7;
+    width: 100%;
   }
 
   ::v-deep #sidebar {
@@ -269,11 +270,11 @@
     }
 
     &.sidebar-nav {
-      padding: 0 0 2rem;
+      padding: 0 0 1rem;
       min-height: 100%;
 
       @media (min-width: $bp-4k) {
-        padding-bottom: 2.5rem;
+        padding-bottom: 1.5rem;
       }
       .logo {
         min-width: auto;
