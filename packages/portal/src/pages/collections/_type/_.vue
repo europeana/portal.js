@@ -74,7 +74,7 @@
   import { redirectToPrefPath } from '@/utils/redirect/redirectToPrefPath.js';
 
   import {
-    getEntityTypeApi, getEntityUri, getEntityQuery, normalizeEntityId
+    getEntityTypeApi, getEntityQuery, normalizeEntityId
   } from '@/plugins/europeana/entity';
   import { langMapValueForLocale } from  '@europeana/i18n';
 
@@ -128,7 +128,7 @@
       if (to.matched[0].path !== `/${this.$i18n.locale}/search`) {
         this.$store.commit('search/setShowSearchBar', false);
       }
-      this.$store.commit('entity/setId', null); // needed to re-enable auto-suggest in header
+      this.$store.commit('search/setCollectionLabel', null); // needed to re-enable auto-suggest in header
       next();
     },
 
@@ -148,14 +148,6 @@
       }
 
       this.$store.commit('search/disableCollectionFacet');
-
-      const entityUri = getEntityUri(this.collectionType, this.$route.params.pathMatch);
-      if (entityUri !== this.$store.state.entity.id) {
-        // TODO: group as a reset action on the store?
-        this.$store.commit('entity/setId', null);
-        this.$store.commit('entity/setEditable', false);
-      }
-      this.$store.commit('entity/setId', entityUri);
 
       try {
         const entity = await this.$apis.entity.get(this.collectionType, this.$route.params.pathMatch);
