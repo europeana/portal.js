@@ -99,9 +99,13 @@
   import vClickOutside from 'v-click-outside';
 
   import SearchQueryOptions from './SearchQueryOptions';
+  import { name as SearchInterfaceName } from './SearchInterface.vue';
+  import { useSwitchable } from '@/composables/switchable.js';
+
+  export const name = 'SearchForm';
 
   export default {
-    name: 'SearchForm',
+    name,
 
     components: {
       SearchQueryOptions,
@@ -138,6 +142,15 @@
         type: Boolean,
         default: false
       }
+    },
+
+    setup() {
+      // TODO: can the check on the selfSwitch state for rendering this component
+      //       be moved from PageHeader parent context into here?
+      const selfSwitch = useSwitchable(name);
+      const searchInterfaceSwitch = useSwitchable(SearchInterfaceName);
+
+      return { searchInterfaceSwitch, selfSwitch };
     },
 
     data() {
@@ -183,7 +196,7 @@
       },
 
       onSearchablePage() {
-        return this.$store.state.search.active;
+        return this.searchInterfaceSwitch.state.value;
       },
 
       collectionLabel() {
@@ -327,6 +340,7 @@
       clearQuery() {
         this.query = null;
         this.suggestions = {};
+        console.log('clearQuery', this.onSearchablePage);
         this.onSearchablePage && this.submitForm();
         this.$nextTick(() => {
           this.$refs.searchinput.$el.focus();
@@ -345,7 +359,7 @@
         this.blurInput();
         if (this.hidableForm) {
           this.showForm = false;
-          this.$store.commit('search/setShowSearchBar', false);
+          this.selfSwitch.off();
         }
       },
 

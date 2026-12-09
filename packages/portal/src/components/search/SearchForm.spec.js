@@ -1,7 +1,11 @@
 import { createLocalVue, shallowMount } from '@vue/test-utils';
-import SearchForm from '@/components/search/SearchForm.vue';
 import BootstrapVue from 'bootstrap-vue';
 import sinon from 'sinon';
+
+import SearchForm from '@/components/search/SearchForm.vue';
+import { useSwitchable } from '@/composables/switchable.js';
+
+jest.mock('@/composables/switchable.js');
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
@@ -321,6 +325,7 @@ describe('components/search/SearchForm', () => {
   describe('when clicking the clear button', () => {
     const focusStub = { focus: sinon.spy() };
     const buttonRef = { $el: sinon.stub().returns([focusStub]) };
+
     it('resets focus on the input', async() => {
       const wrapper = factory({ mocks: { $refs: [buttonRef] } });
 
@@ -336,13 +341,18 @@ describe('components/search/SearchForm', () => {
 
     describe('and on a searchable page', () => {
       it('submits the form', async() => {
-        const state = {
-          search: {
-            active: true,
-            queryInputValue: 'art'
+        const mocks = {
+          $store: {
+            state: {
+              search: {
+                queryInputValue: 'art'
+              }
+            }
           }
         };
-        const wrapper = factory({ mocks: { $store: { state } } });
+        const switchMock = useSwitchable();
+        switchMock.state.value = true;
+        const wrapper = factory({ mocks });
         sinon.spy(wrapper.vm, 'submitForm');
 
         const clearButton = wrapper.find('[data-qa="clear button"]');

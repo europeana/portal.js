@@ -44,7 +44,7 @@
           :class="{ 'query-applied': hasQuery }"
           variant="light-flat"
           :aria-label="$t('search.title')"
-          @click="toggleSearchBar"
+          @click="toggleSearchForm"
         />
         <SearchSidebarToggleButton />
       </b-navbar>
@@ -92,13 +92,12 @@
       </b-sidebar>
     </div>
     <div
-      v-if="showSearchBar"
+      v-if="showSearchForm"
       class="search-bar d-flex justify-content-center"
       data-qa="search form wrapper"
     >
       <SearchForm
         parent="page-header"
-        :show="showSearchBar"
         :hidable-form="true"
       />
     </div>
@@ -111,6 +110,8 @@
   import SmartLink from '../generic/SmartLink';
   import PageNavigation from './PageNavigation';
   import SearchSidebarToggleButton from '../search/SearchSidebarToggleButton';
+  import { name as SearchFormName } from '../search/SearchForm.vue';
+  import { useSwitchable } from '@/composables/switchable.js';
 
   export default {
     name: 'PageHeader',
@@ -126,6 +127,12 @@
       'visible-on-scroll': visibleOnScrollDirective
     },
 
+    setup() {
+      const searchFormSwitch = useSwitchable(SearchFormName);
+
+      return { searchFormSwitch };
+    },
+
     data() {
       return {
         logoSrc: require('@europeana/style/img/logo.svg'),
@@ -134,8 +141,8 @@
     },
 
     computed: {
-      showSearchBar() {
-        return this.$store.state.search.showSearchBar;
+      showSearchForm() {
+        return this.searchFormSwitch.state.value;
       },
       hasQuery() {
         return this.$route.query.query;
@@ -143,8 +150,8 @@
     },
 
     methods: {
-      toggleSearchBar() {
-        this.$store.commit('search/setShowSearchBar', !this.showSearchBar);
+      toggleSearchForm() {
+        this.searchFormSwitch.toggle();
       }
     }
   };

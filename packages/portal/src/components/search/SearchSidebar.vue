@@ -1,7 +1,7 @@
 <template>
   <b-col
     class="col-search-sidebar col-3"
-    :class="{ open: showSearchSidebar, hide: hideSearchSidebar }"
+    :class="{ open: showSearchSidebar, hide: !showSearchSidebar }"
   >
     <div
       class="search-sidebar-backdrop"
@@ -77,9 +77,13 @@
 
 <script>
   import ClientOnly from 'vue-client-only';
+  import { useSwitchable } from '@/composables/switchable.js';
+  import { name as SearchSidebarToggleButtonName } from './SearchSidebarToggleButton.vue';
+
+  export const name = 'SearchSidebar';
 
   export default {
-    name: 'SearchSidebar',
+    name,
 
     components: {
       ClientOnly,
@@ -98,34 +102,27 @@
       }
     },
 
-    data() {
-      return {
-        hideSearchSidebar: true
-      };
+    setup() {
+      const selfSwitch = useSwitchable(name);
+      const toggleButtonSwitch = useSwitchable(SearchSidebarToggleButtonName);
+
+      return { selfSwitch, toggleButtonSwitch };
     },
+
     computed: {
       showSearchSidebar() {
-        return this.$store.state.search.showSearchSidebar;
-      }
-    },
-    watch: {
-      showSearchSidebar(newVal) {
-        if (newVal) {
-          this.hideSearchSidebar = false;
-        } else {
-          setTimeout(() => this.hideSearchSidebar = true, 300);
-        }
+        return this.selfSwitch.state.value;
       }
     },
     created() {
-      this.$store.commit('search/setShowSidebarToggle', true);
+      this.toggleButtonSwitch.on();
     },
     beforeDestroy() {
-      this.$store.commit('search/setShowSidebarToggle', false);
+      this.toggleButtonSwitch.off();
     },
     methods: {
       toggleSearchSidebar() {
-        this.$store.commit('search/setShowSearchSidebar', !this.$store.state.search.showSearchSidebar);
+        this.selfSwitch.toggle();
       },
       async showOrHideAdvancedSearch() {
         this.$emit('showAdvancedSearch', !this.showAdvancedSearch);

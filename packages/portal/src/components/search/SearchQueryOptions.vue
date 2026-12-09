@@ -50,6 +50,8 @@
   import parseHighlight from 'autosuggest-highlight/parse';
   import TextHighlighter from '../generic/TextHighlighter';
   import { useElasticApmReporter } from '@/composables/elasticApmReporter.js';
+  import { name as SearchInterfaceName } from './SearchInterface.vue';
+  import { useSwitchable } from '@/composables/switchable.js';
 
   export default {
     name: 'SearchQueryOptions',
@@ -136,8 +138,9 @@
 
     setup() {
       const { logApmTransaction } = useElasticApmReporter();
+      const searchInterfaceSwitch = useSwitchable(SearchInterfaceName);
 
-      return { logApmTransaction };
+      return { logApmTransaction, searchInterfaceSwitch };
     },
 
     data() {
@@ -228,7 +231,7 @@
         }
       },
       onSearchablePage() {
-        return this.$store.state.search.active;
+        return this.searchInterfaceSwitch.state.value;
       }
     },
 

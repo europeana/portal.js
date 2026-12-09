@@ -9,7 +9,7 @@ const localVue = createLocalVue();
 localVue.use(BootstrapVue);
 localVue.use(VueI18n);
 
-const factory = (options = {}) => shallowMount(SearchFilters, {
+const factory = ({ propsData = {}, provide = {}, mocks = {} } = {}) => shallowMount(SearchFilters, {
   localVue,
   i18n: new VueI18n({
     locale: 'en',
@@ -25,23 +25,18 @@ const factory = (options = {}) => shallowMount(SearchFilters, {
     },
     $route: { query: {} },
     $router: { push: sinon.spy() },
-    ...options.mocks,
+    ...mocks,
     $store: {
+      ...mocks.$store,
       commit: sinon.spy(),
       getters: {
         'entity/id': null,
-        ...options.mocks?.$store?.getters
-      },
-      state: {
-        search: {
-          collectionFacetEnabled: true,
-          showSearchSidebar: false
-        },
-        ...options.mocks?.$store?.state
+        ...mocks?.$store?.getters
       }
     }
   },
-  propsData: options.propsData
+  provide,
+  propsData
 });
 
 describe('components/search/SearchFilters', () => {
@@ -220,25 +215,26 @@ describe('components/search/SearchFilters', () => {
       });
 
       describe('collection facet', () => {
-        describe('when enabled', () => {
-          const mocks = { $store: { state: { search: { collectionFacetEnabled: true } } } };
+        describe('when there is no current entity provided', () => {
+          const provide = { currentEntity: undefined };
 
           it('is included first, with static fields', () => {
-            const wrapper = factory({ mocks });
+            const wrapper = factory({ provide });
 
             const firstFacet = wrapper.vm.filterableFacets[0];
+
             expect(firstFacet.name).toBe('collection');
             expect(Array.isArray(firstFacet.staticFields)).toBe(true);
           });
         });
 
-        describe('when disabled', () => {
-          const mocks = { $store: { state: { search: { collectionFacetEnabled: false } } } };
+        describe('when there is a current entity provided', () => {
+          const provide = { currentEntity: { id: 'http://data.europeana.eu/concept/1234' } };
 
           it('is omitted', () => {
-            const wrapper = factory({ mocks });
+            const wrapper = factory({ provide });
 
-            expect(wrapper.vm.filterableFacets.some(facet => facet.name === 'collection')).toBe(false);
+            expect(wrapper.vm.filterableFacets.some((facet) => facet.name === 'collection')).toBe(false);
           });
         });
       });

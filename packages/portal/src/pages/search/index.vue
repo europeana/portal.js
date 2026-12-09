@@ -53,7 +53,9 @@
   import { computed } from 'vue';
   import ClientOnly from 'vue-client-only';
   import SearchInterface from '@/components/search/SearchInterface';
+  import { name as SearchFormName } from '@/components/search/SearchForm.vue';
   import pageMetaMixin from '@/mixins/pageMeta';
+  import { useSwitchable } from '@/composables/switchable.js';
 
   export default {
     name: 'SearchPage',
@@ -76,9 +78,17 @@
     },
 
     async beforeRouteLeave(to, from, next) {
-      // Leaving the search page closes the search bar. Reevaluate when autosuggestions go straight to entity pages.
-      this.$store.commit('search/setShowSearchBar', false);
+      // Leaving the search page closes the search bar.
+      // TODO: why is this needed when it's never enabled by this page?
+      // TODO: Re-evaluate when autosuggestions go straight to entity pages.
+      this.searchFormSwitch.off();
       next();
+    },
+
+    setup() {
+      const searchFormSwitch = useSwitchable(SearchFormName);
+
+      return { searchFormSwitch };
     },
 
     data() {
@@ -108,10 +118,6 @@
         this.relatedCollections = null;
         this.relatedGalleries = null;
       }
-    },
-
-    mounted() {
-      this.$store.commit('search/enableCollectionFacet');
     },
 
     methods: {
