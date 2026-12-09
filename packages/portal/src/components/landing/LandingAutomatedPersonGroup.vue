@@ -78,7 +78,10 @@
       },
       sortByRole(people) {
         return people.sort((x, y) => {
-          return ROLES.indexOf(x.role) - ROLES.indexOf(y.role);
+          const xIndex = x.role ? ROLES.indexOf(x.role) : ROLES.length;
+          const yIndex = y.role ? ROLES.indexOf(y.role) : ROLES.length;
+
+          return xIndex - yIndex;
         });
       }
     }
