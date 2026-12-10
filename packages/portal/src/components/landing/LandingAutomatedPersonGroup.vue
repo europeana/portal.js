@@ -9,7 +9,7 @@
   import LandingPersonSection from '@/components/landing/LandingPersonSection';
   import contactsByGroupIdentifierGraphql from '@/graphql/queries/contactsByGroupIdentifier.graphql';
 
-  const ROLES = ['roleChair', 'roleViceChair', 'roleTreasurer', 'roleMember'];
+  const ROLES = ['roleChair', 'roleViceChair', 'roleTreasurer'];
 
   export default {
     name: 'LandingAutomatedPersonGroup',

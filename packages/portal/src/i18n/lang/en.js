@@ -1236,7 +1236,6 @@ export default {
   },
   "person": {
     "roleChair": "Chair",
-    "roleMember": "Member",
     "roleTreasurer": "Treasurer",
     "roleViceChair": "Vice chair"
   },
