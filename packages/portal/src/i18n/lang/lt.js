@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Numeracija"
   },
+  "person": {
+    "roleChair": "Pirmininkas",
+    "roleMember": "Narys",
+    "roleTreasurer": "Iždininkas",
+    "roleViceChair": "Pirmininko pavaduotojas"
+  },
   "provider": {
     "linkText": "Peržiūrėti teikėjo svetainę",
     "providedBy": "Šis skaitmeninis objektas teikiamas ir prižiūrimas {provider}.",

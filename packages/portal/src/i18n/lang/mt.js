@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Paġnar"
   },
+  "person": {
+    "roleChair": "President",
+    "roleMember": "Membru",
+    "roleTreasurer": "Teżorier",
+    "roleViceChair": "Viċi President"
+  },
   "provider": {
     "linkText": "Ara fuq il-websajt tal-istituzzjoni fornitriċi",
     "providedBy": "Dan l-oġġett huwa pprovdut u miżmum minn {provider}",

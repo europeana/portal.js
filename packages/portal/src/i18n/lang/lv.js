@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Lapu šķirošana"
   },
+  "person": {
+    "roleChair": "Priekšsēdētājs",
+    "roleMember": "Loceklis",
+    "roleTreasurer": "Kasieris",
+    "roleViceChair": "Priekšsēdētāja vietnieks"
+  },
   "provider": {
     "linkText": "Skatīt piegādājošās iestādes tīmekļa vietnē.",
     "providedBy": "Šo digitālais objekts nodrošina un uztur {provider}",

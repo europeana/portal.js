@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Paginacija"
   },
+  "person": {
+    "roleChair": "Predsednik",
+    "roleMember": "Član",
+    "roleTreasurer": "Blagajnik",
+    "roleViceChair": "Podpredsednik"
+  },
   "provider": {
     "linkText": "Oglejte si na spletni strani ponudnik podatkov",
     "providedBy": "Ta enota zagotavlja in vzdržuje {provider}",

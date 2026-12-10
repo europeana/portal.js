@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Stránkovanie"
   },
+  "person": {
+    "roleChair": "Predseda",
+    "roleMember": "Člen",
+    "roleTreasurer": "Pokladník",
+    "roleViceChair": "Podpredseda"
+  },
   "provider": {
     "linkText": "Zobrazenie na webovej stránke poskytovateľa",
     "providedBy": "Túto objekt poskytuje a spravuje {provider}",

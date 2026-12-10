@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Paginatsioon"
   },
+  "person": {
+    "roleChair": "Esimees",
+    "roleMember": "Liige",
+    "roleTreasurer": "Laekur",
+    "roleViceChair": "Aseesimees"
+  },
   "provider": {
     "linkText": "Vaadake pakkuva asutuse veebisaidilt",
     "providedBy": "Seda üksust pakub ja hooldab {provider}",

@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Lapszámozás"
   },
+  "person": {
+    "roleChair": "Elnök",
+    "roleMember": "Tag",
+    "roleTreasurer": "Pénztáros",
+    "roleViceChair": "Alelnök"
+  },
   "provider": {
     "linkText": "Megtekintés a szolgáltató intézmény honlapján",
     "providedBy": "Ezt az elemet a(z) {provider} biztosítja és tartja karban",

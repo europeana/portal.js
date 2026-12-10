@@ -1199,6 +1199,12 @@ export default {
   "pagination": {
     "label": "Paginering"
   },
+  "person": {
+    "roleChair": "Ordförande",
+    "roleMember": "Medlem",
+    "roleTreasurer": "Kassör",
+    "roleViceChair": "Vice ordförande"
+  },
   "provider": {
     "linkText": "Visa på den tillhandahållande institution webbplats",
     "providedBy": "Detta objekt tillhandahålls och underhålls av {provider}",
