@@ -17,7 +17,8 @@ const testProps = {
     {
       name: 'Another person',
       title: 'job title',
-      role: 'roleChair'
+      role: 'roleChair',
+      label: 'Chair'
     }
   ],
   title: 'example title',
@@ -54,13 +55,12 @@ describe('components/content/PersonSection', () => {
     expect(titleElement.exists()).toEqual(true);
   });
 
-  describe('when for people with defined role data', () => {
-    it('uses the translated role info to override the job-title', () => {
+  describe('when person has a label', () => {
+    it('renders the label', () => {
       const wrapper = factory();
 
       const cards = wrapper.findAll('personcard-stub');
-      expect(cards.at(0).attributes('role')).toEqual('painter');
-      expect(cards.at(1).attributes('role')).toEqual('person.roleChair');
+      expect(cards.at(1).attributes('label')).toEqual('Chair');
     });
   });
 });

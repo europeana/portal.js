@@ -59,10 +59,10 @@
       {{ name }}
     </p>
     <p
-      v-if="role"
-      class="person-role mb-0"
+      v-if="label"
+      class="person-label mb-0"
     >
-      {{ role }}
+      {{ label }}
     </p>
   </div>
 </template>
@@ -94,9 +94,9 @@
         default: null
       },
       /**
-       * Role of the person
+       * Label of the person, e.g. role or title
        */
-      role: {
+      label: {
         type: String,
         default: null
       },
@@ -191,7 +191,7 @@
   }
 }
 
-.person-role {
+.person-label {
   color: $darkgrey;
   font-size: $font-size-small;
   text-transform: uppercase;

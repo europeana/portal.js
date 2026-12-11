@@ -80,11 +80,11 @@ describe('components/person/PersonCard', () => {
     });
   });
 
-  describe('when there is a role', () => {
-    it('renders a role', () => {
-      const wrapper = factory({ role: 'Frida Kahlo' });
+  describe('when there is a label', () => {
+    it('renders a label', () => {
+      const wrapper = factory({ label: 'Painter' });
 
-      expect(wrapper.find('.person-role').isVisible()).toBe(true);
+      expect(wrapper.find('.person-label').isVisible()).toBe(true);
     });
   });
 });

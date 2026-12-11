@@ -9,7 +9,7 @@
   import LandingPersonSection from '@/components/landing/LandingPersonSection';
   import contactsByGroupIdentifierGraphql from '@/graphql/queries/contactsByGroupIdentifier.graphql';
 
-  const ROLES = ['roleChair', 'roleViceChair', 'roleTreasurer', 'roleMember'];
+  const ROLES = ['roleChair', 'roleViceChair', 'roleTreasurer'];
 
   export default {
     name: 'LandingAutomatedPersonGroup',
@@ -68,12 +68,20 @@
       getPersonRole(person) {
         return ROLES.find((role) => person[role]?.includes(this.groupIdentifier));
       },
+      getPersonLabel(role) {
+        return role && this.$t(`person.${role}`);
+      },
       peopleWithRoles(people) {
-        return this.sortByRole(people.map((person) => ({ ...person, role: this.getPersonRole(person) })));
+        return this.sortByRole(
+          people.map((person) => ({ ...person, role: this.getPersonRole(person), label: this.getPersonLabel(this.getPersonRole(person)) }))
+        );
       },
       sortByRole(people) {
         return people.sort((x, y) => {
-          return ROLES.indexOf(x.role) - ROLES.indexOf(y.role);
+          const xIndex = x.role ? ROLES.indexOf(x.role) : ROLES.length;
+          const yIndex = y.role ? ROLES.indexOf(y.role) : ROLES.length;
+
+          return xIndex - yIndex;
         });
       }
     }

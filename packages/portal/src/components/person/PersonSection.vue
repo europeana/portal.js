@@ -23,13 +23,14 @@
     <div
       class="row justify-content-center row-cols-2 row-cols-md-3 row-cols-lg-5"
     >
+      <!-- TODO: pass in title as label on EF staff page -->
       <PersonCard
         v-for="(person, index) in people"
         :key="index"
         class="person-card col"
         :image="person.image"
         :name="person.name"
-        :role="person.role ? $t(`person.${person.role}`) : person.title"
+        :label="person.label"
         :email="person.email"
         :website="person.linkedInUrl"
         :show-contact-buttons="showContactButtons"

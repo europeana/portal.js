@@ -17,6 +17,7 @@ query ContactsByGroupIdentifier(
       { roleViceChair_contains_some: [$groupIdentifier] }
       { roleTreasurer_contains_some: [$groupIdentifier] }
       { roleMember_contains_some: [$groupIdentifier] }
+      { participation_contains_some: [$groupIdentifier] }
     ]}
   ) {
     items {
