@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Formand",
-    "roleMember": "Medlem",
     "roleTreasurer": "Kasserer",
     "roleViceChair": "Næstformand"
   },

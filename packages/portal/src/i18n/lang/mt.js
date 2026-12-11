@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "President",
-    "roleMember": "Membru",
     "roleTreasurer": "Teżorier",
     "roleViceChair": "Viċi President"
   },

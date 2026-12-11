@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Elnök",
-    "roleMember": "Tag",
     "roleTreasurer": "Pénztáros",
     "roleViceChair": "Alelnök"
   },

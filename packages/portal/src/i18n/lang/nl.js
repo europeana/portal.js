@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Voorzitter",
-    "roleMember": "Lid",
     "roleTreasurer": "Penningmeester",
     "roleViceChair": "Vicevoorzitter"
   },

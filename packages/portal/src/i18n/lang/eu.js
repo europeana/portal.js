@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Aulkia",
-    "roleMember": "Kidea",
     "roleTreasurer": "Diruzaina",
     "roleViceChair": "Lehendakariordea"
   },

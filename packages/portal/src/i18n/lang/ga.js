@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Cathaoirleach",
-    "roleMember": "Ball",
     "roleTreasurer": "Cisteoir",
     "roleViceChair": "Leas-chathaoirleach"
   },

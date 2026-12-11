@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Esimees",
-    "roleMember": "Liige",
     "roleTreasurer": "Laekur",
     "roleViceChair": "Aseesimees"
   },
