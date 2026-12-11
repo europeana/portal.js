@@ -883,10 +883,10 @@ export default {
       "collections": "Collections",
       "educators": "For educators",
       "featureIdeas": "Feature ideas",
-      "help": "Help",
+      "help": "Help & FAQ",
       "home": "Home",
       "partners": "Partner with us",
-      "research": "For academia and research",
+      "research": "For academia & research",
       "shareYourCollections": "Share your collections",
       "stories": "Stories"
     },
@@ -1497,6 +1497,10 @@ export default {
     }
   },
   "shareWhere": "Where would you like to share this?",
+  "sideNavigation": {
+    "collections": "Using the collections",
+    "about": "About and help"
+  },
   "sideFilters": {
     "noOptions": "There are no options available to select",
     "search": "Search"
