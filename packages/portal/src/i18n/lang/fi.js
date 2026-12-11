@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Puheenjohtaja",
-    "roleMember": "Jäsen",
     "roleTreasurer": "Rahastonhoitaja",
     "roleViceChair": "Varapuheenjohtaja"
   },

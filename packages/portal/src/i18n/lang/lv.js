@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Priekšsēdētājs",
-    "roleMember": "Loceklis",
     "roleTreasurer": "Kasieris",
     "roleViceChair": "Priekšsēdētāja vietnieks"
   },

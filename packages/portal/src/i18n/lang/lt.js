@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Pirmininkas",
-    "roleMember": "Narys",
     "roleTreasurer": "Iždininkas",
     "roleViceChair": "Pirmininko pavaduotojas"
   },

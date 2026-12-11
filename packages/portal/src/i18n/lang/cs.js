@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Předseda",
-    "roleMember": "Člen",
     "roleTreasurer": "Pokladník",
     "roleViceChair": "Místopředseda"
   },

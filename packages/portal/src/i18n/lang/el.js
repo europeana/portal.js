@@ -1201,7 +1201,6 @@ export default {
   },
   "person": {
     "roleChair": "Πρόεδρος",
-    "roleMember": "Μέλος",
     "roleTreasurer": "Ταμίας",
     "roleViceChair": "Αντιπρόεδρος"
   },
