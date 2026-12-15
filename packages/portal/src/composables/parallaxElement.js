@@ -7,7 +7,9 @@ export const useParallaxElement = (elementSelector) => {
 
   const parallaxElement = () => {
     const element = getElement();
-    if (!element) return;
+    if (!element) {
+      return;
+    }
 
     // Fall back to 1 when the element has no measurable height yet (jsdom reports 0)
     const elementHeight = element.clientHeight || 1;
@@ -33,6 +35,8 @@ export const useParallaxElement = (elementSelector) => {
   onUnmounted(() => {
     window.removeEventListener('scroll', parallaxElement);
     const element = getElement();
-    if (element) element.style.transform = '';
+    if (element) {
+      element.style.transform = '';
+    }
   });
 };
