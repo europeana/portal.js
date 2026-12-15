@@ -17,13 +17,13 @@
     "Leonie Peters <leonie.peters@europeana.eu>"
   ],
   "dependencies": {
-    "@europeana/portal": "^2.41.0",
-    "axios": "^0.21.4",
-    "chalk": "^2.4.1",
-    "contentful-cli": "^4.0.11",
-    "imurmurhash": "^0.1.4",
-    "inquirer": "^8.0.0",
-    "log-update": "^4.0.0"
+    "@europeana/portal": "2.41.0",
+    "axios": "0.21.4",
+    "chalk": "2.4.2",
+    "contentful-cli": "4.0.11",
+    "imurmurhash": "0.1.4",
+    "inquirer": "8.2.7",
+    "log-update": "4.0.0"
   },
   "license": "EUPL-1.2",
   "bugs": {
