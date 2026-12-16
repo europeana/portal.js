@@ -1,0 +1,10 @@
+packages:
+  - packages/*
+  - styleguide
+allowBuilds:
+  '@parcel/watcher': true
+  bootstrap-vue: true
+  core-js: true
+  nuxt: true
+  spawn-sync: true
+  vue-inbrowser-compiler-demi: true
