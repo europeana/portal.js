@@ -11,15 +11,15 @@ the prepopulated cache content.
 ### Populate a cache
 
 To populate one cache by running its cacher:
-`npm run cache set [CACHER:NAME]`
+`pnpm run cache set [CACHER:NAME]`
 
 Alternatively, to run all known cachers:
-`npm run cache set`
+`pnpm run cache set`
 
 ### Output a cache
 
 To output one cache entry:
-`npm run cache get [LOCALE:]CACHER:NAME`
+`pnpm run cache get [LOCALE:]CACHER:NAME`
 
 NB: the `[LOCALE:]` is required if the cacher is localised (see below).
 
