@@ -6,10 +6,12 @@ ENV CHROMEDRIVER_SKIP_DOWNLOAD=true \
     GECKODRIVER_SKIP_DOWNLOAD=true \
     PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
+RUN npm install -g pnpm@latest
+
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci
+RUN pnpm ci
 
-CMD ["npm", "run", "start"]
+CMD ["pnpm", "start"]
