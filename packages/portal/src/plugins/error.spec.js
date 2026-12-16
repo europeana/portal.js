@@ -167,26 +167,6 @@ describe('@/plugins/error', () => {
       });
     });
 
-    // TODO: is this behaviour we want? if so, re-implement
-    // describe('when scope and status code do not resolve to a known code', () => {
-    //   const errorOrStatusCode = { statusCode: 400 };
-    //
-    //   it('throws the error', () => {
-    //     const wrapper = factory({
-    //       mocks: { $error: errorPlugin.handleError }
-    //     });
-    //
-    //     let error;
-    //     try {
-    //       wrapper.vm.$error(errorOrStatusCode);
-    //     } catch (e) {
-    //       error = e;
-    //     }
-    //
-    //     expect(error).toBe(errorOrStatusCode);
-    //   });
-    // });
-
     describe('when Nuxt fetch state is not pending', () => {
       const $fetchState = { pending: false };
 

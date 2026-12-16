@@ -25,7 +25,7 @@ export default {
     '<rootDir>/tmp/'
   ],
   transformIgnorePatterns: [
-    '/node_modules/(?!.*(?:\.pnpm/[^@]+@[0-9]|decamelize|swiper|ol|color-space|color-parse|color-rgba|color-name|rbush|quickselect|vue2-helpers)(?:/|$))'
+    '/node_modules/(?!.*(.pnpm/[^@]+@[0-9]|decamelize|swiper|ol|color-space|color-parse|color-rgba|color-name|rbush|quickselect|vue2-helpers)(?:/|$))'
   ],
   transform: {
     '^.+\\.(js|mjs)$': 'babel-jest',
