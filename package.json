@@ -43,6 +43,7 @@
     "jest-environment-jsdom": "29.7.0",
     "json-stable-stringify-without-jsonify": "1.0.1",
     "postcss-scss": "4.0.9",
+    "sinon": "13.0.2",
     "stylelint": "14.16.1",
     "stylelint-config-recommended-scss": "7.0.0",
     "stylelint-config-recommended-vue": "1.6.1",

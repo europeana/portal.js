@@ -136,7 +136,7 @@ describe('components/embed/EmbedGateway', () => {
         const eventlistenerStub = sinon.stub().yields();
         const modalEvent = { target: { addEventListener: eventlistenerStub,
           focus: sinon.spy() } };
-        $rootOnceStub = sinon.stub(wrapper.vm.$root, '$once').yields(modalEvent, 'cookie-modal');
+        const $rootOnceStub = sinon.stub(wrapper.vm.$root, '$once').yields(modalEvent, 'cookie-modal');
 
         wrapper.find('[data-qa="load all button"').trigger('click');
 
@@ -174,7 +174,7 @@ describe('components/embed/EmbedGateway', () => {
         const eventlistenerStub = sinon.stub().yields();
         const modalEvent = { target: { addEventListener: eventlistenerStub,
           focus: sinon.spy() } };
-        $rootOnceStub = sinon.stub(wrapper.vm.$root, '$once').yields(modalEvent, 'cookie-modal');
+        const $rootOnceStub = sinon.stub(wrapper.vm.$root, '$once').yields(modalEvent, 'cookie-modal');
 
         wrapper.find('[data-qa="view full list button"').trigger('click');
 
