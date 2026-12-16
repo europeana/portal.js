@@ -111,3 +111,6 @@ client.manifest.json
 
 # pnpm
 .local
+
+# Docker
+.docker
