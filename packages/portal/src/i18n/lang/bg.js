@@ -861,7 +861,7 @@ export default {
       "collections": "Колекции",
       "educators": "За преподаватели",
       "featureIdeas": "Идеи за функции",
-      "help": "Помощ",
+      "help": "Помощ и FAQ",
       "home": "Начало",
       "partners": "Партнирайте си с нас",
       "research": "За академични среди и изследвания",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Няма налични опции за избор",
     "search": "Търсене"
+  },
+  "sideNavigation": {
+    "about": "За нас и помощ",
+    "collections": "Използване на колекциите"
   },
   "statuses": {
     "disabled": "Деактивирано",

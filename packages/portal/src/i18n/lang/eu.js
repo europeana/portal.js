@@ -861,7 +861,7 @@ export default {
       "collections": "Bildumak",
       "educators": "Hezitzaileentzat",
       "featureIdeas": "Ezaugarrien ideiak",
-      "help": "Laguntza",
+      "help": "Laguntza eta FAQ",
       "home": "Etxea",
       "partners": "Izan zaitez gure bazkide",
       "research": "Akademia eta ikerketarako",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Ez dago aukerarik aukeratzeko",
     "search": "Bilatu"
+  },
+  "sideNavigation": {
+    "about": "Buruz eta laguntza",
+    "collections": "Bildumak erabiltzea"
   },
   "statuses": {
     "disabled": "Desgaituta",

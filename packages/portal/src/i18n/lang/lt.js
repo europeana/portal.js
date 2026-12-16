@@ -861,7 +861,7 @@ export default {
       "collections": "Kolekcijos",
       "educators": "Pedagogams",
       "featureIdeas": "Funkcijų idėjos",
-      "help": "Pagalba",
+      "help": "Pagalba ir FAQ",
       "home": "Pradžia",
       "partners": "Bendradarbiaukite su mumis",
       "research": "Akademinei bendruomenei ir tyrimams",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Nėra parinkčių, kurias būtų galima pasirinkti",
     "search": "Paieška"
+  },
+  "sideNavigation": {
+    "about": "Apie ir pagalba",
+    "collections": "Kolekcijų naudojimas"
   },
   "statuses": {
     "disabled": "Išjungta",
