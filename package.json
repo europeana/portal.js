@@ -1,10 +1,6 @@
 {
   "name": "@europeana/portal.js-monorepo",
   "private": true,
-  "workspaces": [
-    "packages/*",
-    "styleguide"
-  ],
   "scripts": {
     "analyze": "pnpm --filter @europeana/portal analyze",
     "build": "pnpm --filter @europeana/portal build",
@@ -60,7 +56,16 @@
     "Alan Sutherland <alan.sutherland@europeana.eu>"
   ],
   "engines": {
-    "node": "^24"
+    "node": "^24.0.0",
+    "pnpm": "12.24.0"
+  },
+  "packageManager": "pnpm@12.24.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.24.0",
+      "onFail": "download"
+    }
   },
   "keywords": [
     "code4lib"
