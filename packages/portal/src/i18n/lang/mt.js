@@ -861,7 +861,7 @@ export default {
       "collections": "Kollezzjonijiet",
       "educators": "Għall-edukaturi",
       "featureIdeas": "Ideat tal-karatteristiċi",
-      "help": "Għajnuna",
+      "help": "Għajnuna u FAQ",
       "home": "Paġna Ewlenija",
       "partners": "Issieħeb magħna",
       "research": "Għall-akkademja u r-riċerka",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "M'hemm l-ebda għażliet disponibbli biex tagħżel",
     "search": "Fittex"
+  },
+  "sideNavigation": {
+    "about": "Dwar u għajnuna",
+    "collections": "L-użu tal-kollezzjonijiet"
   },
   "statuses": {
     "disabled": "Diżattivat",

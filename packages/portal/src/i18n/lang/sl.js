@@ -861,7 +861,7 @@ export default {
       "collections": "Zbirke",
       "educators": "Za izobraževalce",
       "featureIdeas": "Ideje za funkcije",
-      "help": "Pomoč",
+      "help": "Pomoč in FAQ",
       "home": "Domov",
       "partners": "Postanite naš partner",
       "research": "Za akademsko in raziskovalno sfero",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Na voljo ni nobenih možnosti za izbiro",
     "search": "Išči"
+  },
+  "sideNavigation": {
+    "about": "O nas in pomoč",
+    "collections": "Uporaba zbirk"
   },
   "statuses": {
     "disabled": "Onemogočeno",

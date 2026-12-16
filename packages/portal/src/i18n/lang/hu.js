@@ -861,7 +861,7 @@ export default {
       "collections": "Gyűjtemények",
       "educators": "Oktatóknak",
       "featureIdeas": "Funkcióötletek",
-      "help": "Súgó",
+      "help": "Súgó és GYIK",
       "home": "Kezdőlap",
       "partners": "Legyen a partnerünk",
       "research": "Akadémikusok és kutatók számára",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Nincsenek választható opciók",
     "search": "Keresés"
+  },
+  "sideNavigation": {
+    "about": "Névjegy és súgó",
+    "collections": "A gyűjtemények használata"
   },
   "statuses": {
     "disabled": "Letiltva",

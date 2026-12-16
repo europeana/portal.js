@@ -861,7 +861,7 @@ export default {
       "collections": "Sbírky",
       "educators": "Pro pedagogy",
       "featureIdeas": "Nápady na funkce",
-      "help": "Pomoc",
+      "help": "Pomoc a FAQ",
       "home": "Domů",
       "partners": "Staňte se naším partnerem",
       "research": "Pro akademickou sféru a výzkum",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Nejsou k dispozici žádné možnosti k výběru",
     "search": "Vyhledat"
+  },
+  "sideNavigation": {
+    "about": "O aplikaci a nápověda",
+    "collections": "Používání sbírek"
   },
   "statuses": {
     "disabled": "Deaktivováno",

@@ -861,7 +861,7 @@ export default {
       "collections": "Sammlungen",
       "educators": "Für Lehrende",
       "featureIdeas": "Funktionsideen",
-      "help": "Hilfe",
+      "help": "Hilfe & FAQ",
       "home": "Startseite",
       "partners": "Werden Sie unser Partner",
       "research": "Für Wissenschaft und Forschung",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Es sind keine Optionen zur Auswahl verfügbar",
     "search": "Suche"
+  },
+  "sideNavigation": {
+    "about": "Über und Hilfe",
+    "collections": "Nutzung der Sammlungen"
   },
   "statuses": {
     "disabled": "Deaktiviert",

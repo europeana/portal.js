@@ -861,7 +861,7 @@ export default {
       "collections": "Collecties",
       "educators": "Voor docenten",
       "featureIdeas": "Ideeën voor functies",
-      "help": "Help",
+      "help": "Hulp en FAQ",
       "home": "Home",
       "partners": "Word onze partner",
       "research": "Voor de academische wereld en onderzoek",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Er zijn geen opties beschikbaar om te selecteren",
     "search": "Zoeken"
+  },
+  "sideNavigation": {
+    "about": "Over en help",
+    "collections": "De collecties gebruiken"
   },
   "statuses": {
     "disabled": "Uitgeschakeld",
