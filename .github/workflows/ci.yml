@@ -107,6 +107,9 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       -
+        name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      -
         name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -114,7 +117,7 @@ jobs:
           cache: "pnpm"
       -
         name: PNPM install
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       -
         name: Run eslint
         run: pnpm lint
@@ -129,6 +132,9 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       -
+        name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      -
         name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -136,7 +142,7 @@ jobs:
           cache: "pnpm"
       -
         name: PNPM install
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       -
         name: Run stylelint
         run: pnpm stylelint
@@ -151,6 +157,9 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       -
+        name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      -
         name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -158,7 +167,7 @@ jobs:
           cache: "pnpm"
       -
         name: PNPM install
-        run: pnpm install --filter @europeana/portal
+        run: pnpm install --filter @europeana/portal --frozen-lockfile
       -
         name: List cachers
         run: pnpm --filter @europeana/portal cache list
@@ -173,6 +182,9 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       -
+        name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      -
         name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -180,7 +192,7 @@ jobs:
           cache: "pnpm"
       -
         name: PNPM install
-        run: pnpm install --filter @europeana/portal
+        run: pnpm install --filter @europeana/portal --frozen-lockfile
       -
         name: Run unit tests with coverage reporting
         run: pnpm --filter @europeana/portal test:coverage:ci
