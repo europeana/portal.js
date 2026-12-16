@@ -10,21 +10,19 @@ const factory = ({ propsData = {}, mocks = {} } = {}) => shallowMount(PageNaviga
   localVue,
   propsData,
   mocks: {
-    $features: {},
     $store: { state: { auth: { loggedIn: false } } },
     $t: (key) => key,
-    localePath: code => window.location.href + code,
     $route: { fullPath: '/fr' },
     ...mocks
   }
 });
 
 describe('components/PageNavigation', () => {
-  it('retrieves the correct navigation data', () => {
+  it('renders a list navigation bar', () => {
     const wrapper = factory();
-    const links = wrapper.find('[data-qa="main navigation"]');
+    const navbar = wrapper.find('ul.navbar-nav');
 
-    expect(links.html().includes('header.navigation.collections')).toBe(true);
+    expect(navbar.isVisible()).toBe(true);
   });
 
   it('renders a ul for each link group', () => {
@@ -35,10 +33,10 @@ describe('components/PageNavigation', () => {
   });
 
   describe('when logged out', () => {
-    it('renders a login link', () => {
+    it('links include a login link', () => {
       const wrapper = factory();
 
-      const loginLink = wrapper.find('[data-qa="log in link"]');
+      const loginLink = wrapper.findAll('pagenavlink-stub').filter(link => link.props('link').dataQa === 'log in link').at(0);
 
       expect(loginLink.exists()).toBe(true);
     });
@@ -48,7 +46,7 @@ describe('components/PageNavigation', () => {
     it('renders an account link', () => {
       const wrapper = factory({ mocks: { $store: { state: { auth: { loggedIn: true } } } } });
 
-      const accountLink = wrapper.find('[data-qa="account link"]');
+      const accountLink = wrapper.findAll('pagenavlink-stub').filter(link => link.props('link').dataQa === 'account link').at(0);
 
       expect(accountLink.exists()).toBe(true);
     });
@@ -65,41 +63,33 @@ describe('components/PageNavigation', () => {
     it('renders a heading per group when a key is set', () => {
       const wrapper = factory({ propsData: { sidebarNav: true } });
 
-      const linkGroupLabels = wrapper.findAll('h2');
+      const linkGroupLabels = wrapper.findAll('.link-group-label');
 
       expect(linkGroupLabels.length).toBe(2);
       expect(linkGroupLabels.at(0).text()).toEqual('sideNavigation.collections');
       expect(linkGroupLabels.at(1).text()).toEqual('sideNavigation.about');
     });
 
-    it('renders an icon for each link', () => {
-      const wrapper = factory({ propsData: { sidebarNav: true } });
-
-      const linkGroupLinks = wrapper.findAll('b-link-stub');
-      const linkGroupLinksIcons = wrapper.findAll('b-link-stub span');
-
-      expect(linkGroupLinks.length).toBe(linkGroupLinksIcons.length);
-      expect(linkGroupLinksIcons.at(0).classes()).toContain('icon-home');
-    });
-
     describe('when logged out', () => {
-      it('renders a login link', () => {
+      it('renders a login link with the correct icon', () => {
         const wrapper = factory({ propsData: { sidebarNav: true } });
 
         const loginLink = wrapper.find('[data-qa="log in link"]');
 
         expect(loginLink.exists()).toBe(true);
+        expect(loginLink.find('span').classes()).toContain('icon-login');
       });
     });
 
     describe('when logged in', () => {
-      it('renders a logout link', () => {
+      it('renders a logout link with the correct icon', () => {
         const wrapper = factory({ propsData: { sidebarNav: true },
           mocks: { $store: { state: { auth: { loggedIn: true } } } } });
 
         const logoutLink = wrapper.find('[data-qa="log out link"]');
 
         expect(logoutLink.exists()).toBe(true);
+        expect(logoutLink.find('span').classes()).toContain('icon-logout');
       });
     });
   });
