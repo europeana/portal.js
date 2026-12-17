@@ -40,19 +40,23 @@
         </template>
       </template>
     </ul>
-    <b-button
+    <div
       v-if="sidebarNav"
-      :url="authLinks[0].url"
-      :to="authLinks[0].to"
-      :data-qa="authLinks[0].dataQa"
-      :variant="isAuthenticated ? 'outline-primary': 'primary'"
-      class="account-button mt-auto"
+      class="auth-link-wrapper fixed-bottom bg-white"
     >
-      <span
-        :class="['nav-link-icon', `icon-${authLinks[0].icon}`]"
-      />
-      {{ authLinks[0].text }}
-    </b-button>
+      <b-button
+        :url="authLinks[0].url"
+        :to="authLinks[0].to"
+        :data-qa="authLinks[0].dataQa"
+        :variant="isAuthenticated ? 'outline-primary': 'primary'"
+        class="w-100"
+      >
+        <span
+          :class="['nav-link-icon', `icon-${authLinks[0].icon}`]"
+        />
+        {{ authLinks[0].text }}
+      </b-button>
+    </div>
   </div>
 </template>
 
@@ -170,12 +174,12 @@
     }
   }
 
-  .account-button {
-    margin-left: 1rem;
-    margin-right: 1rem;
+  .auth-link-wrapper {
+    padding: 1rem;
+    z-index: 10;
 
     @media (min-width: $bp-4k) {
-      margin-left: 1.5rem;
-      margin-right: 1.5rem;    }
+      padding: 1.5rem;
+    }
   }
 </style>
