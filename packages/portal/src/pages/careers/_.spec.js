@@ -25,7 +25,11 @@ const response = (data) => ({
   }
 });
 
-const factory = ({ contentfulResponseData = pageData, data = {}, mocks = {} } = {}) => {
+const defaultData = {
+  page: pageData[0]
+};
+
+const factory = ({ contentfulResponseData = pageData, data = defaultData, mocks = {} } = {}) => {
   contentfulQueryStub.resolves(response(contentfulResponseData));
 
   return shallowMountNuxt(CareersPage, {
@@ -46,11 +50,17 @@ const factory = ({ contentfulResponseData = pageData, data = {}, mocks = {} } = 
         query: {}
       },
       $t: (key) => key,
+      $d: (date) => date,
       ...mocks
     },
     stubs: [
       'ErrorMessage',
-      'LoadingSpinner'
+      'LoadingSpinner',
+      // 'AuthoredHead',
+      'b-container',
+      'b-row',
+      'b-col',
+      'b-button'
     ]
   });
 };
@@ -165,10 +175,12 @@ describe('pages/careers/_', () => {
   });
 
   describe('template', () => {
-    it('renders the page', () => {
+    it('renders the page content after fetching', async() => {
       const wrapper = factory();
 
-      expect(wrapper.find('.page').exists()).toBe(true);
+      await wrapper.vm.fetch();
+
+      expect(wrapper.find('authoredhead-stub').exists()).toBe(true);
     });
   });
 });
