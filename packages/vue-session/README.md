@@ -13,7 +13,7 @@ created for known bots.
 
 Install the package:
 ```sh
-npm install --save @europeana/vue-session
+pnpm add --save @europeana/vue-session
 ```
 
 ## Usage

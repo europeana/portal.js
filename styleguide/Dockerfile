@@ -16,12 +16,11 @@ COPY package*.json ./
 COPY styleguide ./styleguide
 COPY packages ./packages
 
-RUN npm ci -w packages/portal
-RUN npm --prefix ./styleguide ci ./styleguide
+RUN pnpm install --filter @europeana/styleguide ...all
 
-# RUN npm run build
+# RUN pnpm run build
 
-RUN npm run styleguide:build
+RUN pnpm --filter @europeana/styleguide build
 
 
 FROM nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3

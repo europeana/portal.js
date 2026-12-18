@@ -108,3 +108,9 @@ client.manifest.json
 
 # SonarScanner output
 .scannerwork
+
+# pnpm
+.local
+
+# Docker
+.docker

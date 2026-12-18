@@ -107,17 +107,20 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       -
+        name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      -
         name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
-          cache: "npm"
+          cache: "pnpm"
       -
-        name: NPM install
-        run: npm ci --include-workspace-root
+        name: PNPM install
+        run: pnpm install --frozen-lockfile
       -
         name: Run eslint
-        run: npm run lint
+        run: pnpm lint
 
   # Run style linting on master and all PRs (including drafts)
   lint-style:
@@ -129,17 +132,20 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       -
+        name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      -
         name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
-          cache: "npm"
+          cache: "pnpm"
       -
-        name: NPM install
-        run: npm ci --include-workspace-root
+        name: PNPM install
+        run: pnpm install --frozen-lockfile
       -
         name: Run stylelint
-        run: npm run stylelint
+        run: pnpm stylelint
 
   # Verify cachers can load in Node.js on master and all PRs (including drafts)
   test-cachers:
@@ -151,17 +157,20 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       -
+        name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      -
         name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
-          cache: "npm"
+          cache: "pnpm"
       -
-        name: NPM install
-        run: npm ci --include-workspace-root -w packages/portal
+        name: PNPM install
+        run: pnpm install --frozen-lockfile
       -
         name: List cachers
-        run: npm run cache list
+        run: pnpm --filter @europeana/portal cache list
 
   # Run unit tests on master (for coverage reports), and all pull requests
   test-unit:
@@ -173,17 +182,20 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       -
+        name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      -
         name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
-          cache: "npm"
+          cache: "pnpm"
       -
-        name: NPM install
-        run: npm ci --include-workspace-root -w packages/portal
+        name: PNPM install
+        run: pnpm install --frozen-lockfile
       -
         name: Run unit tests with coverage reporting
-        run: npm run test:coverage:ci
+        run: pnpm run test:coverage:ci
       -
         name: Archive code coverage
         run: |

@@ -6,7 +6,7 @@
 
 ## Requirements
 
-1. Node.js version 24, and npm
+1. Node.js version 24, and pnpm
 2. [Contentful](https://www.contentful.com/) CMS account
 3. Redis cache
 4. PostgreSQL database
@@ -29,14 +29,14 @@ the Europeana APIs, Contentful, Redis and oAuth sections in the example .env fil
 docker-compose up
 
 # install package dependencies
-npm ci
+pnpm install
 
 # serve with hot reload at localhost:3000
-npm run dev
+pnpm dev
 
 # build for production and launch server
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 For detailed explanation on how things work, refer to [Nuxt.js docs](https://nuxtjs.org).
@@ -64,18 +64,18 @@ The app will be exposed on the host on port 8080.
 To run end-to-end tests, you will need Docker Engine and [Compose](https://docs.docker.com/compose/)
 installed and the docker service running.
 
-Run the full test suite with: `npm test`
+Run the full test suite with: `pnpm test`
 
 ### Unit tests
 
-`npm run test:unit` runs all unit tests.
+`pnpm test:unit` runs all unit tests.
 
 To run unit tests from a single file, append the full path, e.g.
-`npm run test:unit packages/portal/tests/unit/components/PageHeader.spec.js`
+`pnpm test:unit packages/portal/tests/unit/components/PageHeader.spec.js`
 
 To run unit tests from just one of the packages registered as a Jest project,
 run e.g.
-`npm run test:unit -- --selectProjects portal`
+`pnpm test:unit -- --selectProjects portal`
 
 ### End-to-end tests
 
@@ -83,18 +83,18 @@ First, create an env file for the app container, copying
 [tests/e2e/docker/app/.env.example](tests/e2e/docker/app/.env.example) to
 tests/e2e/docker/app/.env and populating with actual API keys.
 
-`npm run test:e2e` runs all end-to-end feature tests.
+`pnpm test:e2e` runs all end-to-end feature tests.
 
 To run a single end-to-end test file, append the full path, e.g.
-`npm run test:e2e tests/e2e/features/common/header.feature`
+`pnpm test:e2e tests/e2e/features/common/header.feature`
 
 If you have modified app files and want to re-run e2e tests, you will need to first
-rebuild the generated Docker images in the test stack, with `npm run test:stack:rebuild`
+rebuild the generated Docker images in the test stack, with `pnpm test:stack:rebuild`
 
 ### Visual tests
 
 Ensure that you have set a [Percy](https://percy.io) token as `PERCY_TOKEN` in
-tests/e2e/docker/nightwatch-visual/.env, then run `npm run test:visual`.
+tests/e2e/docker/nightwatch-visual/.env, then run `pnpm test:visual`.
 
 ## Versioning
 
