@@ -167,7 +167,7 @@ jobs:
           cache: "pnpm"
       -
         name: PNPM install
-        run: pnpm install --filter @europeana/portal --frozen-lockfile
+        run: pnpm install --frozen-lockfile
       -
         name: List cachers
         run: pnpm --filter @europeana/portal cache list
@@ -192,10 +192,10 @@ jobs:
           cache: "pnpm"
       -
         name: PNPM install
-        run: pnpm install --filter @europeana/portal --frozen-lockfile
+        run: pnpm install --frozen-lockfile
       -
         name: Run unit tests with coverage reporting
-        run: pnpm --filter @europeana/portal test:coverage:ci
+        run: pnpm run test:coverage:ci
       -
         name: Archive code coverage
         run: |
