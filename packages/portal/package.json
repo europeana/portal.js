@@ -69,7 +69,7 @@
     "vuex": "^3.6.2"
   },
   "devDependencies": {
-    "@babel/plugin-transform-logical-assignment-operators": "7.29.7",
+    "@babel/plugin-transform-logical-assignment-operators": "7.29.17",
     "@europeana/style": "^2.41.0",
     "@vue-a11y/announcer": "2.1.0",
     "css-loader": "4.3.0",
