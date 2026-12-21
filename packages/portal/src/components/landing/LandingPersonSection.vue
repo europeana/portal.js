@@ -4,6 +4,7 @@
     class="person-section-container"
   >
     <PersonSection
+      :identifier="section.identifier"
       :title="section.headline"
       :title-tag="titleTag"
       :description="section.text"
@@ -38,39 +39,25 @@
 
     data() {
       return {
-        fetchedPersonEntries: []
+        people: []
       };
     },
 
     async fetch() {
-      if (this.section.hasPartCollection.total > this.section.hasPartCollection.items.length) {
+      let people = this.section.hasPartCollection?.items;
+
+      if (!people) {
         const variables = {
           identifier: this.section.identifier,
           locale: this.$i18n.localeProperties.iso,
-          preview: this.$route.query?.mode === 'preview',
-          skip: this.section.hasPartCollection.items.length
+          preview: this.$route.query?.mode === 'preview'
         };
 
         const response = await this.$contentful.query(peopleByGroupGraphql, variables);
-        this.fetchedPersonEntries = response?.data?.personGroupCollection?.items?.[0]?.hasPartCollection?.items || [];
-        // TODO: error handling?
+        people = response?.data?.personGroupCollection?.items?.[0]?.hasPartCollection?.items || [];
       }
-    },
 
-    fetchOnServer: false,
-
-    computed: {
-      providedPersonEntries() {
-        return this.section.hasPartCollection?.items || [];
-      },
-      people() {
-        return this.providedPersonEntries.concat(this.fetchedPersonEntries)
-          .filter(Boolean)
-          .map((person) => ({
-            ...person,
-            label: person.label || (this.section.identifier === 'Staff' ? person.title : null)
-          }));
-      }
+      this.people = people;
     }
   };
 </script>
