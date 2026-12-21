@@ -8,3 +8,10 @@ allowBuilds:
   nuxt: true
   spawn-sync: true
   vue-inbrowser-compiler-demi: true
+
+# Pin ESM-only packages to compatible versions for stylelint@14 (CommonJS)
+# These packages switched to ESM in v2+, requiring stylelint >= 16
+overrides:
+  stylelint-config-html: '1.1.0'
+  postcss-html: '1.7.0'
+  stylelint-config-recommended: '9.0.0'
