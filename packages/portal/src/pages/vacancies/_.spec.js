@@ -2,7 +2,7 @@ import { createLocalVue } from '@vue/test-utils';
 import { shallowMountNuxt } from '@test/utils.js';
 import sinon from 'sinon';
 
-import CareersPage from '@/pages/careers/_';
+import VacanciesPage from '@/pages/vacancies/_';
 
 const localVue = createLocalVue();
 
@@ -32,7 +32,7 @@ const defaultData = {
 const factory = ({ contentfulResponseData = pageData, data = defaultData, mocks = {} } = {}) => {
   contentfulQueryStub.resolves(response(contentfulResponseData));
 
-  return shallowMountNuxt(CareersPage, {
+  return shallowMountNuxt(VacanciesPage, {
     localVue,
     data() {
       return {
@@ -65,7 +65,7 @@ const factory = ({ contentfulResponseData = pageData, data = defaultData, mocks 
   });
 };
 
-describe('pages/careers/_', () => {
+describe('pages/vacancies/_', () => {
   afterEach(() => {
     sinon.resetHistory();
     sinon.resetBehavior();
