@@ -36,28 +36,77 @@ const factory = (propsData) => shallowMountNuxt(LandingPersonSection, {
       query: {}
     }
   },
-  stubs: ['b-container']
+  stubs: {
+    'b-container': true,
+    'PersonSection': {
+      props: {
+        people: {
+          type: Array,
+          required: true
+        }
+      },
+      template: `
+        <ul>
+          <li
+            v-for="(person, index) in people"
+            :key="index"
+          >
+            <span class="name">{{ person.name }}</span>
+            <span class="label">{{ person.label }}</span>
+          </li>
+        </ul>
+      `
+    }
+  }
 });
 
 describe('components/landing/LandingPersonSection', () => {
+  afterEach(sinon.resetHistory);
+  afterAll(sinon.reset);
+
   describe('with all the people for the section passed in the props data', () => {
     it('displays the person section', () => {
-      const wrapper = factory({ section: { identifier: 'sectionID', '__typename': 'PersonGroup', hasPartCollection: { total: 1, items: [{ name: 'first' }] } } });
+      const propsData = { section: { identifier: 'sectionID', '__typename': 'PersonGroup', hasPartCollection: { total: 1, items: [{ name: 'first' }] } } };
+      const wrapper = factory(propsData);
 
-      const stubedSection = wrapper.find('.person-section-container');
+      const stubbedSection = wrapper.find('.person-section-container');
 
-      expect(stubedSection.exists()).toBe(true);
+      expect(contentfulQueryStub.called).toBe(false);
+      expect(stubbedSection.exists()).toBe(true);
     });
   });
 
   describe('when additional people need to be fetched', () => {
     it('fetches the extra people from contentful', async() => {
-      const wrapper = factory({ section: { identifier: 'sectionID',  '__typename': 'PersonGroup', hasPartCollection: { total: 2, items: [{ name: 'first' }] } } });
+      const propsData = { section: { identifier: 'sectionID', hasPartCollection: { total: 2, items: [{ name: 'first' }] } } };
+      const wrapper = factory(propsData);
 
-      const stubedSection = wrapper.find('.person-section-container');
+      const stubbedSection = wrapper.find('.person-section-container');
       await wrapper.vm.fetch();
       expect(contentfulQueryStub.calledWith(sinon.match.object, { identifier: 'sectionID', locale: 'en-GB', preview: false, skip: 1 })).toBe(true);
-      expect(stubedSection.exists()).toBe(true);
+      expect(stubbedSection.exists()).toBe(true);
+    });
+  });
+
+  describe('when displaying the Staff section', () => {
+    it('supplies the job title as label', async() => {
+      const propsData = { section: { identifier: 'Staff', hasPartCollection: { total: 1, items: [{ title: 'Manager' }] } } };
+      const wrapper = factory(propsData);
+
+      const labelSpan = wrapper.find('.person-section-container span.label');
+
+      expect(labelSpan.text()).toBe('Manager');
+    });
+  });
+
+  describe('when displaying a section other than Staff', () => {
+    it('does not supply the job title as label', async() => {
+      const propsData = { section: { identifier: 'EAF Steering Group', hasPartCollection: { total: 1, items: [{ title: 'Manager' }] } } };
+      const wrapper = factory(propsData);
+
+      const labelSpan = wrapper.find('.person-section-container span.label');
+
+      expect(labelSpan.text()).toBe('');
     });
   });
 });
