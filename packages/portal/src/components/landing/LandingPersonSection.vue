@@ -38,7 +38,7 @@
 
     data() {
       return {
-        people: this.section.hasPartCollection?.items.filter(Boolean)
+        fetchedPersonEntries: []
       };
     },
 
@@ -51,13 +51,25 @@
           skip: this.section.hasPartCollection.items.length
         };
 
-        const additionalPeople = await this.$contentful.query(peopleByGroupGraphql, variables);
-
-        this.people = [
-          this.section.hasPartCollection?.items,
-          additionalPeople?.data?.personGroupCollection?.items?.[0]?.hasPartCollection?.items
-        ].flat().filter(Boolean);
+        const response = await this.$contentful.query(peopleByGroupGraphql, variables);
+        this.fetchedPersonEntries = response?.data?.personGroupCollection?.items?.[0]?.hasPartCollection?.items || [];
         // TODO: error handling?
+      }
+    },
+
+    fetchOnServer: false,
+
+    computed: {
+      providedPersonEntries() {
+        return this.section.hasPartCollection?.items || [];
+      },
+      people() {
+        return this.providedPersonEntries.concat(this.fetchedPersonEntries)
+          .filter(Boolean)
+          .map((person) => ({
+            ...person,
+            label: this.section.identifier === 'Staff' ? person.title : null
+          }));
       }
     }
   };
