@@ -12,6 +12,6 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN pnpm ci
+RUN pnpm install
 
 CMD ["pnpm", "start"]
