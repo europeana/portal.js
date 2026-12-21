@@ -1,0 +1,44 @@
+#import "../fragments/imageFields.graphql"
+#import "../fragments/imageWithAttributionFields.graphql"
+
+query JobPostingPage(
+  $identifier: String!
+  $locale: String!
+  $preview: Boolean = false
+) {
+  jobPostingCollection(
+    preview: $preview
+    locale: $locale
+    where: {
+      identifier: $identifier
+    }
+    limit: 1
+  ) {
+    items {
+      identifier
+      title
+      description
+      image {
+        ...imageFields
+      }
+      employmentType
+      baseSalary
+      primaryImageOfPage {
+        ...imageWithAttributionFields
+      }
+      datePosted
+      validThrough
+      jobLocation
+      hasPartCollection(limit: 40) {
+        total
+        items {
+          __typename
+          ... on ContentTypeRichText {
+            headline
+            text
+          }
+        }
+      }
+    }
+  }
+}

@@ -1538,6 +1538,14 @@ export default {
     "description": "Browse by theme",
     "themes": "Themes"
   },
+  "vacancy": {
+    "applicationDeadline": "Application deadline",
+    "eur": "EUR",
+    "location": "Location",
+    "type": "Position type",
+    "vacancy": "Vacancy",
+    "vacancyPosted": "Vacancy posted"
+  },
   "views": {
     "count": "{count} view | {count} views"
   },

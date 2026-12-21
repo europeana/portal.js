@@ -26,12 +26,14 @@
             >
               {{ title }}
             </h1>
-            <p
-              v-if="subtitle || description"
-              class="subtitle mb-2"
-            >
-              {{ subtitle || description }}
-            </p>
+            <slot name="description">
+              <p
+                v-if="subtitle || description"
+                class="subtitle mb-2"
+              >
+                {{ subtitle || description }}
+              </p>
+            </slot>
           </div>
         </article>
       </b-col>
