@@ -68,7 +68,7 @@
           .filter(Boolean)
           .map((person) => ({
             ...person,
-            label: this.section.identifier === 'Staff' ? person.title : null
+            label: person.label || (this.section.identifier === 'Staff' ? person.title : null)
           }));
       }
     }

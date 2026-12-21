@@ -88,25 +88,53 @@ describe('components/landing/LandingPersonSection', () => {
     });
   });
 
-  describe('when displaying the Staff section', () => {
-    it('supplies the job title as label', async() => {
-      const propsData = { section: { identifier: 'Staff', hasPartCollection: { total: 1, items: [{ title: 'Manager' }] } } };
-      const wrapper = factory(propsData);
+  describe('label', () => {
+    describe('when present on person entry', () => {
+      describe('when displaying the Staff section', () => {
+        it('is used', () => {
+          const propsData = { section: { identifier: 'Staff', hasPartCollection: { total: 1, items: [{ title: 'Manager', label: 'Chair' }] } } };
+          const wrapper = factory(propsData);
 
-      const labelSpan = wrapper.find('.person-section-container span.label');
+          const labelSpan = wrapper.find('.person-section-container span.label');
 
-      expect(labelSpan.text()).toBe('Manager');
+          expect(labelSpan.text()).toBe('Chair');
+        });
+      });
+
+      describe('when displaying a section other than Staff', () => {
+        it('is used', () => {
+          const propsData = { section: { identifier: 'EAF Steering Group', hasPartCollection: { total: 1, items: [{ title: 'Manager', label: 'Chair' }] } } };
+          const wrapper = factory(propsData);
+
+          const labelSpan = wrapper.find('.person-section-container span.label');
+
+          expect(labelSpan.text()).toBe('Chair');
+        });
+      });
     });
-  });
 
-  describe('when displaying a section other than Staff', () => {
-    it('does not supply the job title as label', async() => {
-      const propsData = { section: { identifier: 'EAF Steering Group', hasPartCollection: { total: 1, items: [{ title: 'Manager' }] } } };
-      const wrapper = factory(propsData);
+    describe('when not present on person entry', () => {
+      describe('when displaying the Staff section', () => {
+        it('supplies the job title as label', () => {
+          const propsData = { section: { identifier: 'Staff', hasPartCollection: { total: 1, items: [{ title: 'Manager' }] } } };
+          const wrapper = factory(propsData);
 
-      const labelSpan = wrapper.find('.person-section-container span.label');
+          const labelSpan = wrapper.find('.person-section-container span.label');
 
-      expect(labelSpan.text()).toBe('');
+          expect(labelSpan.text()).toBe('Manager');
+        });
+      });
+
+      describe('when displaying a section other than Staff', () => {
+        it('does not supply the job title as label', () => {
+          const propsData = { section: { identifier: 'EAF Steering Group', hasPartCollection: { total: 1, items: [{ title: 'Manager' }] } } };
+          const wrapper = factory(propsData);
+
+          const labelSpan = wrapper.find('.person-section-container span.label');
+
+          expect(labelSpan.text()).toBe('');
+        });
+      });
     });
   });
 });
