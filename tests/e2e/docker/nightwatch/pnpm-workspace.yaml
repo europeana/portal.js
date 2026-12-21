@@ -1,0 +1,5 @@
+allowBuilds:
+  '@percy/core': false
+  core-js-pure: false
+  es5-ext: false
+  protobufjs: false

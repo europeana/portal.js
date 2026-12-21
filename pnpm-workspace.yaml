@@ -3,9 +3,13 @@ packages:
   - styleguide
 allowBuilds:
   '@parcel/watcher': true
+  '@percy/core': true
   bootstrap-vue: true
   core-js: true
+  core-js-pure: true
+  es5-ext: true
   nuxt: true
+  protobufjs: true
   spawn-sync: true
   vue-inbrowser-compiler-demi: true
 
