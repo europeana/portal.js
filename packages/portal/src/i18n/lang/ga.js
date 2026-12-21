@@ -861,7 +861,7 @@ export default {
       "collections": "Bailiúcháin",
       "educators": "D'Oideachasóirí",
       "featureIdeas": "Smaointe gné",
-      "help": "Cabhair",
+      "help": "Cabhair agus FAQ",
       "home": "Baile",
       "partners": "Bí i gcomhpháirt linn",
       "research": "Do lucht acadúil agus taighde",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Níl aon roghanna ar fáil le roghnú",
     "search": "Cuardaigh"
+  },
+  "sideNavigation": {
+    "about": "Maidir leis seo agus cabhair",
+    "collections": "Na bailiúcháin a úsáid"
   },
   "statuses": {
     "disabled": "Díchumasaithe",

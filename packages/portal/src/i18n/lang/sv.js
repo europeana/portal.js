@@ -861,7 +861,7 @@ export default {
       "collections": "Samlingar",
       "educators": "För pedagoger",
       "featureIdeas": "Idéer för funktioner",
-      "help": "Hjälp",
+      "help": "Hjälp och FAQ",
       "home": "Hem",
       "partners": "Samarbeta med oss",
       "research": "För akademi och forskning",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Det finns inga tillgängliga alternativ att välja",
     "search": "Sök"
+  },
+  "sideNavigation": {
+    "about": "Om och hjälp",
+    "collections": "Använda samlingarna"
   },
   "statuses": {
     "disabled": "Inaktiverad",

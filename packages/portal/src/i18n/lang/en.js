@@ -883,10 +883,10 @@ export default {
       "collections": "Collections",
       "educators": "For educators",
       "featureIdeas": "Feature ideas",
-      "help": "Help",
+      "help": "Help & FAQ",
       "home": "Home",
       "partners": "Partner with us",
-      "research": "For academia and research",
+      "research": "For academia & research",
       "shareYourCollections": "Share your collections",
       "stories": "Stories"
     },
@@ -1501,6 +1501,10 @@ export default {
     "noOptions": "There are no options available to select",
     "search": "Search"
   },
+  "sideNavigation": {
+    "about": "About and help",
+    "collections": "Using the collections"
+  },
   "statuses": {
     "disabled": "Disabled",
     "liked": "Liked",
@@ -1533,6 +1537,14 @@ export default {
   "themes": {
     "description": "Browse by theme",
     "themes": "Themes"
+  },
+  "vacancy": {
+    "applicationDeadline": "Application deadline",
+    "eur": "EUR",
+    "location": "Location",
+    "type": "Position type",
+    "vacancy": "Vacancy",
+    "vacancyPosted": "Vacancy posted"
   },
   "views": {
     "count": "{count} view | {count} views"

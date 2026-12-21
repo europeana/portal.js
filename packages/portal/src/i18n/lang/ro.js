@@ -861,7 +861,7 @@ export default {
       "collections": "Colecții",
       "educators": "Pentru educatori",
       "featureIdeas": "Idei de caracteristici",
-      "help": "Help",
+      "help": "Ajutor și FAQ",
       "home": "Acasă",
       "partners": "Parteneriat cu noi",
       "research": "Pentru mediul academic și cercetare",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Nu există opțiuni disponibile de selectat",
     "search": "Căutare"
+  },
+  "sideNavigation": {
+    "about": "Despre și ajutor",
+    "collections": "Utilizarea colecțiilor"
   },
   "statuses": {
     "disabled": "Dezactivat",

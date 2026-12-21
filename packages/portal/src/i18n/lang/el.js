@@ -861,7 +861,7 @@ export default {
       "collections": "Συλλογές",
       "educators": "Για εκπαιδευτικούς",
       "featureIdeas": "Ιδέες χαρακτηριστικών",
-      "help": "Βοήθεια",
+      "help": "Βοήθεια και FAQ",
       "home": "Αρχική",
       "partners": "Συνεργαστείτε μαζί μας",
       "research": "Για τον ακαδημαϊκό χώρο και την έρευνα",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Δεν υπάρχουν διαθέσιμες επιλογές",
     "search": "Αναζήτηση"
+  },
+  "sideNavigation": {
+    "about": "Σχετικά και βοήθεια",
+    "collections": "Χρήση των συλλογών"
   },
   "statuses": {
     "disabled": "Απενεργοποιημένο",

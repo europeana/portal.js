@@ -40,24 +40,30 @@ const factory = (propsData) => shallowMountNuxt(LandingPersonSection, {
 });
 
 describe('components/landing/LandingPersonSection', () => {
+  afterEach(sinon.resetHistory);
+  afterAll(sinon.reset);
+
   describe('with all the people for the section passed in the props data', () => {
     it('displays the person section', () => {
-      const wrapper = factory({ section: { identifier: 'sectionID', '__typename': 'PersonGroup', hasPartCollection: { total: 1, items: [{ name: 'first' }] } } });
+      const propsData = { section: { identifier: 'sectionID', '__typename': 'PersonGroup', hasPartCollection: { items: [{ name: 'first' }] } } };
+      const wrapper = factory(propsData);
 
-      const stubedSection = wrapper.find('.person-section-container');
+      const stubbedSection = wrapper.find('.person-section-container');
 
-      expect(stubedSection.exists()).toBe(true);
+      expect(contentfulQueryStub.called).toBe(false);
+      expect(stubbedSection.exists()).toBe(true);
     });
   });
 
   describe('when additional people need to be fetched', () => {
     it('fetches the extra people from contentful', async() => {
-      const wrapper = factory({ section: { identifier: 'sectionID',  '__typename': 'PersonGroup', hasPartCollection: { total: 2, items: [{ name: 'first' }] } } });
+      const propsData = { section: { identifier: 'sectionID' } };
+      const wrapper = factory(propsData);
 
-      const stubedSection = wrapper.find('.person-section-container');
+      const stubbedSection = wrapper.find('.person-section-container');
       await wrapper.vm.fetch();
-      expect(contentfulQueryStub.calledWith(sinon.match.object, { identifier: 'sectionID', locale: 'en-GB', preview: false, skip: 1 })).toBe(true);
-      expect(stubedSection.exists()).toBe(true);
+      expect(contentfulQueryStub.calledWith(sinon.match.object, { identifier: 'sectionID', locale: 'en-GB', preview: false })).toBe(true);
+      expect(stubbedSection.exists()).toBe(true);
     });
   });
 });

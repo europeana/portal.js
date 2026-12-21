@@ -861,7 +861,7 @@ export default {
       "collections": "Coleções",
       "educators": "Para educadores",
       "featureIdeas": "Ideias de recursos",
-      "help": "Ajuda",
+      "help": "Ajuda e FAQ",
       "home": "Início",
       "partners": "Seja nosso parceiro",
       "research": "Para o meio académico e a investigação",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Não há opções disponíveis para selecionar",
     "search": "Procurar"
+  },
+  "sideNavigation": {
+    "about": "Sobre e ajuda",
+    "collections": "Utilizar as coleções"
   },
   "statuses": {
     "disabled": "Desativado",

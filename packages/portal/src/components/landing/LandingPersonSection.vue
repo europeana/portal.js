@@ -4,6 +4,7 @@
     class="person-section-container"
   >
     <PersonSection
+      :identifier="section.identifier"
       :title="section.headline"
       :title-tag="titleTag"
       :description="section.text"
@@ -38,27 +39,25 @@
 
     data() {
       return {
-        people: this.section.hasPartCollection?.items.filter(Boolean)
+        people: []
       };
     },
 
     async fetch() {
-      if (this.section.hasPartCollection.total > this.section.hasPartCollection.items.length) {
+      let people = this.section.hasPartCollection?.items;
+
+      if (!people) {
         const variables = {
           identifier: this.section.identifier,
           locale: this.$i18n.localeProperties.iso,
-          preview: this.$route.query?.mode === 'preview',
-          skip: this.section.hasPartCollection.items.length
+          preview: this.$route.query?.mode === 'preview'
         };
 
-        const additionalPeople = await this.$contentful.query(peopleByGroupGraphql, variables);
-
-        this.people = [
-          this.section.hasPartCollection?.items,
-          additionalPeople?.data?.personGroupCollection?.items?.[0]?.hasPartCollection?.items
-        ].flat().filter(Boolean);
-        // TODO: error handling?
+        const response = await this.$contentful.query(peopleByGroupGraphql, variables);
+        people = response?.data?.personGroupCollection?.items?.[0]?.hasPartCollection?.items || [];
       }
+
+      this.people = people;
     }
   };
 </script>

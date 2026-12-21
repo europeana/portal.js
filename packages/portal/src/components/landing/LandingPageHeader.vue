@@ -111,6 +111,7 @@
   ::v-deep .b-sidebar-backdrop.bg-black {
     background-color: rgb(0 0 0);
     opacity: 0.7;
+    width: 100%;
   }
 
   ::v-deep #sidebar {

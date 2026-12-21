@@ -861,7 +861,7 @@ export default {
       "collections": "Kogud",
       "educators": "Haridustöötajatele",
       "featureIdeas": "Funktsiooni ideed",
-      "help": "Abimaterjal",
+      "help": "Abi ja FAQ",
       "home": "Avaleht",
       "partners": "Tee meiega koostööd",
       "research": "Akadeemilisele ja teadustööle",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Valimiseks pole valikuid",
     "search": "Otsing"
+  },
+  "sideNavigation": {
+    "about": "Teave ja abi",
+    "collections": "Kogumike kasutamine"
   },
   "statuses": {
     "disabled": "Keelatud",

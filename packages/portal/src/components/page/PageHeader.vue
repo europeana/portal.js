@@ -1,108 +1,112 @@
 <template>
-  <header
-    id="header"
-    v-visible-on-scroll
-    class="container-fluid m-0 show xxl-page"
-    role="banner"
-    :aria-label="$t('header.europeanaHome')"
-    data-qa="header"
-  >
-    <div
-      class="header-navbar d-flex justify-content-between flex-wrap"
+  <div>
+    <header
+      id="header"
+      v-visible-on-scroll
+      class="container-fluid m-0 show xxl-page"
+      role="banner"
+      :aria-label="$t('header.europeanaHome')"
+      data-qa="header"
     >
-      <b-button
-        v-b-toggle.sidebar
-        variant="light-flat"
-        class="navbar-toggle collapsed button-icon-only flex-column align-self-center ml-3"
-        :aria-label="$t('header.showSidebar')"
-        data-qa="hamburger button"
+      <div
+        class="header-navbar d-flex justify-content-between flex-wrap"
       >
-        <span class="icon icon-menu" />
-      </b-button>
-      <SmartLink
-        :destination="{ name: 'index' }"
-        class="logo d-inline-flex"
-      >
-        <img
-          :src="logoSrc"
-          :alt="$t('homeLinkAlt')"
-          data-qa="logo"
-        >
-      </SmartLink>
-      <b-navbar
-        class="align-items-center flex-row d-flex p-0"
-        role="navigation"
-      >
-        <PageNavigation
-          class="d-none d-lg-flex"
-          data-qa="top navigation"
-        />
         <b-button
-          id="show-search-button"
-          data-qa="show search button"
-          class="show-search-button button-icon-only icon-search ml-lg-3 mr-3"
-          :class="{ 'query-applied': hasQuery }"
+          v-b-toggle.sidebar
           variant="light-flat"
-          :aria-label="$t('search.title')"
-          @click="toggleSearchBar"
-        />
-        <SearchSidebarToggleButton />
-      </b-navbar>
-      <b-sidebar
-        id="sidebar"
-        bg-variant="white"
-        no-header
-        backdrop
-        backdrop-variant="black"
-        :aria-label="$t('header.sideNavigation')"
-        lazy
-      >
-        <b-navbar
-          class="sidebar-nav align-items-start flex-column p-0 pb-4"
-          role="navigation"
-          data-qa="sidebar navigation"
+          class="navbar-toggle collapsed button-icon-only flex-column align-self-center ml-3"
+          :aria-label="$t('header.showSidebar')"
+          data-qa="hamburger button"
         >
-          <div class="sidebar-header w-100 d-flex align-items-center pl-3">
-            <b-button
-              v-b-toggle.sidebar
-              data-qa="close menu button"
-              class="button-icon-only icon-clear"
-              variant="light-flat"
-              :aria-label="$t('header.closeSidebar')"
-            />
-            <SmartLink
-              :destination="{ name: 'index' }"
-              class="logo pl-4 pr-2"
-            >
-              <img
-                :src="logoSrc"
-                :alt="$t('homeLinkAlt')"
-                width="153"
-                height="32"
-                class="mw-100"
-                data-qa="logo"
-              >
-            </SmartLink>
-          </div>
+          <span class="icon icon-menu" />
+        </b-button>
+        <SmartLink
+          :destination="{ name: 'index' }"
+          class="logo d-inline-flex"
+        >
+          <img
+            :src="logoSrc"
+            :alt="$t('homeLinkAlt')"
+            data-qa="logo"
+          >
+        </SmartLink>
+        <b-navbar
+          class="align-items-center flex-row d-flex p-0"
+          role="navigation"
+        >
           <PageNavigation
-            sidebar-nav
+            class="d-none d-lg-flex"
+            data-qa="top navigation"
           />
-          <div />
+          <b-button
+            id="show-search-button"
+            data-qa="show search button"
+            class="show-search-button button-icon-only icon-search ml-lg-3 mr-3"
+            :class="{ 'query-applied': hasQuery }"
+            variant="light-flat"
+            :aria-label="$t('search.title')"
+            @click="toggleSearchBar"
+          />
+          <SearchSidebarToggleButton />
         </b-navbar>
-      </b-sidebar>
-    </div>
-    <div
-      v-if="showSearchBar"
-      class="search-bar d-flex justify-content-center"
-      data-qa="search form wrapper"
+      </div>
+      <div
+        v-if="showSearchBar"
+        class="search-bar d-flex justify-content-center"
+        data-qa="search form wrapper"
+      >
+        <SearchForm
+          parent="page-header"
+          :show="showSearchBar"
+          :hidable-form="true"
+        />
+      </div>
+    </header>
+    <b-sidebar
+      id="sidebar"
+      bg-variant="white"
+      no-header
+      backdrop
+      backdrop-variant="black"
+      :aria-label="$t('header.sideNavigation')"
+      lazy
     >
-      <SearchForm
-        parent="page-header"
-        :show="showSearchBar"
-        :hidable-form="true"
-      />
-    </div>
-  </header>
+      <b-navbar
+        class="sidebar-nav align-items-start flex-column"
+        role="navigation"
+        :aria-label="$t('header.sideNavigation')"
+        data-qa="sidebar navigation"
+      >
+        <div class="sidebar-header w-100 d-flex align-items-center pl-3">
+          <b-button
+            v-b-toggle.sidebar
+            data-qa="close menu button"
+            class="button-icon-only icon-clear"
+            variant="light-flat"
+            :aria-label="$t('header.closeSidebar')"
+          />
+          <SmartLink
+            :destination="{ name: 'index' }"
+            class="logo pl-4 pr-2"
+          >
+            <img
+              :src="logoSrc"
+              :alt="$t('homeLinkAlt')"
+              width="153"
+              height="32"
+              class="mw-100"
+              data-qa="logo"
+            >
+          </SmartLink>
+        </div>
+        <PageNavigation
+          sidebar-nav
+          class="d-flex flex-column flex-grow-1"
+        />
+        <div />
+      </b-navbar>
+    </b-sidebar>
+  </div>
 </template>
 
 <script>
@@ -157,11 +161,11 @@
   ::v-deep .b-sidebar-backdrop.bg-black {
     background-color: rgb(0 0 0);
     opacity: 0.7;
+    width: 100%;
   }
 
   ::v-deep #sidebar {
     width: 16rem;
-    max-height: 100vh;
     transition: $standard-transition; // fixes header appear/disappear
 
     @media (min-width: $bp-4k) {
@@ -257,15 +261,6 @@
   }
 
   .navbar {
-    @media (min-width: $bp-large) {
-      position: relative;
-      display: flex;
-      height: auto;
-      left: initial;
-      top: initial;
-      width: auto;
-      padding: 0;
-    }
 
     .navbar-nav {
       @media (min-width: $bp-large) {
@@ -276,17 +271,23 @@
     }
 
     &.sidebar-nav {
+      padding: 0 0 1rem;
+      min-height: 100%;
+
+      @media (min-width: $bp-4k) {
+        padding-bottom: 1.5rem;
+      }
       .logo {
         min-width: auto;
       }
 
-      .navbar-nav {
+      ::v-deep .navbar-nav {
         flex-direction: column;
         width: 100%;
-        padding: 0.25rem 0.5rem 0;
+        padding: 0.75rem 0.5rem 4rem;
 
         @media (min-width: $bp-4k) {
-          padding: 0.375rem 0.75rem 0;
+          padding: calc(1.5 * 0.75rem) 0.75rem calc(1.5 * 4rem);
         }
       }
     }

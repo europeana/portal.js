@@ -861,7 +861,7 @@ export default {
       "collections": "Kokoelmat",
       "educators": "Kasvattajille",
       "featureIdeas": "Ominaisuus Ideoita",
-      "help": "Apua",
+      "help": "Ohjeet ja FAQ",
       "home": "Etusivu",
       "partners": "Ryhdy kumppaniksemme",
       "research": "Akateemiseen käyttöön ja tutkimukseen",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Valittavissa ei ole vaihtoehtoja",
     "search": "Hae"
+  },
+  "sideNavigation": {
+    "about": "Tietoja ja ohjeita",
+    "collections": "Kokoelmien käyttö"
   },
   "statuses": {
     "disabled": "Poistettu käytöstä",

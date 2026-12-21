@@ -861,7 +861,7 @@ export default {
       "collections": "Kolekcijas",
       "educators": "Izglītotājiem",
       "featureIdeas": "Funkciju idejas",
-      "help": "Palīdzība",
+      "help": "Palīdzība un FAQ",
       "home": "Sākumlapa",
       "partners": "Sadarbojieties ar mums",
       "research": "Akadēmijai un pētniecībai",
@@ -1465,6 +1465,10 @@ export default {
   "sideFilters": {
     "noOptions": "Nav pieejamas opcijas , lai atlasītu",
     "search": "Meklēt"
+  },
+  "sideNavigation": {
+    "about": "Par lietotni un palīdzība",
+    "collections": "Kolekciju izmantošana"
   },
   "statuses": {
     "disabled": "Atspējots",
