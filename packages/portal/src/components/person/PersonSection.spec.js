@@ -4,6 +4,7 @@ import PersonSection from '@/components/person/PersonSection.vue';
 const localVue = createLocalVue();
 
 const testProps = {
+  identifier: 'Staff',
   people: [
     {
       image: {
@@ -19,6 +20,10 @@ const testProps = {
       title: 'job title',
       role: 'roleChair',
       label: 'Chair'
+    },
+    {
+      name: 'A senior person',
+      title: 'Manager'
     }
   ],
   title: 'example title',
@@ -45,13 +50,15 @@ describe('components/content/PersonSection', () => {
     const wrapper = factory();
 
     const cards = wrapper.findAll('personcard-stub');
-    expect(cards.length).toEqual(2);
+
+    expect(cards.length).toEqual(3);
   });
 
   it('allows overwriting the title element type', () => {
     const wrapper = factory({ ...testProps, titleTag: 'h4' });
 
     const titleElement = wrapper.findAll('h4');
+
     expect(titleElement.exists()).toEqual(true);
   });
 
@@ -60,7 +67,18 @@ describe('components/content/PersonSection', () => {
       const wrapper = factory();
 
       const cards = wrapper.findAll('personcard-stub');
+
       expect(cards.at(1).attributes('label')).toEqual('Chair');
+    });
+  });
+
+  describe('when person has no label but this is Staff section', () => {
+    it('renders title as label', () => {
+      const wrapper = factory();
+
+      const cards = wrapper.findAll('personcard-stub');
+
+      expect(cards.at(2).attributes('label')).toEqual('Manager');
     });
   });
 });

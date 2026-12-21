@@ -29,7 +29,7 @@
         class="person-card col"
         :image="person.image"
         :name="person.name"
-        :label="person.label"
+        :label="personLabel(person)"
         :email="person.email"
         :website="person.linkedInUrl"
         :show-contact-buttons="showContactButtons"
@@ -47,6 +47,10 @@
       PersonCard
     },
     props: {
+      identifier: {
+        type: String,
+        default: null
+      },
       /**
        * Title for display as heading
        */
@@ -86,7 +90,17 @@
     },
 
     methods: {
-      parseMarkdown
+      parseMarkdown,
+
+      personLabel(person) {
+        let label = person.label;
+
+        if (!label && (this.identifier === 'Staff')) {
+          label = person.title;
+        }
+
+        return label;
+      }
     }
   };
 </script>
