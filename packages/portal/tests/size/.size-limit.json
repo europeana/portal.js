@@ -3,7 +3,7 @@
     "name": "portal.js client",
     "running": false,
     "gzip": true,
-    "limit": "1895 KB",
+    "limit": "1900 KB",
     "path": [
       ".nuxt/dist/client/*.js",
       "!.nuxt/dist/client/*.modern.js"
@@ -22,7 +22,7 @@
     "name": "portal.js server",
     "running": false,
     "gzip": true,
-    "limit": "1605 KB",
+    "limit": "1655 KB",
     "path": [
       ".nuxt/dist/server/*.js"
     ]

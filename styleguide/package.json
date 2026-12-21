@@ -7,10 +7,10 @@
     "start": "vue-styleguidist server --config ./styleguide.config.cjs"
   },
   "devDependencies": {
-    "@europeana/portal": "../packages/portal",
+    "@europeana/portal": "workspace:*",
     "vue": "2.7.16",
     "vue-styleguidist": "4.72.4",
-    "webpack": "5.113.0"
+    "webpack": "4.47.0"
   },
   "contributors": [
     "Richard Doe <richard.doe@europeana.eu>",

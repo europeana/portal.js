@@ -6,7 +6,8 @@ export default {
     'mjs'
   ],
   moduleNameMapper: {
-    '^@/(.*)$': '<rootDir>/src/$1'
+    '^@/(.*)$': '<rootDir>/src/$1',
+    '^uuid$': '<rootDir>/__mocks__/uuid.js'
   },
   testEnvironment: 'jsdom',
   testPathIgnorePatterns: [

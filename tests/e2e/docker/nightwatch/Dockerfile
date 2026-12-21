@@ -17,15 +17,16 @@ RUN apk add --no-cache \
       harfbuzz \
       ca-certificates \
       ttf-freefont \
-      nodejs \
-      npm
+      nodejs npm
+
+RUN npm install -g pnpm@latest
 
 RUN mkdir screenshots
 
-COPY package*.json ./
-RUN npm ci
+COPY package*.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install
 
 COPY . .
 
-ENTRYPOINT ["npm", "run", "start"]
+ENTRYPOINT ["pnpm", "start"]
 CMD ["tests/**/*.feature"]

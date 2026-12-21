@@ -6,11 +6,13 @@ ENV CHROMEDRIVER_SKIP_DOWNLOAD=true \
     GECKODRIVER_SKIP_DOWNLOAD=true \
     PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
+RUN npm install -g pnpm@latest
+
 WORKDIR /app
 
 RUN mkdir -p packages/portal
 
-COPY package*.json ./
+COPY package.json pnpm-* ./
 COPY packages/portal/package*.json ./packages/portal/
 COPY packages/i18n ./packages/i18n
 COPY packages/style ./packages/style
@@ -18,16 +20,17 @@ COPY packages/vue-router-query ./packages/vue-router-query
 COPY packages/vue-session ./packages/vue-session
 COPY packages/vue-visible-on-scroll ./packages/vue-visible-on-scroll
 
-RUN npm -w packages/portal ci
+RUN pnpm install
 
 COPY *.md ./
 COPY packages/portal/*.js ./packages/portal/
 COPY packages/portal/src ./packages/portal/src
 
-RUN npm run build
-RUN rm -rf node_modules packages/*/node_modules packages/style
-RUN rm -rf packages/portal/src/lang
-RUN npm -w packages/portal ci --omit dev --omit peer
+RUN pnpm build
+# Clean dev dependencies and build artifacts, but keep workspace package source dirs
+# (workspace packages are linked via pnpm workspaces and needed for resolution)
+RUN rm -rf node_modules packages/*/node_modules packages/style/dist packages/style/public packages/portal/src/lang
+RUN pnpm install --production
 
 
 FROM gcr.io/distroless/nodejs24-debian13@sha256:235cae47d37e0ba4ab70a723ed0bfd4f619c04d16d4226371d5d0c71a52f9211

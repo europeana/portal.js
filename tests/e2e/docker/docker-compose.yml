@@ -101,7 +101,7 @@ services:
     image: europeana/portal.js-nightwatch:${NIGHTWATCH_IMAGE_VERSION:-latest}
     build:
       context: ./nightwatch
-    entrypoint: npm run percy
+    entrypoint: pnpm percy
     command: "tests/**/*.feature"
     depends_on:
       nginx:
