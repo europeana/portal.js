@@ -1503,6 +1503,14 @@ export default {
     "description": "Arakatu gaiaren arabera",
     "themes": "Gaiak"
   },
+  "vacancy": {
+    "applicationDeadline": "Eskaerak aurkezteko epea",
+    "eur": "EUR",
+    "location": "Kokapena",
+    "type": "Lanpostu mota",
+    "vacancy": "Lanpostu hutsa",
+    "vacancyPosted": "Lanpostu hutsa argitaratu da"
+  },
   "views": {
     "count": "{count} ikuspen | {count} ikuspen"
   },

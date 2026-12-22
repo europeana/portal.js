@@ -1503,6 +1503,14 @@ export default {
     "description": "Przeglądaj według motywu",
     "themes": "Motywy"
   },
+  "vacancy": {
+    "applicationDeadline": "Termin składania wniosków",
+    "eur": "EUR",
+    "location": "Lokalizacja",
+    "type": "Typ stanowiska",
+    "vacancy": "Wakat",
+    "vacancyPosted": "Oferta pracy opublikowana"
+  },
   "views": {
     "count": "{count} wyświetlenie | {count} wyświetlenia"
   },

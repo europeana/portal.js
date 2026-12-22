@@ -1503,6 +1503,14 @@ export default {
     "description": "Navegar por tema",
     "themes": "Temas"
   },
+  "vacancy": {
+    "applicationDeadline": "Prazo de candidatura",
+    "eur": "EUR",
+    "location": "Localização",
+    "type": "Tipo de posição",
+    "vacancy": "Vaga",
+    "vacancyPosted": "Vaga publicada"
+  },
   "views": {
     "count": "{count} visualização | {count} visualizações"
   },

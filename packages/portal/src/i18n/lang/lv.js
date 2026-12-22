@@ -1503,6 +1503,14 @@ export default {
     "description": "Pārlūkojiet pēc tēmas",
     "themes": "Tēmas"
   },
+  "vacancy": {
+    "applicationDeadline": "Pieteikšanās termiņš",
+    "eur": "EUR",
+    "location": "Atrašanās vieta",
+    "type": "Amata veids",
+    "vacancy": "Vakance",
+    "vacancyPosted": "Vakance publicēta"
+  },
   "views": {
     "count": "{count} skats | {count} skatījumi"
   },

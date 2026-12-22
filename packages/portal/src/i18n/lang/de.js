@@ -1503,6 +1503,14 @@ export default {
     "description": "Nach Themenbereiche durchsuchen",
     "themes": "Themenbereiche"
   },
+  "vacancy": {
+    "applicationDeadline": "Bewerbungsfrist",
+    "eur": "EUR",
+    "location": "Standort",
+    "type": "Stellenart",
+    "vacancy": "Stellenausschreibung",
+    "vacancyPosted": "Stelle veröffentlicht"
+  },
   "views": {
     "count": "{count} Ansicht | {count} Ansichten"
   },

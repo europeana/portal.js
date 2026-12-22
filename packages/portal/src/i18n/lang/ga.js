@@ -1503,6 +1503,14 @@ export default {
     "description": "Brabhsáil de réir téama",
     "themes": "Téamaí"
   },
+  "vacancy": {
+    "applicationDeadline": "Spriocdháta iarratais",
+    "eur": "EUR",
+    "location": "Suíomh",
+    "type": "Cineál poist",
+    "vacancy": "Folúntas",
+    "vacancyPosted": "Folúntas foilsithe"
+  },
   "views": {
     "count": "{count} amharc | {count} amharcanna"
   },

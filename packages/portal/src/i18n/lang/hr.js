@@ -1503,6 +1503,14 @@ export default {
     "description": "Pregledajte po temi",
     "themes": "Teme"
   },
+  "vacancy": {
+    "applicationDeadline": "Rok za prijavu",
+    "eur": "EUR",
+    "location": "Lokacija",
+    "type": "Vrsta pozicije",
+    "vacancy": "Slobodno radno mjesto",
+    "vacancyPosted": "Objavljeno slobodno radno mjesto"
+  },
   "views": {
     "count": "{count} pregled | {count} pregleda"
   },

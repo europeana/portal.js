@@ -1503,6 +1503,14 @@ export default {
     "description": "Răsfoiți după temă",
     "themes": "Teme"
   },
+  "vacancy": {
+    "applicationDeadline": "Termen limită de aplicare",
+    "eur": "EUR",
+    "location": "Locație",
+    "type": "Tipul poziției",
+    "vacancy": "Post vacant",
+    "vacancyPosted": "Post vacant publicat"
+  },
   "views": {
     "count": "{count} vizualizare | {count} vizualizări"
   },

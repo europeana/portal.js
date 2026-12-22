@@ -1503,6 +1503,14 @@ export default {
     "description": "Parcourir par thème",
     "themes": "Thèmes"
   },
+  "vacancy": {
+    "applicationDeadline": "Date limite de candidature",
+    "eur": "EUR",
+    "location": "Emplacement",
+    "type": "Type de poste",
+    "vacancy": "Poste vacant",
+    "vacancyPosted": "Offre publiée"
+  },
   "views": {
     "count": "{count} vue | {count} vues"
   },

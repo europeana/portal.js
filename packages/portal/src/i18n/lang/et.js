@@ -1503,6 +1503,14 @@ export default {
     "description": "Sirvi teemade kaupa",
     "themes": "Teemad"
   },
+  "vacancy": {
+    "applicationDeadline": "Kandideerimise tähtaeg",
+    "eur": "EUR",
+    "location": "Asukoht",
+    "type": "Ametikoha tüüp",
+    "vacancy": "Vaba töökoht",
+    "vacancyPosted": "Vaba ametikoht avaldatud"
+  },
   "views": {
     "count": "{count} vaade | {count} vaadet"
   },
