@@ -14,9 +14,7 @@ const factory = ({ mocks = {} } = {}) => shallowMount(PageFooter, {
     $t: (key) => key,
     ...mocks
   },
-  stubs: {
-    FeedbackWidget: true
-  }
+  stubs: ['FeedbackWidget', 'i18n']
 });
 
 describe('components/page/PageFooter', () => {
@@ -34,7 +32,7 @@ describe('components/page/PageFooter', () => {
     const wrapper = factory();
     const links = wrapper.vm.moreInfo.links;
 
-    expect(links.some((link) => link.i18nPath === 'footer.navigation.about')).toBe(true);
+    expect(links.some((link) => link.i18nPath === 'footer.navigation.europeanaInitiative')).toBe(true);
   });
 
   it('displays links to supporting technical partners', () => {

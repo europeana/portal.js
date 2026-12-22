@@ -114,6 +114,20 @@
                 <EULogo />
               </div>
               <p>{{ $t('footer.disclaimerLine1') }}</p>
+              <i18n
+                path="footer.disclaimerLine2"
+                tag="p"
+              >
+                <template #rightsStatementLink>
+                  <SmartLink
+                    destination="http://creativecommons.org/licenses/by-sa/4.0/"
+                    :hide-external-icon="true"
+                  >
+                    CC BY-SA<!-- This comment removes white space
+                  -->
+                  </SmartLink>
+                </template>
+              </i18n>
             </div>
           </b-col>
         </b-row>
@@ -156,12 +170,11 @@
           return {
             name: { i18nPath: 'footer.navigation.help' },
             links: [
-              { url: '/help', i18nPath: 'footer.navigation.help' },
+              { url: '/help', i18nPath: 'footer.navigation.helpAndFaq' },
               { url: '/rights', i18nPath: 'footer.navigation.terms' },
               { url: '/rights/privacy-statement', i18nPath: 'footer.navigation.privacy' },
               { url: '/rights/accessibility-policy', i18nPath: 'footer.navigation.accessibility' },
-              { url: '/rights/cookies-policy', i18nPath: 'footer.navigation.cookies' },
-              { url: '/faq', i18nPath: 'footer.navigation.faq' }
+              { url: '/rights/cookies-policy', i18nPath: 'footer.navigation.cookies' }
             ]
           };
         }
@@ -172,7 +185,8 @@
           return {
             name: { i18nPath: 'footer.navigation.MoreInfoLabel' },
             links: [
-              { url: '/about-us', i18nPath: 'footer.navigation.about' },
+              { url: '/europeana-initiative', i18nPath: 'footer.navigation.europeanaInitiative' },
+              { url: '/network', i18nPath: 'footer.navigation.europeanaNetworkAssociation' },
               { url: '#api-requests', i18nPath: 'footer.navigation.seeApiRequests', dataQa: 'API requests link' },
               { url: '/account/api-keys', i18nPath: 'footer.navigation.registerApiKey', dataQa: 'API key registration link' },
               { url: 'https://zfrmz.eu/q6ulfDs1ONYQ0tEz0vpS', i18nPath: 'footer.navigation.subscribe' }
