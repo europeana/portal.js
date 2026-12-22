@@ -38,7 +38,7 @@
 </template>
 
 <script>
-  import SmartLink from './SmartLink';
+  import SmartLink from '../generic/SmartLink';
   export default {
     name: 'InfoCard',
 

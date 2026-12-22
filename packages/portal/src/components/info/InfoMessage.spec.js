@@ -1,6 +1,6 @@
 import { createLocalVue, shallowMount } from '@vue/test-utils';
 import BootstrapVue from 'bootstrap-vue';
-import InfoMessage from '@/components/generic/InfoMessage.vue';
+import InfoMessage from '@/components/info/InfoMessage.vue';
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
@@ -13,7 +13,7 @@ const factory = (options = {}) => shallowMount(InfoMessage, {
   ...options
 });
 
-describe('components/generic/InfoMessage', () => {
+describe('components/info/InfoMessage', () => {
   it('shows an info message', () => {
     const wrapper = factory({ slots: { default: 'Some information to display' } });
 
