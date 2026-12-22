@@ -1503,6 +1503,14 @@ export default {
     "description": "Selaa teemoittain",
     "themes": "Teemat"
   },
+  "vacancy": {
+    "applicationDeadline": "Hakuaika päättyy",
+    "eur": "EUR",
+    "location": "Sijainti",
+    "type": "Tehtävätyyppi",
+    "vacancy": "Avoin työpaikka",
+    "vacancyPosted": "Työpaikkailmoitus julkaistu"
+  },
   "views": {
     "count": "{count} näkymä | {count} näkymät"
   },

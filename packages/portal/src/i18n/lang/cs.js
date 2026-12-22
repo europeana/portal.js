@@ -1503,6 +1503,14 @@ export default {
     "description": "Procházet podle tématu",
     "themes": "Témata"
   },
+  "vacancy": {
+    "applicationDeadline": "Uzávěrka přihlášek",
+    "eur": "EUR",
+    "location": "Lokalita",
+    "type": "Typ pozice",
+    "vacancy": "Volné místo",
+    "vacancyPosted": "Pracovní pozice zveřejněna"
+  },
   "views": {
     "count": "{count} zobrazení | {count} zobrazení"
   },

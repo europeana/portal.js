@@ -1503,6 +1503,14 @@ export default {
     "description": "Преглед по тема",
     "themes": "Теми"
   },
+  "vacancy": {
+    "applicationDeadline": "Краен срок за кандидатстване",
+    "eur": "EUR",
+    "location": "Местоположение",
+    "type": "Тип позиция",
+    "vacancy": "Свободна позиция",
+    "vacancyPosted": "Публикувана обява"
+  },
   "views": {
     "count": "{count} преглед | {count} прегледи"
   },

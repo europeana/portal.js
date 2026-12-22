@@ -1503,6 +1503,14 @@ export default {
     "description": "Prehľadávať podľa kategórie",
     "themes": "Kategórie"
   },
+  "vacancy": {
+    "applicationDeadline": "Termín podania prihlášok",
+    "eur": "EUR",
+    "location": "Poloha",
+    "type": "Typ pozície",
+    "vacancy": "Voľné pracovné miesto",
+    "vacancyPosted": "Pracovná ponuka bola zverejnená"
+  },
   "views": {
     "count": "{count} prezretie | {count} prezretia"
   },

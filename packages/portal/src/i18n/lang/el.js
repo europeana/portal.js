@@ -1503,6 +1503,14 @@ export default {
     "description": "Περιήγηση ανά κατηγορίες.",
     "themes": "Κατηγορίες"
   },
+  "vacancy": {
+    "applicationDeadline": "Προθεσμία υποβολής αιτήσεων",
+    "eur": "EUR",
+    "location": "Τοποθεσία",
+    "type": "Τύπος θέσης",
+    "vacancy": "Κενή θέση",
+    "vacancyPosted": "Η θέση εργασίας δημοσιεύτηκε"
+  },
   "views": {
     "count": "{count} προβολή | {count} προβολές"
   },

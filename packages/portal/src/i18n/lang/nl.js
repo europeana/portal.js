@@ -1503,6 +1503,13 @@ export default {
     "description": "Blader op thema",
     "themes": "Thema's"
   },
+  "vacancy": {
+    "eur": "EUR",
+    "location": "Locatie",
+    "type": "Type functie",
+    "vacancy": "Vacature",
+    "vacancyPosted": "Vacature geplaatst"
+  },
   "views": {
     "count": "{count} weergave | {count} weergaven"
   },

@@ -1503,6 +1503,14 @@ export default {
     "description": "Sfoglia per tema",
     "themes": "Temi"
   },
+  "vacancy": {
+    "applicationDeadline": "Scadenza per la presentazione della domanda",
+    "eur": "EUR",
+    "location": "Posizione",
+    "type": "Tipo di posizione",
+    "vacancy": "Posto vacante",
+    "vacancyPosted": "Offerta di lavoro pubblicata"
+  },
   "views": {
     "count": "{count} visualizzazione | {count} visualizzazioni"
   },

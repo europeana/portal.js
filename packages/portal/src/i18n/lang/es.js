@@ -1503,6 +1503,14 @@ export default {
     "description": "Navegar por materias",
     "themes": "Materias"
   },
+  "vacancy": {
+    "applicationDeadline": "Plazo de solicitud",
+    "eur": "EUR",
+    "location": "Ubicación",
+    "type": "Tipo de puesto",
+    "vacancy": "Vacante",
+    "vacancyPosted": "Vacante publicada"
+  },
   "views": {
     "count": "{count} vista | {count} vistas"
   },

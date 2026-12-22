@@ -1503,6 +1503,14 @@ export default {
     "description": "Böngészés témakörök szerint",
     "themes": "Témakörök"
   },
+  "vacancy": {
+    "applicationDeadline": "Jelentkezési határidő",
+    "eur": "EUR",
+    "location": "Helyszín",
+    "type": "Pozíció típusa",
+    "vacancy": "Állásajánlat",
+    "vacancyPosted": "Állás közzétéve"
+  },
   "views": {
     "count": "{count} megtekintés | {count} megtekintés"
   },

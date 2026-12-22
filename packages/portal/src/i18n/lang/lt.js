@@ -1503,6 +1503,14 @@ export default {
     "description": "Naršyti pagal temą",
     "themes": "Temos"
   },
+  "vacancy": {
+    "applicationDeadline": "Paraiškų pateikimo terminas",
+    "eur": "EUR",
+    "location": "Vieta",
+    "type": "Pozicijos tipas",
+    "vacancy": "Laisva darbo vieta",
+    "vacancyPosted": "Laisva darbo vieta paskelbta"
+  },
   "views": {
     "count": "{count} peržiūra | {count} peržiūros"
   },

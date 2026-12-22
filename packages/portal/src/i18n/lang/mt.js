@@ -1503,6 +1503,14 @@ export default {
     "description": "Ibbrawżja skont it-tema",
     "themes": "Temi"
   },
+  "vacancy": {
+    "applicationDeadline": "Skadenza għall-applikazzjoni",
+    "eur": "EUR",
+    "location": "Post",
+    "type": "Tip ta’ pożizzjoni",
+    "vacancy": "Post vakanti",
+    "vacancyPosted": "Post vakanti ppubblikat"
+  },
   "views": {
     "count": "{count} veduta | {count} veduti"
   },

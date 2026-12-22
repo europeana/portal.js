@@ -1503,6 +1503,14 @@ export default {
     "description": "Gennemse efter tema",
     "themes": "Temaer"
   },
+  "vacancy": {
+    "applicationDeadline": "Ansøgningsfrist",
+    "eur": "EUR",
+    "location": "Placering",
+    "type": "Stillingstype",
+    "vacancy": "Ledig stilling",
+    "vacancyPosted": "Stilling opslået"
+  },
   "views": {
     "count": "{count} visning | {count} visninger"
   },

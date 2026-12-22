@@ -1503,6 +1503,14 @@ export default {
     "description": "Bläddra efter tema",
     "themes": "Teman"
   },
+  "vacancy": {
+    "applicationDeadline": "Sista ansökningsdag",
+    "eur": "EUR",
+    "location": "Plats",
+    "type": "Befattningstyp",
+    "vacancy": "Ledig tjänst",
+    "vacancyPosted": "Tjänst publicerad"
+  },
   "views": {
     "count": "{count} visning | {count} visningar"
   },
