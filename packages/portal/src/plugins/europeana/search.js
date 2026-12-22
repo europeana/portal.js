@@ -2,7 +2,7 @@
  * @file Interface to Europeana Record API search method
  */
 
-import pick from 'lodash/pick.js';
+import pick from 'lodash-es/pick.js';
 
 import { isLangMap, reduceLangMapsForLocale } from '@europeana/i18n';
 import { escapeLuceneSpecials } from './utils.js';

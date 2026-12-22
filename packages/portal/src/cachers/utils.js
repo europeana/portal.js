@@ -1,5 +1,5 @@
 import { createClient } from 'redis';
-import _pick from 'lodash/pick.js';
+import _pick from 'lodash-es/pick.js';
 import { daily } from '../plugins/europeana/utils.js';
 import { langMapValueForLocale } from '@europeana/i18n';
 

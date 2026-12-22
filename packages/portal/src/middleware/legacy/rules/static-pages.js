@@ -1,6 +1,6 @@
 // Static page redirects
 
-import escapeRegExp from 'lodash/escapeRegExp';
+import escapeRegExp from 'lodash-es/escapeRegExp';
 
 const redirects = {
   '/about': '/about-us',

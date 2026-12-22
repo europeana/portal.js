@@ -1,4 +1,4 @@
-import isEqual from 'lodash/isEqual.js';
+import isEqual from 'lodash-es/isEqual.js';
 import nock from 'nock';
 import sinon from 'sinon';
 

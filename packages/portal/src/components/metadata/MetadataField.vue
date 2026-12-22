@@ -103,7 +103,7 @@
 </template>
 
 <script>
-  import camelCase from 'lodash/camelCase.js';
+  import camelCase from 'lodash-es/camelCase.js';
   import { langMapValueForLocale } from '@europeana/i18n';
   import ItemDebiasField from '../item/ItemDebiasField';
   import ItemEntityField from '../item/ItemEntityField';
