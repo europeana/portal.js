@@ -1,5 +1,5 @@
 import { computed, ref } from 'vue';
-import uniq from 'lodash/uniq';
+import uniq from 'lodash-es/uniq';
 
 import EuropeanaMediaAnnotationList from '@/utils/europeana/media/AnnotationList.js';
 import EuropeanaMediaPresentation from '@/utils/europeana/media/Presentation.js';

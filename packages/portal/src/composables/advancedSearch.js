@@ -1,4 +1,4 @@
-import camelCase from 'lodash/camelCase';
+import camelCase from 'lodash-es/camelCase';
 import { computed } from 'vue';
 
 import { useI18n } from './i18n.js';

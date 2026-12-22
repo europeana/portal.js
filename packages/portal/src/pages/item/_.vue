@@ -112,8 +112,8 @@
 <script>
   import { computed } from 'vue';
   import ClientOnly from 'vue-client-only';
-  import isEmpty from 'lodash/isEmpty.js';
-  import pick from 'lodash/pick.js';
+  import isEmpty from 'lodash-es/isEmpty.js';
+  import pick from 'lodash-es/pick.js';
   import merge from 'deepmerge';
 
   import ItemDataProvider from '@/components/item/ItemDataProvider';

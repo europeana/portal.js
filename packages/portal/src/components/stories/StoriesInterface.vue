@@ -79,7 +79,7 @@
 </template>
 
 <script>
-  import uniq from 'lodash/uniq';
+  import uniq from 'lodash-es/uniq';
   import ClientOnly from 'vue-client-only';
 
   import ContentCard from '@/components/content/ContentCard';

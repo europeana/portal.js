@@ -1,4 +1,4 @@
-import kebabCase from 'lodash/kebabCase.js';
+import kebabCase from 'lodash-es/kebabCase.js';
 
 export default class EuropeanaApiContextConfig {
   constructor(id, context = {}) {

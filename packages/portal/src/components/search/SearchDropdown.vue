@@ -103,7 +103,7 @@
 </template>
 
 <script>
-  import deburr from 'lodash/deburr.js';
+  import deburr from 'lodash-es/deburr.js';
   import vClickOutside from 'v-click-outside';
 
   export default {

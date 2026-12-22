@@ -65,7 +65,7 @@
 
 <script>
   import { computed } from 'vue';
-  import pick from 'lodash/pick';
+  import pick from 'lodash-es/pick';
   import ClientOnly from 'vue-client-only';
 
   import SearchInterface from '@/components/search/SearchInterface';
