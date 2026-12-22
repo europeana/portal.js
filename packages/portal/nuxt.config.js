@@ -518,6 +518,27 @@ export default {
     extractCSS: false,
 
     extend(config, { isClient }) {
+      // Exclude bootstrap-vue icons from babel to prevent 500KB deoptimization.
+      // build.babel.exclude doesn't work here because it only applies to vue-loader,
+      // not the babel-loader rules that handle .js files in node_modules.
+      const iconsPath = /bootstrap-vue\/src\/icons\/icons\.js$/;
+      config.module.rules.forEach(rule => {
+        if (
+          rule.use &&
+          Array.isArray(rule.use) &&
+          rule.use.some(use => use.loader === 'babel-loader' || use.loader.includes('babel'))
+        ) {
+          if (!rule.exclude) {
+            rule.exclude = iconsPath;
+          } else if (Array.isArray(rule.exclude)) {
+            rule.exclude.push(iconsPath);
+          } else {
+            // exclude is already a RegExp, wrap in array
+            rule.exclude = [rule.exclude, iconsPath];
+          }
+        }
+      });
+
       // Handle imported .ico files
       config.module.rules.push({
         test: /\.ico(\?[a-z0-9=&.]+)?$/,
