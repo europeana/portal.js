@@ -35,7 +35,7 @@ const pages = {
   'search page': `${url}/en/search`,
   'search page with a search query': `${url}/en/search?query=art`,
   'share your collections landing page': `${url}/en/share-your-collections`,
-  'static page': `${url}/en/about-us`,
+  'static page': `${url}/en/help`,
   'stories page': `${url}/en/stories`,
   'Swedish home page': `${url}/sv`,
   'topics listing page': `${url}/en/collections/topics`,
