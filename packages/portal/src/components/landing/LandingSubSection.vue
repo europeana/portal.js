@@ -30,11 +30,19 @@
           :card="section"
           title-tag="h3"
         />
-        <LandingAutomatedCardGroup
+        <template
           v-if="contentfulEntryHasContentType(section, 'AutomatedCardGroup')"
-          :genre="section.genre"
-          :static-items="section.staticItems"
-        />
+        >
+          <LandingAutomatedCardGroup
+            v-if="section.genre === 'Europeana numbers'"
+            :genre="section.genre"
+            :static-items="section.staticItems"
+          />
+          <BrowseAutomatedCardGroup
+            v-else
+            :section-type="section.genre"
+          />
+        </template>
         <LandingInfoCardGroup
           v-if="contentfulEntryHasContentType(section, 'InfoCardGroup')"
           :title="section.name"
@@ -73,6 +81,7 @@
     name: 'LandingSubSection',
 
     components: {
+      BrowseAutomatedCardGroup: () => import('@/components/browse/BrowseAutomatedCardGroup'),
       LandingAutomatedPersonGroup: () => import('@/components/landing/LandingAutomatedPersonGroup'),
       LandingContentCardGroup: () => import('@/components/landing/LandingContentCardGroup'),
       LandingAutomatedCardGroup: () => import('@/components/landing/LandingAutomatedCardGroup'),
