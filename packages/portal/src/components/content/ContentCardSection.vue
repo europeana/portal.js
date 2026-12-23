@@ -12,12 +12,13 @@
       >
         {{ section.headline }}
       </component>
+      <!-- eslint-disable vue/no-v-html -->
       <p
         v-if="section.text"
         class="text"
-      >
-        {{ section.text }}
-      </p>
+        v-html="parseMarkdown(section.text)"
+      />
+      <!-- eslint-enable vue/no-v-html -->
     </div>
     <div class="col-12">
       <b-card-group
@@ -64,6 +65,7 @@
   import SmartLink from '../generic/SmartLink';
   import { entityParamsFromUri } from '@/plugins/europeana/entity';
   import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
+  import parseMarkdown from '@/utils/markdown/parse.js';
 
   export default {
     components: {
@@ -111,7 +113,8 @@
       }
     },
     methods: {
-      collectionLinkGen
+      collectionLinkGen,
+      parseMarkdown
     }
   };
 </script>
