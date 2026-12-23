@@ -45,5 +45,5 @@ Feature: Page Header
     And I see a link to "/en/collections" in the `sidebar navigation`
     And I see a link to "/en/share-your-collections" in the `sidebar navigation`
     And I see a link to "/en/educators" in the `sidebar navigation`
-    And I see a link to "/en/about-us" in the `sidebar navigation`
+    And I see a link to "/en/about-europeana" in the `sidebar navigation`
     And I see a link to "/en/help" in the `sidebar navigation`

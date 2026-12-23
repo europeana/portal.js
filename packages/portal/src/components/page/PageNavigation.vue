@@ -128,7 +128,7 @@
           {
             key: 'about',
             items: [
-              { url: '/about-us', icon: 'info', text: this.$t('header.navigation.about') },
+              { url: '/about-europeana', icon: 'info', text: this.$t('header.navigation.about') },
               { url: '/help', icon: 'help', text: this.$t('header.navigation.help') },
               { url: '/feature-ideas', icon: 'feature-ideas', text: this.$t('header.navigation.featureIdeas') }
             ].concat(this.isAuthenticated ? { url: '/account', icon: 'account', text: this.$t('account.title'), dataQa: 'account link' } : [])
