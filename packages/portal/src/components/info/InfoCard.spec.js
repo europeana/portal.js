@@ -1,6 +1,6 @@
 import { createLocalVue, shallowMount } from '@vue/test-utils';
 import BootstrapVue from 'bootstrap-vue';
-import InfoCard from '@/components/generic/InfoCard.vue';
+import InfoCard from '@/components/info/InfoCard.vue';
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
@@ -18,7 +18,7 @@ const factory = (propsData = card) => shallowMount(InfoCard, {
   propsData
 });
 
-describe('components/generic/InfoCard', () => {
+describe('components/info/InfoCard', () => {
   it('shows a card', () => {
     const wrapper = factory();
 

@@ -122,7 +122,7 @@
 </template>
 
 <script>
-  import InfoMessage from '@/components/generic/InfoMessage';
+  import InfoMessage from '@/components/info/InfoMessage';
   import SmartLink from '@/components/generic/SmartLink';
 
   export default {

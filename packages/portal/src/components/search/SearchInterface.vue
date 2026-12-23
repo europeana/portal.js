@@ -138,7 +138,7 @@
   import uniq from 'lodash/uniq.js';
 
   import ItemPreviewInterface from '@/components/item/ItemPreviewInterface'; // Sorted before InfoMessage to prevent Conflicting CSS sorting warning
-  import InfoMessage from '../generic/InfoMessage';
+  import InfoMessage from '../info/InfoMessage';
   import SearchFilters from './SearchFilters';
   import SearchSidebar from './SearchSidebar';
 

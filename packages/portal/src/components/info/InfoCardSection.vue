@@ -3,7 +3,7 @@
     v-if="section"
     class="info-card-section row mb-3"
   >
-    <div class="col-12">
+    <div :class="wrapperClass">
       <b-card-group
         :class="cardGroupClass"
         deck
@@ -33,7 +33,7 @@
 </template>
 
 <script>
-  import InfoCard from '../generic/InfoCard';
+  import InfoCard from './InfoCard';
 
   export default {
     components: {
@@ -42,12 +42,20 @@
     props: {
       section: {
         type: Object,
-        default: () => (null)
+        default: () => null
+      },
+      variant: {
+        type: String,
+        default: null
+      },
+      wrapperClass: {
+        type: String,
+        default: null
       }
     },
     computed: {
       cards() {
-        return this.section.hasPartCollection.items.filter(card => card !== null);
+        return this.section.hasPartCollection.items.filter((card) => card !== null);
       },
       cardGroupClass() {
         if (this.section.type === 'items/type-counts') {
@@ -57,7 +65,9 @@
         }
       },
       cardVariant() {
-        if (this.section.type === 'items/type-counts') {
+        if (this.variant) {
+          return this.variant;
+        } else if (this.section.type === 'items/type-counts') {
           return 'dark';
         } else {
           return 'default';

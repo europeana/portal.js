@@ -2,9 +2,10 @@
   <div
     v-if="(entries && entries.length > 0) || trending"
   >
-    <BrowseInfoCardSection
+    <InfoCardSection
       v-if="key === 'items/type-counts'"
       :section="contentCardSection"
+      wrapper-class="col-12"
     />
     <ItemTrendingItems
       v-else-if="trending"
@@ -20,7 +21,7 @@
 <script>
   import ContentCardSection from '../content/ContentCardSection';
   import ItemTrendingItems from '@/components/item/ItemTrendingItems';
-  import BrowseInfoCardSection from './BrowseInfoCardSection';
+  import InfoCardSection from '@/components/info/InfoCardSection';
   import themesGraphql from '@/graphql/queries/themes.graphql';
   import { getLabelledSlug } from '@/plugins/europeana/utils.js';
   import { daily } from '@/plugins/europeana/utils';
@@ -41,7 +42,7 @@
 
     components: {
       ContentCardSection,
-      BrowseInfoCardSection,
+      InfoCardSection,
       ItemTrendingItems
     },
 

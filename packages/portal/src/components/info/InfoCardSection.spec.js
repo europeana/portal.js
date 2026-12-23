@@ -1,11 +1,11 @@
 import { createLocalVue, shallowMount } from '@vue/test-utils';
 import BootstrapVue from 'bootstrap-vue';
-import BrowseInfoCardSection from '@/components/browse/BrowseInfoCardSection.vue';
+import InfoCardSection from '@/components/info/InfoCardSection.vue';
 
 const localVue = createLocalVue();
 localVue.use(BootstrapVue);
 
-const factory = () => shallowMount(BrowseInfoCardSection, {
+const factory = () => shallowMount(InfoCardSection, {
   localVue
 });
 
@@ -41,7 +41,7 @@ const defaultSection = {
   hasPartCollection
 };
 
-describe('components/browse/BrowseInfoCardSection', () => {
+describe('components/info/InfoCardSection', () => {
   it('shows a section with cards', async() => {
     const wrapper = factory();
     await wrapper.setProps({ section: typeCountsSection });
