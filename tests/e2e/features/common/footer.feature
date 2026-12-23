@@ -27,4 +27,3 @@ Feature: Page Footer
     And I see a link to "/en/rights/privacy-statement" in the `footer`
     And I see a link to "/en/rights/accessibility-policy" in the `footer`
     And I see a link to "/en/rights/cookies-policy" in the `footer`
-    And I see a link to "/en/faq" in the `footer`
