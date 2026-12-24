@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Prilagoditev jezika spletnega mesta",
     "disclaimerLine1": "Skupni evropski podatkovni prostor za kulturno dediščino je pobuda Evropske unije, ki jo financira program Evropske unije za digitalno Evropo. Storitve podatkovnega prostora, vključno s tem spletnim mestom, upravlja konzorcij, ki ga vodi fundacija Europeana v okviru pogodbe o storitvah z Evropsko komisijo, številka pogodbe N° 300166489",
+    "disclaimerLine2": "Vsa besedila so {rightsStatementLink}, slike in mediji pa so licencirani posamično. Fundacija Europeana je pri Gospodarski zbornici registrirana pod številko 27307531, njena številka RSIN pa je 8186.80.349.",
     "findUsElsewhere": "Najdite nas drugje",
     "footer": "Noga",
     "imageDescription": "Financira Evropska unija",
     "navigation": {
-      "about": "O nas",
       "accessibility": "Dostopnost",
       "cookies": "Piškotki",
-      "faq": "Pogosto zastavljena vprašanja (FAQ)",
       "help": "Pomoč",
+      "helpAndFaq": "Pomoč in FAQ",
       "MoreInfoLabel": "Več informacij",
       "privacy": "Izjava o zasebnosti",
       "registerApiKey": "Registrirajte se za API ključ",

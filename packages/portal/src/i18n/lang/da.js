@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Tilpas hjemmesidens sprog",
     "disclaimerLine1": "Det fælles europæiske datarum for kulturarv er et EU-initiativ, der finansieres af EU's program for et digitalt Europa. Tjenesterne i datarummet, herunder dette websted, drives af et konsortium ledet af Europeana Foundation i henhold til en servicekontrakt med Europa-Kommissionen, kontraktnummer N° 300166489.",
+    "disclaimerLine2": "Alle tekster er {rightsStatementLink}, mens billeder og medier er licenseret individuelt. Europeana Foundation er registreret hos Handelskammeret under nummer 27307531, og RSIN-nummeret er 8186.80.349.",
     "findUsElsewhere": "Find os et andet sted",
     "footer": "Sidefod",
     "imageDescription": "Finansieret af Den Europæiske Union",
     "navigation": {
-      "about": "Om",
       "accessibility": "Tilgængelighed",
       "cookies": "Cookies",
-      "faq": "Ofte stillede spørgsmål (FAQ)",
       "help": "Hjælp",
+      "helpAndFaq": "Hjælp og FAQ",
       "MoreInfoLabel": "Flere oplysninger",
       "privacy": "Fortrolighedserklæring",
       "registerApiKey": "Registrer dig for en API-nøgle",

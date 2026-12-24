@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Kohandage veebisaidi keelt",
     "disclaimerLine1": "Ühine Euroopa kultuuripärandi andmeruum on Euroopa Liidu algatus, mida rahastatakse Euroopa Liidu programmi Digitaalne Euroopa kaudu. Andmeruumi teenuseid, sealhulgas seda veebisaiti, haldab konsortsium, mida juhib Europeana Fond Euroopa Komisjoni teenuslepingu alusel, lepingu number N° 300166489.",
+    "disclaimerLine2": "Kõik tekstid on {rightsStatementLink}, pildid ja meedia on litsentsitud eraldi. Europeana Foundation on registreeritud kaubanduskojas numbri 27307531 all, RSIN-number on 8186.80.349.",
     "findUsElsewhere": "Leidke meid mujalt",
     "footer": "Jalus",
     "imageDescription": "Rahastab Euroopa Liit",
     "navigation": {
-      "about": "Meist",
       "accessibility": "Juurdepääsetavus",
       "cookies": "Küpsised",
-      "faq": "Korduma kippuvad küsimused  (FAQ)",
       "help": "Abimaterjal",
+      "helpAndFaq": "Abi ja FAQ",
       "MoreInfoLabel": "Rohkem infot",
       "privacy": "Privaatsusavaldus",
       "registerApiKey": "Registreeru API võtme saamiseks",

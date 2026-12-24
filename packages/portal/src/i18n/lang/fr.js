@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Personnaliser la langue du site web",
     "disclaimerLine1": "L'espace européen commun de données pour le patrimoine culturel est une initiative de l'Union européenne, financée par le programme \"Europe numérique\" de l'Union européenne. Les services de l'espace de données, y compris ce site web, sont gérés par un consortium dirigé par la Fondation Europeana dans le cadre d'un contrat de service avec la Commission européenne, numéro de contrat N° 300166489.",
+    "disclaimerLine2": "Tous les textes sont sous {rightsStatementLink}, les images et les médias font l'objet d'une licence individuelle. La Fondation Europeana est enregistrée auprès de la Chambre de commerce sous le numéro 27307531, le numéro RSIN est le 8186.80.349.",
     "findUsElsewhere": "Retrouvez-nous ailleurs",
     "footer": "Pied de page",
     "imageDescription": "Financé par l'Union européenne",
     "navigation": {
-      "about": "À propos d'Europeana",
       "accessibility": "Accessibilité",
       "cookies": "Cookies",
-      "faq": "Foire aux questions (FAQ)",
       "help": "Aide",
+      "helpAndFaq": "Aide et FAQ",
       "MoreInfoLabel": "Plus d'informations",
       "privacy": "Déclaration de confidentialité",
       "registerApiKey": "Inscrivez-vous pour obtenir une clé API",

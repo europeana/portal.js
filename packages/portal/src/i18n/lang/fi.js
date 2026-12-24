@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Muokkaa verkkosivuston kieltä",
     "disclaimerLine1": "Kulttuuriperinnön yhteinen eurooppalainen data-avaruus on Euroopan unionin aloite, jota rahoitetaan Euroopan unionin Digitaalinen Eurooppa -ohjelmasta. Data-avaruuspalveluja, mukaan lukien tämä verkkosivusto, ylläpitää Europeana-säätiön johtama konsortio Euroopan komission kanssa tehdyn palvelusopimuksen nojalla, sopimusnumero N° 300166489.",
+    "disclaimerLine2": "Kaikki tekstit ovat {rightsStatementLink}, kuvat ja media lisensoidaan erikseen. Europeana Foundation on rekisteröity kauppakamariin numerolla 27307531, RSIN-numero on 8186.80.349.",
     "findUsElsewhere": "Löydä meidät muualta",
     "footer": "Alatunniste",
     "imageDescription": "Euroopan unionin rahoittama",
     "navigation": {
-      "about": "Tietoa meistä",
       "accessibility": "Saavutettavuus",
       "cookies": "Evästeet",
-      "faq": "Usein kysytyt kysymykset (FAQ)",
       "help": "Apua",
+      "helpAndFaq": "Ohjeet ja FAQ",
       "MoreInfoLabel": "Lisätietoja",
       "privacy": "Tietosuojaseloste",
       "registerApiKey": "Rekisteröidy saadaksesi API-avaimen",

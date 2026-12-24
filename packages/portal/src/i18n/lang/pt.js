@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Personalizar o idioma do site",
     "disclaimerLine1": "O espaço comum europeu de dados para o património cultural é uma iniciativa da União Europeia, financiada pelo Programa Europa Digital da União Europeia. Os serviços do espaço de dados, incluindo este site, são operados por um consórcio liderado pela Fundação Europeana ao abrigo de um contrato de prestação de serviços com a Comissão Europeia, número de contrato N° 300166489.",
+    "disclaimerLine2": "Todos os textos são {rightsStatementLink}, imagens e meios de comunicação licenciados individualmente. A Europeana Foundation está registada na Câmara de Comércio sob o número 27307531, o número RSIN é 8186.80.349.",
     "findUsElsewhere": "Encontre-nos em outro lugar",
     "footer": "Rodapé",
     "imageDescription": "Financiado pela União Europeia",
     "navigation": {
-      "about": "Acerca",
       "accessibility": "Acessibilidade",
       "cookies": "Cookies",
-      "faq": "Perguntas frequentes (FAQ)",
       "help": "Ajuda",
+      "helpAndFaq": "Ajuda e FAQ",
       "MoreInfoLabel": "Mais informações",
       "privacy": "Declaração de privacidade",
       "registerApiKey": "Registe-se para obter uma chave API",

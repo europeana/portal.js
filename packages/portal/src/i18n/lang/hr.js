@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Prilagodite jezik internetske stranice",
     "disclaimerLine1": "Zajednički europski podatkovni prostor za kulturnu baštinu inicijativa je Europske unije koja se financira iz programa Europske unije Digitalna Europa. Uslugama podatkovnog prostora, uključujući ovu internetsku stranicu, upravlja konzorcij pod vodstvom Zaklade Europeana na temelju ugovora o uslugama s Europskom komisijom, broj ugovora N° 300166489.",
+    "disclaimerLine2": "Svi tekstovi su {rightsStatementLink}, a slike i mediji licencirani su pojedinačno. Zaklada Europeana registrirana je pri Gospodarskoj komori pod brojem 27307531, a broj RSIN je 8186.80.349.",
     "findUsElsewhere": "Pronađite nas negdje drugdje",
     "footer": "Podnožje",
     "imageDescription": "Financira Europska unija",
     "navigation": {
-      "about": "O nama",
       "accessibility": "Pristupačnost",
       "cookies": "Kolačići",
-      "faq": "Često postavljana pitanja (FAQ)",
       "help": "Pomoć",
+      "helpAndFaq": "Pomoć i FAQ",
       "MoreInfoLabel": "Više informacija",
       "privacy": "Izjava o privatnosti",
       "registerApiKey": "Registrirajte se za API ključ",

@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "A webhely nyelvének testreszabása",
     "disclaimerLine1": "A közös európai kulturális örökségadat-tér az Európai Unió kezdeményezése, amelyet az EU Digitális Európa programja finanszíroz. Az adattér szolgáltatásait, beleértve ezt a weboldalt is, az Europeana Alapítvány által vezetett konzorcium működteti az Európai Bizottsággal kötött szolgáltatási szerződés alapján, szerződésszám: N° 300166489.",
+    "disclaimerLine2": "Minden szöveg {rightsStatementLink}, a képek és a médiaelemek egyedi licenc alá tartoznak. Az Europeana Foundation a holland Kereskedelmi Kamaránál van bejegyezve 27307531 nyilvántartási számmal, RSIN-száma 8186.80.349.",
     "findUsElsewhere": "Megtalálsz minket itt is:",
     "footer": "Lábléc",
     "imageDescription": "Az Európai Unió támogatásával",
     "navigation": {
-      "about": "Rólunk",
       "accessibility": "Akadálymentesség",
       "cookies": "Sütik",
-      "faq": "Gyakran ismételt kérdések",
       "help": "Súgó",
+      "helpAndFaq": "Súgó és GYIK",
       "MoreInfoLabel": "További információ",
       "privacy": "Adatvédelmi nyilatkozat",
       "registerApiKey": "Regisztráljon egy API-kulcsért",

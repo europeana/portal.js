@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Pielāgojiet vietnes valodu",
     "disclaimerLine1": "Kopējā Eiropas kultūras mantojuma datu telpa ir Eiropas Savienības iniciatīva, ko finansē Eiropas Savienības programma \"Digitālā Eiropa\". Datu telpas pakalpojumus, tostarp šo tīmekļa vietni, pārvalda konsorcijs, ko vada Europeana fonds saskaņā ar pakalpojumu līgumu ar Eiropas Komisiju, līguma numurs N° 300166489.",
+    "disclaimerLine2": "Visiem tekstiem ir {rightsStatementLink}, attēliem un multivides materiāliem licences tiek piešķirtas atsevišķi. Europeana Foundation ir reģistrēts Tirdzniecības kamerā ar numuru 27307531, RSIN numurs ir 8186.80.349.",
     "findUsElsewhere": "Atrodiet mūs citur",
     "footer": "Kājene",
     "imageDescription": "Finansē Eiropas Savienība",
     "navigation": {
-      "about": "Par Europeana",
       "accessibility": "Pieejamība",
       "cookies": "Sīkdatnes",
-      "faq": "Bieži uzdotie jautājumi (FAQ)",
       "help": "Palīdzība",
+      "helpAndFaq": "Palīdzība un FAQ",
       "MoreInfoLabel": "Papildinformācija",
       "privacy": "Konfidencialitātes paziņojums",
       "registerApiKey": "Reģistrējieties API atslēgas saņemšanai",
