@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Saincheap teanga an láithreáin ghréasáin",
     "disclaimerLine1": "Is tionscnamh de chuid an Aontais Eorpaigh é an spás sonraí Eorpach coiteann do oidhreacht chultúrtha, atá maoinithe ag Clár Dhigiteach na hEorpa de chuid an Aontais Eorpaigh. Tá na seirbhísí spáis sonraí, lena n-áirítear an suíomh gréasáin seo, á n-oibriú ag comhaontas faoi cheannaireacht Fhondúireacht Europeana faoi chonradh seirbhíse leis an gCoimisiún Eorpach, uimhir chonartha N° 300166489.",
+    "disclaimerLine2": "Tá gach téacs {rightsStatementLink}, agus tá íomhánna agus meáin ceadúnaithe ina n-aonar. Tá Fondúireacht Europeana cláraithe leis an gCumann Tráchtála faoin uimhir 27307531, agus is é 8186.80.349 an uimhir RSIN.",
     "findUsElsewhere": "Aimsigh muid áit eile",
     "footer": "Buntásc",
     "imageDescription": "Maoinithe ag an Aontas Eorpach",
     "navigation": {
-      "about": "Maidir linn",
       "accessibility": "Inrochtaineacht",
       "cookies": "Fianáin",
-      "faq": "Ceisteanna Coitianta (FAQ)",
       "help": "Cabhair",
+      "helpAndFaq": "Cabhair agus FAQ",
       "MoreInfoLabel": "Tuilleadh eolais",
       "privacy": "Ráiteas príobháideachta",
       "registerApiKey": "Cláraigh le haghaidh eochair API",

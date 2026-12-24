@@ -824,15 +824,15 @@ export default {
   "footer": {
     "customiseWebsiteLanguage": "Pas de taal van de website aan",
     "disclaimerLine1": "De gemeenschappelijke Europese dataspace voor cultureel erfgoed is een initiatief van de Europese Unie, gefinancierd door het programma Digitaal Europa van de EU. De dataspace-diensten, waaronder deze website, worden beheerd door een consortium onder leiding van de Europeana Foundation op basis van een dienstverleningsovereenkomst met de Europese Commissie, contractnummer N° 300166489.",
+    "disclaimerLine2": "Alle teksten zijn {rightsStatementLink} Afbeeldingen en media zijn individueel gelicentieerd. Europeana Foundation is geregistreerd bij de Kamer van Koophandel onder nummer 27307531, RSIN-nummer is 8186.80.349.",
     "findUsElsewhere": "Vind ons ergens anders",
     "footer": "Voettekst",
     "imageDescription": "Gefinancierd door de Europese Unie",
     "navigation": {
-      "about": "Over ons",
       "accessibility": "Toegankelijkheid",
       "cookies": "Cookies",
-      "faq": "Veelgestelde vragen (FAQ)",
       "help": "Help",
+      "helpAndFaq": "Hulp en FAQ",
       "MoreInfoLabel": "Meer informatie",
       "privacy": "Privacyverklaring",
       "registerApiKey": "Registreer voor een API-sleutel",
@@ -1504,6 +1504,7 @@ export default {
     "themes": "Thema's"
   },
   "vacancy": {
+    "applicationDeadline": "Aanmeldingsdeadline",
     "eur": "EUR",
     "location": "Locatie",
     "type": "Type functie",
