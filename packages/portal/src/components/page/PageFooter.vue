@@ -185,8 +185,8 @@
           return {
             name: { i18nPath: 'footer.navigation.MoreInfoLabel' },
             links: [
-              { url: '/europeana-initiative', i18nPath: 'footer.navigation.europeanaInitiative' },
-              { url: '/network', i18nPath: 'footer.navigation.europeanaNetworkAssociation' },
+              { url: '/europeana-initiative', text: 'Europeana Initiative' },
+              { url: '/network', text: 'Europeana Network Association' },
               { url: '#api-requests', i18nPath: 'footer.navigation.seeApiRequests', dataQa: 'API requests link' },
               { url: '/account/api-keys', i18nPath: 'footer.navigation.registerApiKey', dataQa: 'API key registration link' },
               { url: 'https://zfrmz.eu/q6ulfDs1ONYQ0tEz0vpS', i18nPath: 'footer.navigation.subscribe' }
