@@ -853,8 +853,6 @@ export default {
     "navigation": {
       "accessibility": "Accessibility",
       "cookies": "Cookies",
-      "europeanaInitiative": "Europeana Initiative",
-      "europeanaNetworkAssociation": "Europeana Network Association",
       "help": "Help",
       "helpAndFaq": "Help & FAQ",
       "MoreInfoLabel": "More Info",
