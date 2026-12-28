@@ -10,25 +10,19 @@
         {{ title }}
       </h3>
     </b-col>
-    <div
+    <InfoCardSection
       v-if="hasPartCollectionItems.length"
       class="d-flex flex-wrap justify-content-center"
-    >
-      <InfoCard
-        v-for="(item, index) in hasPartCollectionItems"
-        :key="index"
-        :info="item.info"
-        :label="item.label"
-        variant="dark"
-      />
-    </div>
+      :section="section"
+      variant="dark"
+    />
   </div>
 </template>
 
 <script>
   import camelCase from 'lodash/camelCase.js';
 
-  import InfoCard from '@/components/generic/InfoCard';
+  import InfoCardSection from '@/components/info/InfoCardSection';
   import { backendFetch } from '@/utils/backendFetch.js';
 
   const EUROPEANA_NUMBERS = 'Europeana numbers';
@@ -37,7 +31,7 @@
     name: 'LandingAutomatedCardGroup',
 
     components: {
-      InfoCard
+      InfoCardSection
     },
 
     props: {
@@ -101,6 +95,13 @@
         }
 
         return items || [];
+      },
+      section() {
+        return {
+          hasPartCollection: {
+            items: this.hasPartCollectionItems
+          }
+        };
       }
     },
     methods: {
@@ -139,6 +140,8 @@
     ::v-deep .info-card {
       padding-left: 0.5rem;
       padding-right: 0.5rem;
+      margin-left: 0;
+      margin-right: 0;
 
       @media (min-width: $bp-small) {
         flex-basis: 50%;
