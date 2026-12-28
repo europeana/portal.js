@@ -72,7 +72,7 @@
 </template>
 
 <script>
-  import pick from 'lodash/pick';
+  import pick from 'lodash-es/pick';
   import { langAttribute } from '@/utils/langAttribute.js';
   import { langMapValueForLocale } from  '@europeana/i18n';
   import { organizationEntityNativeName, organizationEntityNonNativeEnglishName } from '@/utils/europeana/entities/organizations.js';

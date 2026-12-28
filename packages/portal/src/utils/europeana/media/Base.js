@@ -1,6 +1,6 @@
 import axios from 'axios';
-import isUndefined from 'lodash/isUndefined.js';
-import omitBy from 'lodash/omitBy.js';
+import isUndefined from 'lodash-es/isUndefined.js';
+import omitBy from 'lodash-es/omitBy.js';
 
 import {
   JSON_MEDIA_TYPE,

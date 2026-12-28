@@ -1,6 +1,6 @@
 import nock from 'nock';
 import sinon from 'sinon';
-import cloneDeep from 'lodash/cloneDeep.js';
+import cloneDeep from 'lodash-es/cloneDeep.js';
 
 import serverMiddleware, { fetchData } from './retrieve.js';
 

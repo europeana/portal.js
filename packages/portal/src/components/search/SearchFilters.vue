@@ -124,7 +124,7 @@
 
 <script>
   import { BAlert } from 'bootstrap-vue';
-  import isEqual from 'lodash/isEqual';
+  import isEqual from 'lodash-es/isEqual';
   import { rangeToQueryParam, rangeFromQueryParam, filtersFromQf } from '@/plugins/europeana/search';
   import themes from '@/utils/europeana/themes';
   import SearchFacetDropdown from './SearchFacetDropdown';

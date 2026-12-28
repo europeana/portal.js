@@ -132,10 +132,10 @@
   import { computed } from 'vue';
   import ClientOnly from 'vue-client-only';
   import merge from 'deepmerge';
-  import isEqual from 'lodash/isEqual.js';
-  import isUndefined from 'lodash/isUndefined.js';
-  import omitBy from 'lodash/omitBy.js';
-  import uniq from 'lodash/uniq.js';
+  import isEqual from 'lodash-es/isEqual.js';
+  import isUndefined from 'lodash-es/isUndefined.js';
+  import omitBy from 'lodash-es/omitBy.js';
+  import uniq from 'lodash-es/uniq.js';
 
   import ItemPreviewInterface from '@/components/item/ItemPreviewInterface'; // Sorted before InfoMessage to prevent Conflicting CSS sorting warning
   import InfoMessage from '../generic/InfoMessage';

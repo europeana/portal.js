@@ -1,4 +1,4 @@
-import snakeCase from 'lodash/snakeCase.js';
+import snakeCase from 'lodash-es/snakeCase.js';
 
 export default class EuropeanaApiEnvConfig {
   constructor(id, scope) {

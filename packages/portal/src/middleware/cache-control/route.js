@@ -1,4 +1,4 @@
-import camelCase from 'lodash/camelCase.js';
+import camelCase from 'lodash-es/camelCase.js';
 
 import { setCacheControl } from './utils.js';
 

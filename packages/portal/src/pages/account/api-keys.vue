@@ -161,7 +161,7 @@
   import UserHeader from '@/components/user/UserHeader';
   import staticPageGraphql from '@/graphql/queries/staticPage.graphql';
   import pageMetaMixin from '@/mixins/pageMeta';
-  import camelCase from 'lodash/camelCase';
+  import camelCase from 'lodash-es/camelCase';
   import parseMarkdown from '@/utils/markdown/parse.js';
 
   export default {

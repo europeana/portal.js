@@ -26,7 +26,7 @@
 </template>
 
 <script>
-  import camelCase from 'lodash/camelCase.js';
+  import camelCase from 'lodash-es/camelCase.js';
 
   import InfoCard from '@/components/generic/InfoCard';
   import { backendFetch } from '@/utils/backendFetch.js';

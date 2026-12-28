@@ -518,10 +518,13 @@ export default {
     extractCSS: false,
 
     extend(config, { isClient }) {
-      // Exclude bootstrap-vue icons from babel to prevent 500KB deoptimization.
+      // Exclude bootstrap-vue icons and lodash-es from babel to enable proper tree-shaking.
       // build.babel.exclude doesn't work here because it only applies to vue-loader,
       // not the babel-loader rules that handle .js files in node_modules.
-      const iconsPath = /bootstrap-vue\/src\/icons\/icons\.js$/;
+      const paths = [
+        /bootstrap-vue\/src\/icons\/icons\.js$/,
+        /lodash-es\//
+      ];
       config.module.rules.forEach(rule => {
         if (
           rule.use &&
@@ -529,12 +532,12 @@ export default {
           rule.use.some(use => use.loader === 'babel-loader' || use.loader.includes('babel'))
         ) {
           if (!rule.exclude) {
-            rule.exclude = iconsPath;
+            rule.exclude = paths[0];
           } else if (Array.isArray(rule.exclude)) {
-            rule.exclude.push(iconsPath);
+            rule.exclude.push(...paths);
           } else {
             // exclude is already a RegExp, wrap in array
-            rule.exclude = [rule.exclude, iconsPath];
+            rule.exclude = [...paths];
           }
         }
       });

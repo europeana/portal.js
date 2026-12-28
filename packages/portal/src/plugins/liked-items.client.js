@@ -1,5 +1,5 @@
 import { nextTick, readonly, ref } from 'vue';
-import uniq from 'lodash/uniq';
+import uniq from 'lodash-es/uniq';
 
 export default async({ $apis, $auth }, inject) => {
   let likedItemsSetId = null;

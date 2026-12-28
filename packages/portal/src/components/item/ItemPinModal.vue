@@ -71,7 +71,7 @@
 </template>
 
 <script>
-  import pick from 'lodash/pick.js';
+  import pick from 'lodash-es/pick.js';
 
   import { usePinnedItems } from '@/composables/pinnedItems.js';
   import { langAttribute } from '@/utils/langAttribute.js';

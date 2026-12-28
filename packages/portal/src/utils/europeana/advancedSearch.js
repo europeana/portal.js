@@ -1,4 +1,4 @@
-import escapeRegExp from 'lodash/escapeRegExp';
+import escapeRegExp from 'lodash-es/escapeRegExp';
 
 export const FIELD_TYPE_FULLTEXT = 'fulltext';
 export const FIELD_TYPE_STRING = 'string';

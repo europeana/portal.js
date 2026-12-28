@@ -37,7 +37,7 @@
 
 <script>
   import { computed } from 'vue';
-  import kebabCase from 'lodash/kebabCase';
+  import kebabCase from 'lodash-es/kebabCase';
 
   import { useParallaxElement } from '@/composables/parallaxElement.js';
 

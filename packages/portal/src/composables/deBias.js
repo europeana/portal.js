@@ -1,5 +1,5 @@
 import { computed, readonly, ref } from 'vue';
-import camelCase from 'lodash/camelCase.js';
+import camelCase from 'lodash-es/camelCase.js';
 
 const annotations = ref([]);
 

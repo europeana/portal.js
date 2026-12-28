@@ -1,4 +1,4 @@
-import kebabCase from 'lodash/kebabCase.js';
+import kebabCase from 'lodash-es/kebabCase.js';
 
 /**
  * Retrieves the path for an entity or gallery, based on id and name

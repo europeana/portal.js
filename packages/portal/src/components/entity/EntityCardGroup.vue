@@ -28,7 +28,7 @@
 </template>
 
 <script>
-  import pick from 'lodash/pick.js';
+  import pick from 'lodash-es/pick.js';
 
   import { collectionLinkGen } from '@/utils/collectionLinkGen.js';
   import { collectionTitle } from '@/utils/europeana/entities/entityLinks';
